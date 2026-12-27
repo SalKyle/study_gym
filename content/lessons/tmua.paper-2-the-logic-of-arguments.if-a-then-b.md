@@ -1,7 +1,7 @@
 ---
 id: tmua.paper-2-the-logic-of-arguments.if-a-then-b
 title: If A then B
-version: 1
+version: 2
 updated: 2026-12-27
 minutes: 100
 ---
@@ -393,7 +393,7 @@ Q: Why must the vacuous cases count as true?
 A: Otherwise true general statements, such as "for all integers n, if 4 divides n then 2 divides n", would be false at values like n = 3.
 
 # Questions
-::: q mcq d1 id=ifab-01
+::: q mcq d1 id=ifab-01 sec=3
 In exactly which situation is the statement "if A then B" false?
 - [ ] A is true and B is true.
 - [x] A is true and B is false.
@@ -404,7 +404,7 @@ In exactly which situation is the statement "if A then B" false?
 An implication is a promise that whenever A holds, B holds. The promise is broken only if A holds and B fails. When A is false, the promise is never tested, so the statement is true.
 :::
 
-::: q mcq d1 id=ifab-02
+::: q mcq d1 id=ifab-02 sec=4
 Consider the statement: "If $2 + 2 = 5$, then the Moon is made of cheese." Which is correct?
 - [x] It is true, because its hypothesis is false.
 - [ ] It is false, because its conclusion is false.
@@ -415,7 +415,7 @@ Consider the statement: "If $2 + 2 = 5$, then the Moon is made of cheese." Which
 The hypothesis $2 + 2 = 5$ is false, so the only falsifying situation (true hypothesis, false conclusion) cannot occur. The implication is vacuously true. Mathematical implication does not require any connection of meaning between the two parts.
 :::
 
-::: q mcq d2 id=ifab-03
+::: q mcq d2 id=ifab-03 sec=7
 Consider: "For every integer $n$, if $n$ is divisible by 6, then $n$ is divisible by 3." Which of the following is a counterexample?
 - [ ] $n = 3$
 - [ ] $n = 9$
@@ -426,7 +426,7 @@ Consider: "For every integer $n$, if $n$ is divisible by 6, then $n$ is divisibl
 A counterexample needs $n$ divisible by 6 but not by 3. Any multiple of 6 is $6k = 3(2k)$, a multiple of 3, so no counterexample exists and the statement is true. Note that 3 and 9 do not satisfy the hypothesis, so they cannot be counterexamples, and 12 and 18 satisfy both parts.
 :::
 
-::: q mcq d2 id=ifab-04
+::: q mcq d2 id=ifab-04 sec=7
 Consider: "For every real number $x$, if $x^2 = 9$ then $x = 3$." Which value of $x$ is a counterexample?
 - [ ] $x = 3$
 - [x] $x = -3$
@@ -437,7 +437,7 @@ Consider: "For every real number $x$, if $x^2 = 9$ then $x = 3$." Which value of
 We need $x^2 = 9$ (hypothesis true) with $x \ne 3$ (conclusion false). $x = -3$ does exactly this. $x = 9$ and $x = 0$ make the hypothesis false, so they cannot be counterexamples.
 :::
 
-::: q mcq d2 id=ifab-05
+::: q mcq d2 id=ifab-05 sec=5
 It is true that "if it is raining, then the match is cancelled". You learn that the match is **not** cancelled. What can you conclude?
 - [ ] It is raining.
 - [x] It is not raining.
@@ -448,7 +448,7 @@ It is true that "if it is raining, then the match is cancelled". You learn that 
 This is modus tollens. If it were raining, the match would be cancelled. It is not cancelled, so it cannot be raining.
 :::
 
-::: q mcq d2 id=ifab-06
+::: q mcq d2 id=ifab-06 sec=5
 It is true that "if it is raining, then the match is cancelled". You learn that the match **is** cancelled. What can you conclude?
 - [ ] It is raining.
 - [ ] It is not raining.
@@ -459,7 +459,7 @@ It is true that "if it is raining, then the match is cancelled". You learn that 
 Concluding "it is raining" would be affirming the consequent. The match might be cancelled for another reason, such as a frozen pitch. The statement only promises what happens when it rains.
 :::
 
-::: q mcq d2 id=ifab-07
+::: q mcq d2 id=ifab-07 sec=8
 For a particular integer $n$, which of the following is the negation of "if $n$ is prime, then $n$ is odd"?
 - [ ] If $n$ is prime, then $n$ is even.
 - [ ] If $n$ is not prime, then $n$ is not odd.
@@ -470,7 +470,7 @@ For a particular integer $n$, which of the following is the negation of "if $n$ 
 "If A then B" is false exactly when A is true and B is false, so its negation is "A and not B": $n$ is prime and not odd. Option 1 is wrong because both it and the original are true when $n$ is not prime. Option 4 is the original statement rewritten, not its negation.
 :::
 
-::: q mcq d2 id=ifab-08
+::: q mcq d2 id=ifab-08 sec=9
 Which of the following is logically equivalent to "if A then B"?
 - [ ] If B then A.
 - [ ] If not A then not B.
@@ -481,7 +481,7 @@ Which of the following is logically equivalent to "if A then B"?
 "If A then B" fails only when A is true and B is false. "(Not A) or B" also fails only when not A is false (A true) and B is false. The first two options are the converse and the inverse, which are not equivalent to the original.
 :::
 
-::: q mcq d3 id=ifab-09
+::: q mcq d3 id=ifab-09 sec=6
 Consider the following statements about real numbers $x$.
 
 I. If $x > 1$, then $x^2 > x$.
@@ -500,13 +500,13 @@ II: $x = -1$ gives $x^2 = 1 > -1 = x$, but $x$ is not greater than 1. False.
 III: $x = -\tfrac12$ gives $x^3 = -\tfrac18$, which is greater than $-\tfrac12$. False. (III is true for $x < -1$ but not for $-1 < x < 0$.)
 :::
 
-::: q numeric d2 id=ifab-10 answer=3 tol=0
+::: q numeric d2 id=ifab-10 sec=7 answer=3 tol=0
 Consider the statement: "For every integer $n$ with $1 \le n \le 19$, if $n$ is odd then $n^2 + 4$ is prime." How many values of $n$ in this range are counterexamples? Give a whole number.
 --- explanation
 Check each odd $n$: $n^2 + 4$ gives 5, 13, 29, 53, 85, 125, 173, 229, 293, 365 for $n = 1, 3, \dots, 19$. The composite values are $85 = 5 \times 17$ ($n = 9$), $125 = 5^3$ ($n = 11$) and $365 = 5 \times 73$ ($n = 19$). So there are **3** counterexamples. Each is a value where the hypothesis ($n$ odd) is true and the conclusion is false.
 :::
 
-::: q mcq d3 id=ifab-11
+::: q mcq d3 id=ifab-11 sec=5
 Four cards each have a number on one side and a colour on the other. You can see: **3**, **8**, **red**, **blue**. The rule is: "If a card shows an even number on one side, then its other side is red." Which cards must be turned over to check the rule?
 - [ ] 8 only
 - [ ] 8 and red
@@ -517,7 +517,7 @@ Four cards each have a number on one side and a colour on the other. You can see
 The rule is broken only by an even number with a non-red back. The 8 could have a blue back, so turn it. The blue card could have an even number, so turn it. The 3 makes the hypothesis false, so it cannot break the rule. The red card makes the conclusion true, so it cannot break the rule either.
 :::
 
-::: q mcq d2 id=ifab-12
+::: q mcq d2 id=ifab-12 sec=3
 Let $x = 5$. Is the statement "if $x$ is even, then $x > 100$" true or false for this value?
 - [x] True, because the hypothesis is false.
 - [ ] False, because $5 < 100$.
@@ -528,7 +528,7 @@ Let $x = 5$. Is the statement "if $x$ is even, then $x > 100$" true or false for
 For $x = 5$, "$x$ is even" is false, so the implication is vacuously true. The conclusion being false does not matter, because the falsifying case needs the hypothesis to be true.
 :::
 
-::: q mcq d3 id=ifab-13
+::: q mcq d3 id=ifab-13 sec=10
 The following three statements are all true: "if P then Q", "if Q then R", and "not R". Which of the following must be true?
 - [x] Not P and not Q.
 - [ ] P.
@@ -539,7 +539,7 @@ The following three statements are all true: "if P then Q", "if Q then R", and "
 From "if Q then R" and "not R", modus tollens gives "not Q". From "if P then Q" and "not Q", modus tollens again gives "not P". So both P and Q are false.
 :::
 
-::: q mcq d3 id=ifab-14
+::: q mcq d3 id=ifab-14 sec=6
 What is the smallest real number $k$ for which the following statement is true? "For every real $x$, if $x > k$ then $x^2 - 5x + 6 > 0$."
 - [ ] $2$
 - [ ] $2.5$
@@ -550,13 +550,13 @@ What is the smallest real number $k$ for which the following statement is true? 
 $x^2 - 5x + 6 = (x - 2)(x - 3)$, which is positive for $x < 2$ or $x > 3$ and non-positive for $2 \le x \le 3$. We need $(k, \infty)$ to avoid $[2, 3]$ entirely, so $k \ge 3$. At $k = 3$ every $x > 3$ works. For any $k < 3$, the value $x = 3$ satisfies $x > k$ but gives $(3 - 2)(3 - 3) = 0$, which is not positive, so it is a counterexample. So the smallest $k$ is 3.
 :::
 
-::: q numeric d2 id=ifab-15 answer=5 tol=0
+::: q numeric d2 id=ifab-15 sec=7 answer=5 tol=0
 Consider: "For every integer $n$, if $n^2$ is divisible by 4, then $n$ is divisible by 4." How many integers $n$ with $1 \le n \le 20$ are counterexamples?
 --- explanation
 $n^2$ is divisible by 4 exactly when $n$ is even. A counterexample is an even $n$ that is not divisible by 4: $n = 2, 6, 10, 14, 18$. That is **5** counterexamples.
 :::
 
-::: q mcq d3 id=ifab-16
+::: q mcq d3 id=ifab-16 sec=8
 Which of the following is the negation of "for every real $x$, if $x > 0$ then $f(x) > 0$"?
 - [ ] For every real $x$, if $x > 0$ then $f(x) \le 0$.
 - [x] There exists a real $x$ such that $x > 0$ and $f(x) \le 0$.
@@ -567,7 +567,7 @@ Which of the following is the negation of "for every real $x$, if $x > 0$ then $
 Negating "for all" gives "there exists", and negating "if A then B" gives "A and not B". So the negation is "there exists $x$ with $x > 0$ and $f(x) \le 0$": a counterexample exists. The last option keeps the "if", which would be true for any $x \le 0$, so it is not the negation.
 :::
 
-::: q written d2 id=ifab-17 marks=3
+::: q written d2 id=ifab-17 sec=10 marks=3
 Prove that, for every integer $n$, if $n$ is odd then $n^2 - 1$ is divisible by 8.
 --- markscheme
 - M1 Writes an odd integer as $n = 2k + 1$ for an integer $k$.
@@ -579,7 +579,7 @@ Let $n$ be odd, so $n = 2k + 1$ for some integer $k$. Then $n^2 - 1 = 4k^2 + 4k 
 This is a direct proof of an implication: assume the hypothesis, then reach the conclusion through justified steps. The key fact is that the product of two consecutive integers is even.
 :::
 
-::: q written d3 id=ifab-18 marks=4
+::: q written d3 id=ifab-18 sec=6 marks=4
 (a) Show that the statement "for every real $x$, if $x^2 > x$ then $x > 1$" is false.
 (b) Find the set of real $x$ for which $x^2 > x$, and hence write down a true statement of the form "for every real $x$, if $x^2 > x$ then …".
 --- markscheme
@@ -594,7 +594,7 @@ This is a direct proof of an implication: assume the hypothesis, then reach the 
 Part (a) shows the danger of dividing an inequality by $x$ without knowing its sign. Part (b) repairs the statement by enlarging the conclusion to exactly the solution set of the hypothesis.
 :::
 
-::: q written d3 id=ifab-19 marks=4
+::: q written d3 id=ifab-19 sec=4 marks=4
 Explain carefully why the statement "if A then B" is taken to be true when A is false. Your answer should refer to a universally quantified mathematical statement.
 --- markscheme
 - B1 States that "if A then B" can only be false when A is true and B is false.
@@ -605,4 +605,121 @@ Explain carefully why the statement "if A then B" is taken to be true when A is 
 An implication is a promise that B holds whenever A holds; it is broken only if A is true while B is false. Consider "for every integer $n$, if 4 divides $n$ then 2 divides $n$", which is clearly true. A "for all" statement is true only if every instance is true. The instance $n = 3$ reads "if 4 divides 3 then 2 divides 3", with both parts false, and the instance $n = 2$ has a false hypothesis and a true conclusion. If such instances counted as false, the general statement would be false, which is absurd. So implications with a false hypothesis must be counted as true.
 --- explanation
 This is the most important conceptual point in the topic. Being able to explain it, not just state it, is what separates secure understanding from memorisation.
+:::
+
+::: q mcq d1 id=ifab-20 sec=5 kind=detail
+A student argues: "If it is Sunday, the church bells ring. It is not Sunday, so the bells will not ring." What is the name of this error?
+- [ ] Modus ponens
+- [ ] Modus tollens
+- [ ] Affirming the consequent
+- [x] Denying the antecedent
+- [ ] Taking the contrapositive
+--- explanation
+The student starts from "not A" (it is not Sunday) and concludes "not B". That is **denying the antecedent**: the statement promises nothing about days other than Sunday. Affirming the consequent is the other classic error, going from B to A. Modus ponens and modus tollens are the two valid patterns, not errors.
+:::
+
+::: q mcq d1 id=ifab-21 sec=5 kind=detail
+Which of the following is the pattern called **modus tollens**?
+- [ ] From "if A then B" and "A", conclude "B".
+- [x] From "if A then B" and "not B", conclude "not A".
+- [ ] From "if A then B" and "B", conclude "A".
+- [ ] From "if A then B" and "not A", conclude "not B".
+- [ ] From "if A then B", conclude "if B then A".
+--- explanation
+Modus tollens ("the way that denies") runs backwards from the failure of the conclusion. The first option is modus ponens. The third and fourth are the two fallacies (affirming the consequent and denying the antecedent). The last swaps to the converse, which is not a valid deduction.
+:::
+
+::: q mcq d1 id=ifab-22 sec=2 kind=detail
+A question writes "if $x > 3$ then $x^2 > 9$" with no quantifier, and says $x$ is a real number. By the convention used in the TMUA, this sentence should be read as:
+- [x] For every real number $x$, if $x > 3$ then $x^2 > 9$.
+- [ ] There exists a real number $x$ such that if $x > 3$ then $x^2 > 9$.
+- [ ] The particular value $x = 4$ satisfies $x^2 > 9$.
+- [ ] It is not a statement, because $x$ is unknown.
+- [ ] For every integer $x$, if $x > 3$ then $x^2 > 9$.
+--- explanation
+An implication containing a variable carries a hidden "for all" over the stated set (here the real numbers). It claims the implication for every allowed value, which is why a single counterexample makes it false. The last option uses the wrong set.
+:::
+
+::: q mcq d2 id=ifab-23 sec=9 kind=detail
+Which of the following is **not** another way of writing "if A then B"?
+- [ ] A is sufficient for B.
+- [ ] B is necessary for A.
+- [ ] A only if B.
+- [x] B only if A.
+- [ ] Whenever A, B.
+--- explanation
+"B only if A" means "if B then A", the converse. All the other options say exactly "if A then B": A guarantees B (sufficient), B is required for A (necessary), A can happen only when B does (only if), and whenever A happens, B does.
+:::
+
+::: q mcq d1 id=ifab-24 sec=11 kind=detail
+Is the statement "if 7 is prime, then Paris is in France" true or false?
+- [x] True, because both parts are true and implication depends only on truth values.
+- [ ] False, because primes have nothing to do with Paris.
+- [ ] False, because 7 being prime does not cause Paris to be in France.
+- [ ] It is not a statement, because the parts are unrelated.
+- [ ] True only in mathematics lessons.
+--- explanation
+Logical implication is about truth values only. The hypothesis and conclusion are both true, so the one bad case (true hypothesis, false conclusion) does not occur. No causal or topical link is required.
+:::
+
+::: q mcq d2 id=ifab-25 sec=12
+Which statement is logically equivalent to "if (A or B) then C"?
+- [x] (If A then C) and (if B then C).
+- [ ] (If A then C) or (if B then C).
+- [ ] If A then (B or C).
+- [ ] If C then (A or B).
+- [ ] If (A and B) then C.
+--- explanation
+"If (A or B) then C" fails exactly when C is false and at least one of A, B is true. "(If A then C) and (if B then C)" fails exactly when either part fails, which is the same set of situations. This is the logic behind proof by cases.
+:::
+
+::: q numeric d2 id=ifab-26 sec=12 kind=detail answer=1 tol=0
+A truth table for three statements A, B and C has 8 rows. In how many of these rows is "if (A and B) then C" **false**?
+--- explanation
+The implication is false only when its hypothesis "A and B" is true and C is false. "A and B" is true in 2 rows (C true or false), and C is false in exactly one of them. So **1** row.
+:::
+
+::: q mcq d2 id=ifab-27 sec=13 kind=detail
+In a TMUA question that gives several true statements and asks which conclusion **must** be true, the method in this lesson says a conclusion must be true when:
+- [x] It holds in every case that is consistent with all the given statements.
+- [ ] It holds in at least one consistent case.
+- [ ] It follows from the first given statement alone.
+- [ ] It is the converse of one of the given statements.
+- [ ] It is true in most of the cases you checked.
+--- explanation
+Split into cases, discard any case that contradicts a given statement, and keep only conclusions that survive every remaining case. Something true in only one case "could be" true, not "must be" true.
+:::
+
+::: q mcq d1 id=ifab-28 sec=1 kind=detail
+According to this lesson, what is the most common reason marks are lost on implication questions in TMUA Paper 2?
+- [x] Reading the everyday meaning of "if" into a mathematical statement.
+- [ ] Running out of time on long calculations.
+- [ ] Not knowing the symbol for implication.
+- [ ] Forgetting formulae from the specification.
+- [ ] Choosing an option before reading all of them.
+--- explanation
+Everyday "if" often secretly means "if and only if", and it suggests causation. Mathematical "if" fixes one precise meaning. Most errors come from quietly using the everyday meaning instead.
+:::
+
+::: q mcq d1 id=ifab-29 sec=6 kind=detail
+In the set picture of "for all $x$, if A($x$) then B($x$)", the A-set sits inside the B-set. You know a value lies **outside** the B-set. What can you conclude?
+- [x] It lies outside the A-set.
+- [ ] It lies inside the A-set.
+- [ ] It may or may not lie in the A-set.
+- [ ] The statement is false.
+- [ ] It lies inside the B-set.
+--- explanation
+Everything inside A is inside B, so anything outside B cannot be inside A. This is modus tollens seen as a picture.
+:::
+
+::: q numeric d1 id=ifab-30 sec=7 kind=detail answer=40 tol=0
+The lesson discusses the claim "for all positive integers $n$, $n^2 + n + 41$ is prime". What is the smallest positive integer $n$ for which it fails?
+--- explanation
+It produces primes for $n = 1, 2, \dots, 39$ and fails at $n = 40$, where $40^2 + 40 + 41 = 1681 = 41^2$. Forty confirmations did not make it true; one failure made it false.
+:::
+
+::: q numeric d1 id=ifab-31 sec=7 kind=detail answer=11 tol=0
+In the worked example on the claim "if $n$ is prime then $2^n - 1$ is prime", what is the smallest prime $n$ for which $2^n - 1$ is **not** prime?
+--- explanation
+$2^2 - 1 = 3$, $2^3 - 1 = 7$, $2^5 - 1 = 31$ and $2^7 - 1 = 127$ are all prime, but $2^{11} - 1 = 2047 = 23 \times 89$. So the answer is **11**.
 :::

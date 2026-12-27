@@ -13,7 +13,7 @@ const src = path.join(root, 'content/lessons'), out = path.join(root, 'www/conte
 const strict = process.argv.includes('--strict');
 const cur = JSON.parse(fs.readFileSync(path.join(root, 'www/curriculum.json'), 'utf8'));
 const topicIds = new Set(cur.tracks.flatMap(t => t.units.flatMap(u => u.topics.map(x => x.id))));
-const STANDARD = { words: 5000, examples: 4, questions: 15, retrieval: 8, written: 3 };
+const STANDARD = { words: 5000, examples: 4, questions: 20, retrieval: 8, written: 3, detail: 6 };
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
@@ -29,6 +29,14 @@ for (const f of fs.readdirSync(src).filter(f => f.endsWith('.md')).sort()) {
   if (L.questions.length < STANDARD.questions) depth.push(`${L.questions.length} questions (standard ${STANDARD.questions}+)`);
   if (L.retrieval.length < STANDARD.retrieval) depth.push(`${L.retrieval.length} retrieval cards (standard ${STANDARD.retrieval}+)`);
   if (L.questions.filter(q => q.type === 'written').length < STANDARD.written) depth.push(`fewer than ${STANDARD.written} written questions`);
+  const untagged = L.questions.filter(q => !q.sec).length;
+  if (untagged) depth.push(`${untagged} questions without sec=`);
+  const covered = new Set(L.questions.map(q => q.sec));
+  const missing = L.sections.map((s, i) => i + 1).filter(n => !covered.has(n));
+  if (missing.length) depth.push(`teaching sections with no question: ${missing.join(', ')}`);
+  for (const q of L.questions) if (q.sec > L.sections.length) errors.push(`${q.id}: sec=${q.sec} but there are only ${L.sections.length} teaching sections`);
+  const detail = L.questions.filter(q => q.kind === 'detail').length;
+  if (detail < STANDARD.detail) depth.push(`${detail} detail questions (standard ${STANDARD.detail}+)`);
   if (errors.length) { failed++; console.error(`✗ ${f}\n  - ${errors.join('\n  - ')}`); continue; }
   if (depth.length) { (strict ? failed++ : warned++); console[strict ? 'error' : 'warn'](`${strict ? '✗' : '!'} ${f}: below standard: ${depth.join('; ')}`); if (strict) continue; }
   fs.copyFileSync(path.join(src, f), path.join(out, f));

@@ -30,6 +30,8 @@
  *   :::
  *   ::: q numeric d1 id=impl-02 answer=0.5 tol=0.001
  *   ::: q written d3 id=impl-03 marks=4      (parts: --- markscheme (bullets), --- model, --- explanation)
+ *   Optional on every question: sec=<n> (the teaching section it tests, counting teaching sections from 1)
+ *   and kind=detail (a question on a specific named fact, condition or exception from the lesson).
  */
 (function (root) {
   const SPECIAL = {
@@ -70,7 +72,7 @@
     const a = attrs(rest.join(' '));
     const d = (rest.find(x => /^d[123]$/.test(x)) || 'd1').slice(1);
     const p = splitParts(body);
-    const q = { type, id: a.id, difficulty: +d, explanation: p.explanation || '' };
+    const q = { type, id: a.id, difficulty: +d, explanation: p.explanation || '', sec: a.sec ? +a.sec : 0, kind: a.kind || 'general' };
     if (!q.id) errors.push('question without id: ' + body.slice(0, 60));
     if (type === 'mcq') {
       const lines = p.main.split('\n'), opts = [], prompt = [];

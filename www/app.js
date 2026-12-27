@@ -110,7 +110,10 @@ async function record(topicId, q, score) {
   const tr = TOPICS[topicId]?.track || 'other', bt = d.byTrack[tr] || { answered: 0, correct: 0 };
   d.byTrack = { ...d.byTrack, [tr]: { answered: bt.answered + 1, correct: bt.correct + score } };
   d.minutes = +(d.minutes + tick()).toFixed(1); d.answered++; d.correct += score;
-  S.month.days[dk] = d; db.put('months', S.month);
+  S.month.days[dk] = d;
+  // answer log, kept for future personalisation: [time, topic, question, score, ms taken, mode, section, kind]
+  (S.month.events ||= []).push([Date.now(), topicId, q.id, +score.toFixed(2), S.run?.qStart ? Date.now() - S.run.qStart : null, S.run?.mode || '', q.sec || 0, q.kind || '']);
+  db.put('months', S.month);
   const c = await loadCards(topicId);
   const it = { ease: 2.3, interval: 0, reps: 0, lapses: 0, ...(c.items[q.id] || {}) };
   if (score >= 0.6) { it.reps++; it.interval = it.reps === 1 ? 1 : it.reps === 2 ? 3 : Math.round(it.interval * it.ease); it.ease = Math.min(3, it.ease + 0.1); }
@@ -368,12 +371,12 @@ function drawLesson(id, L) {
     ${L.retrieval.length ? `<h2 id="re">Recall check</h2><p class="small mute">Say the answer out loud before revealing it.</p><div class="flash">${L.retrieval.map(r => `<details class="card"><summary>${mdInline(r.q)}</summary>${md(r.a)}</details>`).join('')}</div>` : ''}
     ${list('Sources and further reading', L.sources, 'so')}
     </div>
-    <div class="card" id="pr" style="margin-top:20px"><h2>Practise</h2><p class="small mute">${L.questions.length} questions in this lesson.</p><div class="row"><button class="primary" id="prac" ${L.questions.length ? '' : 'disabled'}>Practise ${Math.min(n, L.questions.length)} questions</button>${canGenerate() ? '<button id="more">New questions at my level</button>' : ''}</div><p class="small mute" id="morest"></p></div>
+    <div class="card" id="pr" style="margin-top:20px"><h2>Practise</h2><p class="small mute">${L.questions.length} questions in this lesson. The whole-lesson check asks at least one question on every section, plus the fine details that usually slip from memory, and shows which sections need another read.</p><div class="row"><button class="primary" id="prac" ${L.questions.length ? '' : 'disabled'}>Practise ${Math.min(n, L.questions.length)} questions</button><button id="chk" ${L.questions.length ? '' : 'disabled'}>Whole-lesson check</button>${canGenerate() ? '<button id="more">New questions at my level</button>' : ''}</div><p class="small mute" id="morest"></p></div>
     ${canGenerate() ? `<div class="card" style="margin-top:12px"><h2>Ask your tutor</h2><textarea id="tq" rows="3" placeholder="What are you stuck on?"></textarea><div class="row" style="margin-top:8px"><button id="ta">Ask</button></div><div id="tans" class="lesson"></div></div>` : ''}
     ${L.source === 'generated' && canGenerate() ? '<div class="row" style="margin-top:16px"><button id="regen">Rewrite this lesson</button></div><p class="small mute" id="genst"></p>' : ''}`;
   app.querySelectorAll('[data-go]').forEach(a => a.onclick = () => document.getElementById(a.dataset.go)?.scrollIntoView({ behavior: 'smooth' }));
-  const pool = () => { const st = S.cards[id]?.items || {}; return shuffle(L.questions).sort((a, b) => (st[a.id] ? 1 : 0) - (st[b.id] ? 1 : 0)); };
-  $('#prac').onclick = async () => { await loadCards(id); startRun(pool().slice(0, n).sort((a, b) => (a.difficulty || 1) - (b.difficulty || 1)).map(q => ({ q, topicId: id })), 'practice', () => show('topic', id)); };
+  $('#prac').onclick = async () => { await loadCards(id); startRun(spread(L, n, S.cards[id]?.items || {}).map(q => ({ q, topicId: id })), 'practice', () => show('topic', id)); };
+  $('#chk').onclick = async () => { await loadCards(id); startRun(lessonCheck(L, S.cards[id]?.items || {}).map(q => ({ q, topicId: id })), 'check', null, { lesson: L, topic: id }); };
   if ($('#more')) $('#more').onclick = () => moreQuestions(id);
   if ($('#ta')) $('#ta').onclick = () => tutor(id, L);
   if ($('#regen')) $('#regen').onclick = () => { $('#lesson').insertAdjacentHTML('beforeend', '<button id="gen" hidden></button>'); generateLesson(id); };
@@ -405,6 +408,26 @@ Start with a hint or question that moves them forward, then explain clearly. Giv
   try { out.innerHTML = md(await claude(prompt, 1500)); typeset(out); tick(); } catch (e) { out.innerHTML = `<p>${esc(e.message)}</p>`; }
 }
 
+// questions spread across the lesson's sections, unseen first, easy to hard
+function spread(L, n, seen) {
+  const bySec = {};
+  for (const q of shuffle(L.questions).sort((a, b) => (seen[a.id] ? 1 : 0) - (seen[b.id] ? 1 : 0))) (bySec[q.sec || 0] ||= []).push(q);
+  const out = [], lists = shuffle(Object.values(bySec));
+  while (out.length < n && lists.some(l => l.length)) for (const l of lists) if (l.length && out.length < n) out.push(l.shift());
+  return out.sort((a, b) => (a.difficulty || 1) - (b.difficulty || 1));
+}
+// one question per section (detail questions preferred), then every other detail question
+function lessonCheck(L, seen) {
+  const out = [], used = new Set();
+  for (let sec = 1; sec <= L.sections.length; sec++) {
+    const qs = shuffle(L.questions.filter(q => q.sec === sec)).sort((a, b) => (b.kind === 'detail') - (a.kind === 'detail') || (seen[a.id] ? 1 : 0) - (seen[b.id] ? 1 : 0));
+    if (qs[0]) { out.push(qs[0]); used.add(qs[0].id); }
+  }
+  for (const q of shuffle(L.questions.filter(q => q.kind === 'detail' && !used.has(q.id)))) if (out.length < 20) out.push(q);
+  if (!out.length) return spread(L, 12, seen);
+  return out.sort((a, b) => (a.sec || 0) - (b.sec || 0));
+}
+
 // ---------------- question runner ----------------
 function startRun(items, mode, onDone, opts = {}) {
   if (!items.length) { toast('No questions to show.'); onDone && onDone(); return; }
@@ -422,7 +445,8 @@ const diff = q => `${'●'.repeat(q.difficulty || 1)}${'○'.repeat(3 - (q.diffi
 function vRun() {
   const r = S.run; if (!r) return show('today');
   const { q, topicId } = r.items[r.i];
-  const label = { practice: 'Practice', review: 'Review', mock: 'Mock exam' }[r.mode];
+  const label = { practice: 'Practice', review: 'Review', mock: 'Mock exam', check: 'Whole-lesson check' }[r.mode];
+  r.qStart = Date.now();
   app.innerHTML = `<section class="sec"><div class="wrap">
     <div class="row" style="justify-content:space-between"><span class="mute small">${label} · ${r.i + 1} of ${r.items.length} · ${esc(TOPICS[topicId]?.name || '')}</span>${r.mode === 'mock' ? '<span class="timer" id="timer"></span>' : '<button class="back" id="quit">End</button>'}</div>
     <div style="margin:6px 0 14px">${bar(r.i / r.items.length)}</div>
@@ -481,7 +505,7 @@ function answer(a) {
   const finish = async (score, res = {}) => {
     await record(topicId, q, score);
     if (score < 0.6) addMistake(topicId, res.mistake || ('Missed: ' + String(q.prompt).replace(/\$/g, '').slice(0, 90)));
-    r.results.push(score);
+    r.results.push(score); (r.log ||= []).push({ q, score });
     if (q.type === 'mcq') app.querySelectorAll('[data-o]').forEach(b => { b.disabled = true; const i = +b.dataset.o; if (i === q.answer) b.classList.add('ok'); else if (i === a) b.classList.add('no'); });
     else app.querySelectorAll('#ans input,#ans textarea,#ans button').forEach(x => x.disabled = true);
     const good = score >= 0.6;
@@ -500,10 +524,29 @@ function answer(a) {
 }
 function endRun() {
   const r = S.run; if (!r) return;
+  if (r.mode === 'check' && r.log?.length) return checkResults(r);
   const n = r.results.length, sc = r.results.reduce((a, b) => a + b, 0);
   if (n) toast(`${Math.round(sc * 10) / 10} of ${n} correct`);
   S.run = null; RECENT[ymd()] = S.month.days[ymd().slice(8)] || RECENT[ymd()];
   r.onDone ? r.onDone() : show('today');
+}
+
+function checkResults(r) {
+  const L = r.lesson, id = r.topic, bySec = {};
+  for (const { q, score } of r.log) { const k = q.sec || 0; (bySec[k] ||= []).push(score); }
+  const rows = L.sections.map((sec, i) => ({ i, h: sec.heading, s: bySec[i + 1] })).filter(x => x.s);
+  const weak = rows.filter(x => x.s.reduce((a, b) => a + b, 0) / x.s.length < 0.6);
+  const det = r.log.filter(x => x.q.kind === 'detail'), detScore = det.length ? det.reduce((a, x) => a + x.score, 0) / det.length : null;
+  const total = r.log.reduce((a, x) => a + x.score, 0) / r.log.length;
+  S.run = null; RECENT[ymd()] = S.month.days[ymd().slice(8)] || RECENT[ymd()];
+  app.innerHTML = `<section class="sec"><div class="wrap"><button class="back" id="bk">← Back to the lesson</button><h1>${pct(total)}% on the whole lesson</h1>
+  <p class="mute">${r.log.length} questions across ${rows.length} sections${detScore != null ? ` · fine details: ${pct(detScore)}%` : ''}.</p>
+  ${weak.length ? `<div class="banner"><strong>Read these sections again, then retake the check:</strong><ul>${weak.map(w => `<li><a href="javascript:void 0" data-sec="${w.i}">${esc(w.h)}</a></li>`).join('')}</ul></div>` : '<div class="fb ok">Every section is secure. These questions now come back in your reviews to keep it that way.</div>'}
+  ${rows.map(x => { const v = x.s.reduce((a, b) => a + b, 0) / x.s.length; return `<div style="margin:10px 0"><div class="row" style="justify-content:space-between"><span class="small">${esc(x.h)}</span><span class="small mute">${pct(v)}%</span></div>${bar(v)}</div>`; }).join('')}
+  </div></section>`;
+  $('#bk').onclick = () => show('topic', id);
+  app.querySelectorAll('[data-sec]').forEach(a => a.onclick = async () => { show('topic', id); for (let t = 0; t < 40 && !document.getElementById('s' + a.dataset.sec); t++) await new Promise(r => setTimeout(r, 50)); document.getElementById('s' + a.dataset.sec)?.scrollIntoView(); });
+  scrollTo(0, 0);
 }
 
 // ---------------- mocks ----------------

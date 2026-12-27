@@ -20,7 +20,9 @@ One ambitious student aiming for Cambridge Computer Science, studying alone on a
 4. **At least one stretch problem** (TMUA, MAT, STEP, Olympiad or Tripos flavour as fits the track).
 5. **Common mistakes, Exam technique, Board notes** (where AQA, Edexcel and OCR differ, or TMUA versus A level), **Connections, Summary, Sources**.
 6. **Retrieval**: at least 8 short Q/A cards.
-7. **Questions**: at least 15, at least 3 of them written with mark schemes (M1/A1/B1 style). Mix difficulties. TMUA tracks use 5 to 8 option multiple choice like the real paper.
+7. **Questions**: at least 20, at least 3 of them written with mark schemes (M1/A1/B1 style). Mix difficulties. TMUA tracks use 5 to 8 option multiple choice like the real paper.
+   - **Whole-lesson coverage**: tag every question with `sec=<n>`, the teaching section it tests. Every teaching section must have at least one question, so the questions test the whole lesson, not just its main idea.
+   - **Detail questions**: at least 6 tagged `kind=detail`, testing the specific things that slip from memory: names of methods and errors, exact conditions, exceptions, boundary cases, the key numbers from the worked examples. These sit alongside the general questions and make the check genuinely demanding.
 
 ## Accuracy rules
 - Check every numerical answer by computation (run code) before writing it in.
