@@ -34,6 +34,9 @@ One ambitious student aiming for Cambridge Computer Science, studying alone on a
 ## File format
 See the comment at the top of `www/lesson.js`. File name is `<topic id>.md`, and the id must exist in `www/curriculum.json`. Question ids must be unique within the lesson and must never be reused for a different question in a later version (review history is keyed by them).
 
+## Projects
+Projects follow PROJECT_GUIDE.md.
+
 ## Process for each lesson
 1. Pick the next topic: `node tools/content.mjs --next 5`.
 2. Read the official specification wording for the topic and any official notes.

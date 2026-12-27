@@ -18,18 +18,23 @@ const TRACKS = CUR.tracks, TRACK = {}, TOPICS = {};
 for (const t of TRACKS) { TRACK[t.id] = t; t.ids = []; for (const u of t.units) for (const x of u.topics) { TOPICS[x.id] = { ...x, track: t.id, unit: u.name }; t.ids.push(x.id); } }
 let LIB = {};
 try { LIB = await (await fetch('content/index.json')).json(); } catch { LIB = {}; }
+let PROJ = {};
+try { PROJ = await (await fetch('content/projects/index.json')).json(); } catch {}
 let QUEUE = [];
 try { QUEUE = await (await fetch('content/queue.json')).json(); } catch {}
 
 // ---------------- storage (IndexedDB) ----------------
 // Stores: kv (profile, due index), topics (one per topic), cards (one per topic, holding all its review items),
 // months (one per month, holding daily logs), mocks (one per mock), gen (API-written lessons, last 3 versions).
-const STORES = ['kv', 'topics', 'cards', 'months', 'mocks', 'gen'];
+const STORES = ['kv', 'topics', 'cards', 'months', 'mocks', 'gen', 'projects'];
 let idb = null;
 try {
   idb = await new Promise((res, rej) => {
-    const r = indexedDB.open('studygym', 1);
-    r.onupgradeneeded = () => { const d = r.result; d.createObjectStore('kv'); d.createObjectStore('topics', { keyPath: 'id' }); d.createObjectStore('cards', { keyPath: 'topicId' }); d.createObjectStore('months', { keyPath: 'ym' }); d.createObjectStore('mocks', { keyPath: 'id' }); d.createObjectStore('gen', { keyPath: 'id' }); };
+    const r = indexedDB.open('studygym', 2);
+    r.onupgradeneeded = () => {
+      const d = r.result, defs = [['kv'], ['topics', { keyPath: 'id' }], ['cards', { keyPath: 'topicId' }], ['months', { keyPath: 'ym' }], ['mocks', { keyPath: 'id' }], ['gen', { keyPath: 'id' }], ['projects', { keyPath: 'id' }]];
+      for (const [n, o] of defs) if (!d.objectStoreNames.contains(n)) d.createObjectStore(n, o);
+    };
     r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
   });
   navigator.storage?.persist?.().catch(() => {});
@@ -183,10 +188,10 @@ function learner(tid) {
 
 // ---------------- router ----------------
 function show(view, param) { S.view = view; S.param = param ?? null; if (view !== 'run') { S.run = null; clearInterval(S.timer); } render(); scrollTo(0, 0); }
-const tabOf = v => ({ track: 'tracks', topic: 'tracks', run: S.run?.mode === 'mock' ? 'mock' : 'today' }[v] || v);
+const tabOf = v => ({ track: 'tracks', topic: 'tracks', projects: 'tracks', project: 'tracks', run: S.run?.mode === 'mock' ? 'mock' : 'today' }[v] || v);
 function render() {
   document.querySelectorAll('nav.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.v === tabOf(S.view) ? 'page' : 'false'));
-  ({ today: vToday, tracks: vTracks, track: vTrack, topic: vTopic, run: vRun, mock: vMock, progress: vProgress, settings: vSettings }[S.view] || vToday)();
+  ({ today: vToday, tracks: vTracks, track: vTrack, topic: vTopic, run: vRun, mock: vMock, progress: vProgress, settings: vSettings, projects: vProjects, project: vProject }[S.view] || vToday)();
   typeset();
 }
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (['today', 'tracks', 'mock', 'progress', 'settings'].includes(h)) show(h); });
@@ -232,8 +237,10 @@ function vToday() {
 function vTracks() {
   const written = Object.keys(LIB).length;
   app.innerHTML = `<section class="sec"><div class="wrap"><h1>Syllabus</h1><p class="mute">${Object.keys(TOPICS).length} topics across ${TRACKS.length} tracks. ${written} full lessons in the library so far; new ones arrive with each update.</p>
+  <button class="card trk" id="toproj" style="margin-bottom:12px;background:var(--mint);color:#0d0f12"><h3>Projects</h3><p class="small" style="margin:0">${Object.keys(PROJ).length} projects: mini projects to apply each topic, and major projects for your GitHub, critiqued against a rubric.</p></button>
   <div class="grid2">${TRACKS.map(t => `<button class="card trk" data-track="${t.id}"><h3>${esc(t.name)}</h3><p class="mute small" style="margin:0 0 10px">${trackWritten(t.id)} lessons · ${trackStarted(t.id)} started · ${pct(trackMastery(t.id))}% mastery</p>${bar(trackMastery(t.id))}</button>`).join('')}</div></div></section>`;
   app.querySelectorAll('[data-track]').forEach(b => b.onclick = () => show('track', b.dataset.track));
+  $('#toproj').onclick = () => show('projects');
 }
 function vTrack() {
   const t = TRACK[S.param];
@@ -371,9 +378,11 @@ function drawLesson(id, L) {
     ${L.retrieval.length ? `<h2 id="re">Recall check</h2><p class="small mute">Say the answer out loud before revealing it.</p><div class="flash">${L.retrieval.map(r => `<details class="card"><summary>${mdInline(r.q)}</summary>${md(r.a)}</details>`).join('')}</div>` : ''}
     ${list('Sources and further reading', L.sources, 'so')}
     </div>
+    ${(() => { const ps = Object.entries(PROJ).filter(([, p]) => p.topics.includes(id)); return ps.length ? `<div class="card" style="margin-top:20px"><h2>Apply it</h2><p class="small mute">Projects that use this topic.</p>${ps.map(([pid, p]) => `<button class="topic" data-proj="${esc(pid)}"><span class="badge">${p.kind}</span><span style="flex:1">${esc(p.title)}</span><span class="small mute">${p.hours} h</span></button>`).join('')}</div>` : ''; })()}
     <div class="card" id="pr" style="margin-top:20px"><h2>Practise</h2><p class="small mute">${L.questions.length} questions in this lesson. The whole-lesson check asks at least one question on every section, plus the fine details that usually slip from memory, and shows which sections need another read.</p><div class="row"><button class="primary" id="prac" ${L.questions.length ? '' : 'disabled'}>Practise ${Math.min(n, L.questions.length)} questions</button><button id="chk" ${L.questions.length ? '' : 'disabled'}>Whole-lesson check</button>${canGenerate() ? '<button id="more">New questions at my level</button>' : ''}</div><p class="small mute" id="morest"></p></div>
     ${canGenerate() ? `<div class="card" style="margin-top:12px"><h2>Ask your tutor</h2><textarea id="tq" rows="3" placeholder="What are you stuck on?"></textarea><div class="row" style="margin-top:8px"><button id="ta">Ask</button></div><div id="tans" class="lesson"></div></div>` : ''}
     ${L.source === 'generated' && canGenerate() ? '<div class="row" style="margin-top:16px"><button id="regen">Rewrite this lesson</button></div><p class="small mute" id="genst"></p>' : ''}`;
+  app.querySelectorAll('[data-proj]').forEach(b => b.onclick = () => show('project', b.dataset.proj));
   app.querySelectorAll('[data-go]').forEach(a => a.onclick = () => document.getElementById(a.dataset.go)?.scrollIntoView({ behavior: 'smooth' }));
   $('#prac').onclick = async () => { await loadCards(id); startRun(spread(L, n, S.cards[id]?.items || {}).map(q => ({ q, topicId: id })), 'practice', () => show('topic', id)); };
   $('#chk').onclick = async () => { await loadCards(id); startRun(lessonCheck(L, S.cards[id]?.items || {}).map(q => ({ q, topicId: id })), 'check', null, { lesson: L, topic: id }); };
@@ -617,6 +626,69 @@ async function finishMock() {
     typeset();
   };
   next();
+}
+
+
+// ---------------- projects ----------------
+const SUBJ = { maths: 'Mathematics', cs: 'Computer science', ds: 'Data science' };
+const LEVELS = ['Not yet', 'Developing', 'Secure', 'Excellent'];
+const PERSONA = { maths: 'a Cambridge mathematics supervisor who also referees for a journal', cs: 'a staff software engineer leading a design and code review', ds: 'a senior data scientist who reviews methods papers for a bioinformatics journal' };
+async function vProjects() {
+  const states = Object.fromEntries((await db.all('projects')).map(p => [p.id, p]));
+  const groups = ['maths', 'cs', 'ds'].map(sj => [sj, Object.entries(PROJ).filter(([, p]) => p.subject === sj)]);
+  const label = st => !st ? '' : { active: 'in progress', submitted: 'submitted', reviewed: 'reviewed' }[st.status] || '';
+  app.innerHTML = `<section class="sec"><div class="wrap"><button class="back" id="bk">← Syllabus</button><h1>Projects</h1>
+  <p class="mute">Mini projects take a few hours and test whether you can apply a topic to a new situation. Major projects take weeks, end up on your GitHub, and are judged like real work: by a rubric, with the questions a reviewer would ask. You write every word and line of code; critique tells you how to make it better.</p>
+  ${groups.map(([sj, ps]) => ps.length ? `<div class="unit">${SUBJ[sj]}</div>${ps.sort((a, b) => (a[1].kind > b[1].kind ? -1 : 1)).map(([pid, p]) => `<button class="topic" data-proj="${esc(pid)}"><span class="badge">${p.kind}</span><span style="flex:1">${esc(p.title)}<br><span class="small mute">${p.hours} hours${p.github ? ' · GitHub' : ''}${label(states[pid]) ? ' · ' + label(states[pid]) : ''}</span></span></button>`).join('')}` : '').join('')}
+  <p class="small mute" style="margin-top:16px">New projects arrive with app updates, alongside new lessons.</p></div></section>`;
+  $('#bk').onclick = () => show('tracks');
+  app.querySelectorAll('[data-proj]').forEach(b => b.onclick = () => show('project', b.dataset.proj));
+}
+async function vProject() {
+  const pid = S.param, meta = PROJ[pid];
+  app.innerHTML = '<section class="sec"><div class="wrap"><p class="mute">Opening project…</p></div></section>';
+  let P;
+  try { P = LessonParser.parseProject(await (await fetch('content/projects/' + pid + '.md')).text()).project; } catch { app.innerHTML = '<section class="sec"><div class="wrap"><p>Could not open this project.</p></div></section>'; return; }
+  const st = (await db.get('projects', pid)) || { id: pid, status: '', writeup: '', repo: '', self: {}, critiques: [] };
+  const save = () => { st.updated = Date.now(); return db.put('projects', st); };
+  const topicLinks = P.topics.filter(t => TOPICS[t]).map(t => `<a href="javascript:void 0" data-topic="${esc(t)}">${esc(TOPICS[t].name)}</a>`).join(' · ');
+  app.innerHTML = `<section class="sec"><div class="wrap"><button class="back" id="bk">← Projects</button>
+  <p class="mute small" style="margin:0">${SUBJ[P.subject]} · ${P.kind === 'major' ? 'Major project' : 'Mini project'} · about ${P.hours} hours${P.github ? ' · goes on GitHub' : ''}</p>
+  <h1>${esc(P.title)}</h1>
+  <p class="small">Topics: ${topicLinks || 'none'}</p>
+  <nav class="toc">${P.sections.map((x, i) => `<a href="javascript:void 0" data-go="p${i}">${esc(x.heading)}</a>`).join('')}<a href="javascript:void 0" data-go="work">Your work</a></nav>
+  <div class="lesson">${P.sections.map((x, i) => `<h2 id="p${i}">${esc(x.heading)}</h2>${md(x.body)}`).join('')}</div>
+  <div class="card" id="work" style="margin-top:22px"><h2>Your work</h2>
+    ${st.status ? `<p class="small mute">Status: ${esc(st.status)}${st.started ? ' · started ' + new Date(st.started).toLocaleDateString('en-GB') : ''}</p>` : '<button class="primary" id="startp">Start this project</button>'}
+    <div id="ws" ${st.status ? '' : 'hidden'}>
+      <label for="wu" style="margin-top:10px">Your write-up: decisions, reasoning, results and answers to the reviewer questions. For code-heavy work, summarise and paste the key parts.</label>
+      <textarea id="wu" rows="12">${esc(st.writeup)}</textarea>
+      ${P.github ? `<label for="repo" style="margin-top:8px">GitHub repository link</label><input id="repo" type="url" inputmode="url" placeholder="https://github.com/…" value="${esc(st.repo)}">` : ''}
+      <p class="small mute" id="saved"></p>
+      <h3 style="margin-top:16px">Rubric</h3><p class="small mute">Judge yourself honestly on each criterion before asking for critique.</p>
+      ${P.rubric.map((c, i) => `<div style="margin:10px 0"><strong>${esc(c.name)}</strong><div class="small mute">${mdInline(c.excellent)}</div><div class="chips" style="margin-top:6px">${LEVELS.map((l, k) => `<button data-r="${i}" data-l="${k}" aria-pressed="${st.self[c.name] === k}">${l}</button>`).join('')}</div></div>`).join('')}
+      <div class="row" style="margin-top:14px">${canGenerate() ? '<button class="primary" id="crit">Get a critique from Claude</button>' : ''}<button id="copyrev">Copy for review in Claude chat</button></div>
+      <p class="small mute" id="critst">${canGenerate() ? '' : 'Add your API key in More to get critiques inside the app, or copy your work and paste it into a Claude chat.'}</p>
+      <div id="crits">${st.critiques.slice().reverse().map(c => `<div class="fb"><strong>Critique · ${new Date(c.at).toLocaleDateString('en-GB')}</strong>${md(c.text)}</div>`).join('')}</div>
+    </div></div></div></section>`;
+  $('#bk').onclick = () => show('projects');
+  app.querySelectorAll('[data-topic]').forEach(a => a.onclick = () => show('topic', a.dataset.topic));
+  app.querySelectorAll('[data-go]').forEach(a => a.onclick = () => document.getElementById(a.dataset.go)?.scrollIntoView({ behavior: 'smooth' }));
+  if ($('#startp')) $('#startp').onclick = async () => { st.status = 'active'; st.started = Date.now(); await save(); render(); };
+  let tmr;
+  const autosave = () => { clearTimeout(tmr); tmr = setTimeout(async () => { st.writeup = $('#wu').value; if ($('#repo')) st.repo = $('#repo').value.trim(); await save(); $('#saved').textContent = 'Saved ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); }, 800); };
+  $('#wu').oninput = autosave; if ($('#repo')) $('#repo').oninput = autosave;
+  app.querySelectorAll('[data-r]').forEach(b => b.onclick = async () => { const c = P.rubric[+b.dataset.r]; st.self[c.name] = +b.dataset.l; await save(); app.querySelectorAll(`[data-r="${b.dataset.r}"]`).forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  const reviewText = () => `Please critique my ${P.kind} project as ${PERSONA[P.subject]}. Do not rewrite my work; critique it honestly against the rubric.\n\nPROJECT: ${P.title}\n\nBRIEF:\n${P.sections.filter(x => /scenario|requirements|constraints|deliverables|success/i.test(x.heading)).map(x => '## ' + x.heading + '\n' + x.body).join('\n\n')}\n\nRUBRIC:\n${P.rubric.map(c => '- ' + c.name + ': ' + c.excellent).join('\n')}\n\nQUESTIONS A REVIEWER WILL ASK:\n${(P.sections.find(x => /questions a reviewer/i.test(x.heading)) || {}).body || ''}\n\nMY SELF-ASSESSMENT:\n${P.rubric.map(c => '- ' + c.name + ': ' + (st.self[c.name] != null ? LEVELS[st.self[c.name]] : 'not rated')).join('\n')}\n\n${st.repo ? 'REPOSITORY: ' + st.repo + '\n\n' : ''}MY WRITE-UP:\n${$('#wu').value}`;
+  $('#copyrev').onclick = async () => { try { await navigator.clipboard.writeText(reviewText()); toast('Copied. Paste it into a Claude chat.'); } catch { let t = $('#revtxt'); if (!t) { t = document.createElement('textarea'); t.id = 'revtxt'; t.rows = 8; t.readOnly = true; $('#copyrev').closest('.row').after(t); } t.value = reviewText(); t.select(); toast('Select all the text in the new box and copy it.'); } };
+  if ($('#crit')) $('#crit').onclick = async () => {
+    const wu = $('#wu').value.trim(); if (wu.split(/\s+/).length < 80) { $('#critst').textContent = 'Write more first: a critique needs something substantial to work with.'; return; }
+    $('#crit').disabled = true; $('#critst').textContent = 'Reviewing your work. This can take a minute…';
+    try {
+      const text = await claude(reviewText() + `\n\nFORMAT YOUR CRITIQUE IN MARKDOWN:\n1. One-paragraph overall judgement, as you would give it in person.\n2. For each rubric criterion: the level (${LEVELS.join(', ')}), evidence quoted or referenced from the write-up, and what would raise it one level.\n3. Where my self-assessment differs from yours, say so.\n4. The three reviewer questions I answered least well, and what a strong answer would need.\n5. The three most valuable next steps, in order.\nBe rigorous, specific and honest: I want to reach the top of a Cambridge cohort. British English.`, 4000);
+      st.critiques = [...st.critiques, { at: Date.now(), text }].slice(-10); st.status = 'reviewed'; await save(); render();
+    } catch (e) { $('#critst').textContent = e.message; $('#crit').disabled = false; }
+  };
 }
 
 // ---------------- progress ----------------

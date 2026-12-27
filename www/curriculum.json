@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "note": "Topic ids are permanent. Never change an id; to rename a topic change only its name. Removed or merged ids go in aliases.",
  "aliases": {},
  "tracks": [
@@ -1471,9 +1471,9 @@
   },
   {
    "id": "ds",
-   "name": "Data Science and Machine Learning",
+   "name": "University Data Science",
    "short": "Data Sci",
-   "blurb": "Statistics, programming, machine learning and deep learning, with a genomics unit matched to single-cell work. Pitched at degree level, with the maths shown in full.",
+   "blurb": "Undergraduate data science, statistics and machine learning, built from the shared core of leading programmes (for example UCL, LSE and Imperial in the UK; Berkeley, MIT and Stanford in the US; Tsinghua, Tokyo and TUM elsewhere; see content/CURRICULUM_SOURCES.md), with a genomics unit matched to single-cell and spatial work. The maths is shown in full.",
    "style": "Degree-level coursework and exam style: derivations, interpreting output, choosing and justifying methods, short code reading and writing in Python and R.",
    "links": [
     {
@@ -1494,6 +1494,35 @@
     }
    ],
    "units": [
+    {
+     "name": "Mathematics for machine learning",
+     "topics": [
+      {
+       "id": "ds.mathematics-for-machine-learning.linear-algebra-for-data",
+       "name": "Linear algebra for data"
+      },
+      {
+       "id": "ds.mathematics-for-machine-learning.calculus-and-gradients",
+       "name": "Calculus and gradients"
+      },
+      {
+       "id": "ds.mathematics-for-machine-learning.optimisation-and-gradient-descent",
+       "name": "Optimisation and gradient descent"
+      },
+      {
+       "id": "ds.mathematics-for-machine-learning.information-theory-entropy-and-kl-divergence",
+       "name": "Information theory: entropy and KL divergence"
+      },
+      {
+       "id": "ds.mathematics-for-machine-learning.probability-expectation-variance-and-limit-theorems",
+       "name": "Probability: expectation, variance and limit theorems"
+      },
+      {
+       "id": "ds.mathematics-for-machine-learning.matrix-calculus",
+       "name": "Matrix calculus"
+      }
+     ]
+    },
     {
      "name": "Statistics foundations",
      "topics": [
@@ -1528,6 +1557,27 @@
       {
        "id": "ds.statistics-foundations.resampling-bootstrap-and-permutation-tests",
        "name": "Resampling: bootstrap and permutation tests"
+      },
+      {
+       "id": "ds.statistics-foundations.likelihood-ratios-and-model-selection-criteria",
+       "name": "Likelihood ratios and model selection criteria"
+      }
+     ]
+    },
+    {
+     "name": "Computational statistics",
+     "topics": [
+      {
+       "id": "ds.computational-statistics.monte-carlo-methods",
+       "name": "Monte Carlo methods"
+      },
+      {
+       "id": "ds.computational-statistics.markov-chain-monte-carlo",
+       "name": "Markov chain Monte Carlo"
+      },
+      {
+       "id": "ds.computational-statistics.numerical-stability-in-statistical-computing",
+       "name": "Numerical stability in statistical computing"
       }
      ]
     },
@@ -1549,6 +1599,14 @@
       {
        "id": "ds.linear-models.mixed-effects-models-basics",
        "name": "Mixed-effects models basics"
+      },
+      {
+       "id": "ds.linear-models.model-diagnostics-and-assumptions",
+       "name": "Model diagnostics and assumptions"
+      },
+      {
+       "id": "ds.linear-models.count-models-poisson-and-negative-binomial-regression",
+       "name": "Count models: Poisson and negative binomial regression"
       }
      ]
     },
@@ -1582,23 +1640,19 @@
      ]
     },
     {
-     "name": "Mathematics for machine learning",
+     "name": "Data engineering at scale",
      "topics": [
       {
-       "id": "ds.mathematics-for-machine-learning.linear-algebra-for-data",
-       "name": "Linear algebra for data"
+       "id": "ds.data-engineering-at-scale.data-pipelines-and-workflow-orchestration",
+       "name": "Data pipelines and workflow orchestration"
       },
       {
-       "id": "ds.mathematics-for-machine-learning.calculus-and-gradients",
-       "name": "Calculus and gradients"
+       "id": "ds.data-engineering-at-scale.big-data-processing-mapreduce-and-spark",
+       "name": "Big data processing: MapReduce and Spark"
       },
       {
-       "id": "ds.mathematics-for-machine-learning.optimisation-and-gradient-descent",
-       "name": "Optimisation and gradient descent"
-      },
-      {
-       "id": "ds.mathematics-for-machine-learning.information-theory-entropy-and-kl-divergence",
-       "name": "Information theory: entropy and KL divergence"
+       "id": "ds.data-engineering-at-scale.storage-formats-and-data-warehouses",
+       "name": "Storage formats and data warehouses"
       }
      ]
     },
@@ -1669,6 +1723,10 @@
       {
        "id": "ds.unsupervised-learning.t-sne-and-umap",
        "name": "t-SNE and UMAP"
+      },
+      {
+       "id": "ds.unsupervised-learning.latent-variable-models-and-the-em-algorithm",
+       "name": "Latent variable models and the EM algorithm"
       }
      ]
     },
@@ -1694,6 +1752,44 @@
       {
        "id": "ds.deep-learning.transformers-and-attention",
        "name": "Transformers and attention"
+      }
+     ]
+    },
+    {
+     "name": "Experimental design and causal inference",
+     "topics": [
+      {
+       "id": "ds.experimental-design-and-causal-i.design-of-experiments-and-a-b-testing",
+       "name": "Design of experiments and A/B testing"
+      },
+      {
+       "id": "ds.experimental-design-and-causal-i.potential-outcomes-and-confounding",
+       "name": "Potential outcomes and confounding"
+      },
+      {
+       "id": "ds.experimental-design-and-causal-i.matching-weighting-and-propensity-scores",
+       "name": "Matching, weighting and propensity scores"
+      },
+      {
+       "id": "ds.experimental-design-and-causal-i.instrumental-variables-and-difference-in-differences",
+       "name": "Instrumental variables and difference-in-differences"
+      }
+     ]
+    },
+    {
+     "name": "Time series and sequential data",
+     "topics": [
+      {
+       "id": "ds.time-series-and-sequential-data.time-series-decomposition-and-arima",
+       "name": "Time series decomposition and ARIMA"
+      },
+      {
+       "id": "ds.time-series-and-sequential-data.forecasting-and-forecast-evaluation",
+       "name": "Forecasting and forecast evaluation"
+      },
+      {
+       "id": "ds.time-series-and-sequential-data.state-space-models-and-the-kalman-filter",
+       "name": "State space models and the Kalman filter"
       }
      ]
     },
@@ -1747,6 +1843,23 @@
       {
        "id": "ds.genomics-data-science.spatial-transcriptomics",
        "name": "Spatial transcriptomics"
+      }
+     ]
+    },
+    {
+     "name": "Applied data science",
+     "topics": [
+      {
+       "id": "ds.applied-data-science.natural-language-data",
+       "name": "Natural language data"
+      },
+      {
+       "id": "ds.applied-data-science.recommender-systems",
+       "name": "Recommender systems"
+      },
+      {
+       "id": "ds.applied-data-science.network-and-graph-analytics",
+       "name": "Network and graph analytics"
       }
      ]
     },
@@ -2150,10 +2263,10 @@
   },
   {
    "id": "uni",
-   "name": "University CS+",
-   "short": "Uni+",
-   "blurb": "Beyond first year: Cambridge Part IB and II, MIT and Stanford core courses. Lessons are written at undergraduate depth with links to the open course materials.",
-   "style": "University problem-set style: proofs, derivations, algorithm design and analysis.",
+   "name": "University Computer Science",
+   "short": "Uni CS",
+   "blurb": "Undergraduate computer science beyond Cambridge Part IA, built from the shared core of leading programmes in the UK, US, China, Japan and Germany (see content/CURRICULUM_SOURCES.md). Lessons are written at undergraduate depth with links to open course materials.",
+   "style": "University problem-set and exam style: proofs, derivations, algorithm design and analysis, system design write-ups.",
    "links": [
     {
      "label": "Cambridge Part IB course pages",
@@ -2166,6 +2279,10 @@
     {
      "label": "Stanford Engineering Everywhere",
      "url": "https://see.stanford.edu"
+    },
+    {
+     "label": "Tripos past exam papers",
+     "url": "https://www.cl.cam.ac.uk/teaching/exams/pastpapers/"
     }
    ],
    "units": [
@@ -2191,6 +2308,35 @@
       {
        "id": "uni.mathematics-for-cs-mit-6-1200-st.probability-for-computer-science",
        "name": "Probability for computer science"
+      }
+     ]
+    },
+    {
+     "name": "Calculus, analysis and probability for CS",
+     "topics": [
+      {
+       "id": "uni.calculus-analysis-and-probabilit.single-variable-calculus-and-series",
+       "name": "Single-variable calculus and series"
+      },
+      {
+       "id": "uni.calculus-analysis-and-probabilit.multivariable-calculus",
+       "name": "Multivariable calculus"
+      },
+      {
+       "id": "uni.calculus-analysis-and-probabilit.real-analysis-essentials-limits-and-convergence",
+       "name": "Real analysis essentials: limits and convergence"
+      },
+      {
+       "id": "uni.calculus-analysis-and-probabilit.probability-theory-random-variables-and-distributions",
+       "name": "Probability theory: random variables and distributions"
+      },
+      {
+       "id": "uni.calculus-analysis-and-probabilit.information-theory-and-entropy",
+       "name": "Information theory and entropy"
+      },
+      {
+       "id": "uni.calculus-analysis-and-probabilit.numerical-methods-and-floating-point",
+       "name": "Numerical methods and floating point"
       }
      ]
     },
@@ -2224,6 +2370,35 @@
      ]
     },
     {
+     "name": "Programming and software engineering",
+     "topics": [
+      {
+       "id": "uni.programming-and-software-enginee.program-design-and-abstraction",
+       "name": "Program design and abstraction"
+      },
+      {
+       "id": "uni.programming-and-software-enginee.functional-programming-in-depth",
+       "name": "Functional programming in depth"
+      },
+      {
+       "id": "uni.programming-and-software-enginee.testing-debugging-and-verification",
+       "name": "Testing, debugging and verification"
+      },
+      {
+       "id": "uni.programming-and-software-enginee.software-architecture-and-design-patterns",
+       "name": "Software architecture and design patterns"
+      },
+      {
+       "id": "uni.programming-and-software-enginee.version-control-and-collaborative-development",
+       "name": "Version control and collaborative development"
+      },
+      {
+       "id": "uni.programming-and-software-enginee.requirements-processes-and-project-management",
+       "name": "Requirements, processes and project management"
+      }
+     ]
+    },
+    {
      "name": "Algorithms (MIT 6.006 and 6.046, Stanford CS161)",
      "topics": [
       {
@@ -2253,6 +2428,27 @@
      ]
     },
     {
+     "name": "Advanced algorithms and complexity",
+     "topics": [
+      {
+       "id": "uni.advanced-algorithms-and-complexi.computational-complexity-beyond-np",
+       "name": "Computational complexity beyond NP"
+      },
+      {
+       "id": "uni.advanced-algorithms-and-complexi.randomness-hashing-and-pseudorandomness",
+       "name": "Randomness, hashing and pseudorandomness"
+      },
+      {
+       "id": "uni.advanced-algorithms-and-complexi.streaming-parallel-and-online-algorithms",
+       "name": "Streaming, parallel and online algorithms"
+      },
+      {
+       "id": "uni.advanced-algorithms-and-complexi.algorithmic-game-theory",
+       "name": "Algorithmic game theory"
+      }
+     ]
+    },
+    {
      "name": "Theory of computation (Cambridge Computation Theory)",
      "topics": [
       {
@@ -2270,6 +2466,148 @@
       {
        "id": "uni.theory-of-computation-cambridge-.complexity-classes-p-np-pspace",
        "name": "Complexity classes P, NP, PSPACE"
+      }
+     ]
+    },
+    {
+     "name": "Logic and proof",
+     "topics": [
+      {
+       "id": "uni.logic-and-proof.logic-and-proof-resolution",
+       "name": "Logic and proof: resolution"
+      },
+      {
+       "id": "uni.logic-and-proof.formal-verification",
+       "name": "Formal verification"
+      }
+     ]
+    },
+    {
+     "name": "Hardware and machine-level programming",
+     "topics": [
+      {
+       "id": "uni.hardware-and-machine-level-progr.from-logic-gates-to-a-processor",
+       "name": "From logic gates to a processor"
+      },
+      {
+       "id": "uni.hardware-and-machine-level-progr.assembly-and-machine-level-programming",
+       "name": "Assembly and machine-level programming"
+      },
+      {
+       "id": "uni.hardware-and-machine-level-progr.memory-hierarchy-and-caches",
+       "name": "Memory hierarchy and caches"
+      },
+      {
+       "id": "uni.hardware-and-machine-level-progr.parallel-architectures-and-gpus",
+       "name": "Parallel architectures and GPUs"
+      }
+     ]
+    },
+    {
+     "name": "Systems",
+     "topics": [
+      {
+       "id": "uni.systems.computer-design-and-architecture",
+       "name": "Computer design and architecture"
+      },
+      {
+       "id": "uni.systems.concurrent-and-distributed-systems",
+       "name": "Concurrent and distributed systems"
+      },
+      {
+       "id": "uni.systems.computer-networking",
+       "name": "Computer networking"
+      },
+      {
+       "id": "uni.systems.security",
+       "name": "Security"
+      },
+      {
+       "id": "uni.systems.computer-systems-engineering-mit-6-1800",
+       "name": "Computer systems engineering (MIT 6.1800)"
+      },
+      {
+       "id": "uni.systems.operating-systems-design",
+       "name": "Operating systems design"
+      },
+      {
+       "id": "uni.systems.distributed-consensus-paxos-and-raft",
+       "name": "Distributed consensus: Paxos and Raft"
+      },
+      {
+       "id": "uni.systems.cloud-computing-and-virtualisation",
+       "name": "Cloud computing and virtualisation"
+      }
+     ]
+    },
+    {
+     "name": "Databases and data management",
+     "topics": [
+      {
+       "id": "uni.databases-and-data-management.relational-theory-and-query-optimisation",
+       "name": "Relational theory and query optimisation"
+      },
+      {
+       "id": "uni.databases-and-data-management.transactions-and-concurrency-control",
+       "name": "Transactions and concurrency control"
+      },
+      {
+       "id": "uni.databases-and-data-management.storage-engines-and-indexing-b-trees-and-lsm-trees",
+       "name": "Storage engines and indexing: B-trees and LSM trees"
+      },
+      {
+       "id": "uni.databases-and-data-management.nosql-and-distributed-databases",
+       "name": "NoSQL and distributed databases"
+      }
+     ]
+    },
+    {
+     "name": "System design and scalability",
+     "topics": [
+      {
+       "id": "uni.system-design-and-scalability.requirements-capacity-estimation-and-trade-offs",
+       "name": "Requirements, capacity estimation and trade-offs"
+      },
+      {
+       "id": "uni.system-design-and-scalability.caching-load-balancing-and-cdns",
+       "name": "Caching, load balancing and CDNs"
+      },
+      {
+       "id": "uni.system-design-and-scalability.replication-sharding-and-consistency",
+       "name": "Replication, sharding and consistency"
+      },
+      {
+       "id": "uni.system-design-and-scalability.queues-streams-and-event-driven-architecture",
+       "name": "Queues, streams and event-driven architecture"
+      },
+      {
+       "id": "uni.system-design-and-scalability.reliability-observability-and-slos",
+       "name": "Reliability, observability and SLOs"
+      },
+      {
+       "id": "uni.system-design-and-scalability.api-design",
+       "name": "API design"
+      }
+     ]
+    },
+    {
+     "name": "Security and cryptography",
+     "topics": [
+      {
+       "id": "uni.security-and-cryptography.symmetric-cryptography",
+       "name": "Symmetric cryptography"
+      },
+      {
+       "id": "uni.security-and-cryptography.public-key-cryptography-and-protocols",
+       "name": "Public-key cryptography and protocols"
+      },
+      {
+       "id": "uni.security-and-cryptography.software-and-web-security",
+       "name": "Software and web security"
+      },
+      {
+       "id": "uni.security-and-cryptography.network-security",
+       "name": "Network security"
       }
      ]
     },
@@ -2303,27 +2641,23 @@
      ]
     },
     {
-     "name": "Systems",
+     "name": "Artificial intelligence",
      "topics": [
       {
-       "id": "uni.systems.computer-design-and-architecture",
-       "name": "Computer design and architecture"
+       "id": "uni.artificial-intelligence.search-and-planning",
+       "name": "Search and planning"
       },
       {
-       "id": "uni.systems.concurrent-and-distributed-systems",
-       "name": "Concurrent and distributed systems"
+       "id": "uni.artificial-intelligence.probabilistic-reasoning-and-bayesian-networks",
+       "name": "Probabilistic reasoning and Bayesian networks"
       },
       {
-       "id": "uni.systems.computer-networking",
-       "name": "Computer networking"
+       "id": "uni.artificial-intelligence.markov-decision-processes",
+       "name": "Markov decision processes"
       },
       {
-       "id": "uni.systems.security",
-       "name": "Security"
-      },
-      {
-       "id": "uni.systems.computer-systems-engineering-mit-6-1800",
-       "name": "Computer systems engineering (MIT 6.1800)"
+       "id": "uni.artificial-intelligence.ai-safety-ethics-and-society",
+       "name": "AI safety, ethics and society"
       }
      ]
     },
@@ -2353,19 +2687,61 @@
       {
        "id": "uni.data-science-and-machine-learnin.bioinformatics-algorithms",
        "name": "Bioinformatics algorithms"
+      },
+      {
+       "id": "uni.data-science-and-machine-learnin.reinforcement-learning-foundations",
+       "name": "Reinforcement learning foundations"
       }
      ]
     },
     {
-     "name": "Logic and proof",
+     "name": "Graphics, vision and interaction",
      "topics": [
       {
-       "id": "uni.logic-and-proof.logic-and-proof-resolution",
-       "name": "Logic and proof: resolution"
+       "id": "uni.graphics-vision-and-interaction.computer-graphics-rendering-pipeline",
+       "name": "Computer graphics: rendering pipeline"
       },
       {
-       "id": "uni.logic-and-proof.formal-verification",
-       "name": "Formal verification"
+       "id": "uni.graphics-vision-and-interaction.computer-vision-fundamentals",
+       "name": "Computer vision fundamentals"
+      },
+      {
+       "id": "uni.graphics-vision-and-interaction.human-computer-interaction-and-usability",
+       "name": "Human-computer interaction and usability"
+      }
+     ]
+    },
+    {
+     "name": "Quantum computing",
+     "topics": [
+      {
+       "id": "uni.quantum-computing.qubits-gates-and-circuits",
+       "name": "Qubits, gates and circuits"
+      },
+      {
+       "id": "uni.quantum-computing.quantum-algorithms-deutsch-jozsa-grover-and-shor",
+       "name": "Quantum algorithms: Deutsch-Jozsa, Grover and Shor"
+      },
+      {
+       "id": "uni.quantum-computing.quantum-information-and-cryptography",
+       "name": "Quantum information and cryptography"
+      }
+     ]
+    },
+    {
+     "name": "Computational biology",
+     "topics": [
+      {
+       "id": "uni.computational-biology.sequence-alignment-and-dynamic-programming",
+       "name": "Sequence alignment and dynamic programming"
+      },
+      {
+       "id": "uni.computational-biology.genome-assembly-and-graph-algorithms",
+       "name": "Genome assembly and graph algorithms"
+      },
+      {
+       "id": "uni.computational-biology.algorithms-for-single-cell-and-omics-data",
+       "name": "Algorithms for single-cell and omics data"
       }
      ]
     }

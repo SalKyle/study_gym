@@ -6,7 +6,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
-const { parse } = require('../www/lesson.js');
+const { parse, parseProject } = require('../www/lesson.js');
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = path.join(root, 'content/lessons'), out = path.join(root, 'www/content');
@@ -44,6 +44,23 @@ for (const f of fs.readdirSync(src).filter(f => f.endsWith('.md')).sort()) {
   console.log(`✓ ${f}: ${L.words} words, ${L.workedExamples.length} examples, ${L.questions.length} questions`);
 }
 fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify(index, null, 1));
+// projects
+const psrc = path.join(root, 'content/projects'), pout = path.join(out, 'projects'), pindex = {};
+fs.mkdirSync(pout, { recursive: true });
+const trackIds = new Set(cur.tracks.map(t => t.id));
+for (const f of (fs.existsSync(psrc) ? fs.readdirSync(psrc) : []).filter(f => f.endsWith('.md')).sort()) {
+  const { project: P, errors } = parseProject(fs.readFileSync(path.join(psrc, f), 'utf8'));
+  for (const t of P.topics) if (!topicIds.has(t)) errors.push('unknown topic id ' + t);
+  if (P.track && !trackIds.has(P.track)) errors.push('unknown track ' + P.track);
+  if (P.id && f !== P.id + '.md') errors.push('file name must be <id>.md');
+  const words = P.sections.map(s => s.body).join(' ').split(/\s+/).length;
+  if (words < (P.kind === 'major' ? 900 : 450)) (strict ? errors : []).push(`${words} words (standard ${P.kind === 'major' ? 900 : 450}+)`);
+  if (errors.length) { failed++; console.error(`✗ project ${f}\n  - ${errors.join('\n  - ')}`); continue; }
+  fs.copyFileSync(path.join(psrc, f), path.join(pout, f));
+  pindex[P.id] = { title: P.title, kind: P.kind, subject: P.subject, track: P.track, topics: P.topics, hours: P.hours, github: P.github };
+  console.log(`✓ project ${f}: ${P.kind}, ${words} words, ${P.rubric.length} criteria`);
+}
+fs.writeFileSync(path.join(pout, 'index.json'), JSON.stringify(pindex, null, 1));
 // writing queue: priority list first, then tracks interleaved one topic at a time
 const pri = JSON.parse(fs.readFileSync(path.join(root, 'content/priority.json'), 'utf8')).first || [];
 const tracks = cur.tracks.map(t => t.units.flatMap(u => u.topics.map(x => x.id)));

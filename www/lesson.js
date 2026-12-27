@@ -155,6 +155,35 @@
     return { lesson: L, errors };
   }
 
-  const api = { parse };
+  /* Project file: front matter (id, title, kind: mini|major, subject: maths|cs|ds, track, topics: comma-separated
+   * topic ids, hours, github: yes|no, updated) then level-1 sections. Required sections are listed in PROJECT_SECTIONS.
+   * "How you will be critiqued" holds the rubric: one bullet per criterion, "Criterion name: what excellent looks like". */
+  const PROJECT_SECTIONS = ['Scenario', 'Requirements', 'Deliverables', 'How you will be critiqued', 'Questions a reviewer will ask'];
+  function parseProject(text) {
+    const errors = [];
+    text = String(text).replace(/\r\n/g, '\n');
+    const meta = {};
+    const fm = text.match(/^---\n([\s\S]*?)\n---\n/);
+    if (fm) { for (const l of fm[1].split('\n')) { const m = l.match(/^(\w+):\s*(.*)$/); if (m) meta[m[1]] = m[2].trim(); } text = text.slice(fm[0].length); }
+    else errors.push('missing front matter');
+    const P = { id: meta.id, title: meta.title, kind: meta.kind, subject: meta.subject, track: meta.track, hours: +(meta.hours || 0),
+      github: /^(yes|true)$/i.test(meta.github || ''), updated: meta.updated,
+      topics: (meta.topics || '').split(',').map(s => s.trim()).filter(Boolean), sections: [], rubric: [] };
+    const chunks = text.split(/^# (.+)$/m);
+    for (let i = 1; i < chunks.length; i += 2) {
+      const heading = chunks[i].trim(), body = (chunks[i + 1] || '').trim();
+      P.sections.push({ heading, body });
+      if (heading.toLowerCase() === 'how you will be critiqued') P.rubric = bullets(body).map(b => { const k = b.indexOf(':'); return k > 0 ? { name: b.slice(0, k).replace(/\*\*/g, '').trim(), excellent: b.slice(k + 1).trim() } : { name: b, excellent: '' }; });
+    }
+    if (!P.id) errors.push('missing id'); if (!P.title) errors.push('missing title');
+    if (!['mini', 'major'].includes(P.kind)) errors.push('kind must be mini or major');
+    if (!['maths', 'cs', 'ds'].includes(P.subject)) errors.push('subject must be maths, cs or ds');
+    for (const s of PROJECT_SECTIONS) if (!P.sections.find(x => x.heading.toLowerCase() === s.toLowerCase())) errors.push('missing section: ' + s);
+    if (P.rubric.length < 4) errors.push('rubric needs at least 4 criteria');
+    if (!P.topics.length) errors.push('list at least one topic id in topics:');
+    return { project: P, errors };
+  }
+
+  const api = { parse, parseProject, PROJECT_SECTIONS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.LessonParser = api;
 })(typeof window !== 'undefined' ? window : globalThis);

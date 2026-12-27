@@ -13,6 +13,7 @@ Open the latest release on this repository:
 Installing a newer build over an older one keeps your progress.
 
 ## How it works
+- **Projects** are Markdown files in `content/projects`: mini projects to apply a topic and major projects for GitHub, each with a rubric and reviewer questions. Critique comes from Claude (with an API key) or by copying your work into a Claude chat.
 - **Lessons** are Markdown files in `content/lessons`, written to the standard in `LESSON_GUIDE.md`. They are checked and bundled into the app at build time, so every push to `main` produces new installers with the latest lessons.
 - **Optional Claude**: with your own Anthropic API key (entered in More), the app can write lessons for topics not yet in the library, write fresh questions, mark written answers and act as a tutor. Without a key, written answers are self-marked against the mark scheme.
 - **Storage** is IndexedDB on the device, designed to stay small and fast for years:
