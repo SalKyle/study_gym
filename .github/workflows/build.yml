@@ -5,14 +5,20 @@ name: Build apps
 on:
   push:
     branches: [main]
+    # claim files and writer notes change nothing in the app
+    paths-ignore:
+      - 'content/claims/**'
+      - 'WRITERS.md'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+# A running build always finishes; while it runs, only the newest waiting push is kept,
+# so busy periods (parallel writers) still produce a release every few minutes.
 concurrency:
   group: build
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   content:
