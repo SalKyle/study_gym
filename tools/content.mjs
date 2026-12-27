@@ -89,6 +89,21 @@ const order = [...pri];
 for (let i = 0; i < Math.max(...tracks.map(t => t.length)); i++) for (const t of tracks) if (t[i]) order.push(t[i]);
 const queue = [...new Set(order)].filter(id => topicIds.has(id) && !index[id]);
 fs.writeFileSync(path.join(out, 'queue.json'), JSON.stringify(queue));
-if (process.argv.includes('--next')) console.log('NEXT: ' + queue.slice(0, +process.argv[process.argv.indexOf('--next') + 1] || 5).join(' '));
+// claims: content/claims/<topic id>.claim (first line: ISO time). A claim younger than 3 hours reserves a topic for one writer.
+const claimDir = path.join(root, 'content/claims');
+const claimed = new Set();
+if (fs.existsSync(claimDir)) for (const f of fs.readdirSync(claimDir)) {
+  if (!f.endsWith('.claim')) continue;
+  const id = f.slice(0, -6), t = Date.parse(fs.readFileSync(path.join(claimDir, f), 'utf8').split('\n')[0]);
+  if (index[id]) continue;                         // lesson exists: the claim is spent
+  if (Number.isFinite(t) && Date.now() - t < 3 * 3600e3) claimed.add(id);
+}
+const arg = k => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : undefined);
+if (process.argv.includes('--next')) {
+  const tr = arg('--track'), n = +arg('--next') || 5;
+  const avail = queue.filter(id => !claimed.has(id) && (!tr || id.startsWith(tr + '.')));
+  console.log('NEXT: ' + avail.slice(0, n).join(' '));
+  if (tr) console.log(`REMAINING in ${tr}: ${queue.filter(id => id.startsWith(tr + '.')).length} (${claimed.size} topics claimed across all tracks)`);
+}
 console.log(`\n${Object.keys(index).length} lessons built, ${warned} below standard, ${failed} failed.`);
 if (failed) process.exit(1);
