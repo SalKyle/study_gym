@@ -199,7 +199,23 @@ function render() {
   document.querySelectorAll('nav.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.v === tabOf(S.view) ? 'page' : 'false'));
   ({ today: vToday, tracks: vTracks, track: vTrack, topic: vTopic, run: vRun, mock: vMock, progress: vProgress, settings: vSettings, projects: vProjects, project: vProject, library: vLibrary, vnote: vNote, vnotes: vNoteNew }[S.view] || vToday)();
   typeset();
+  onScroll();
 }
+const readbar = document.getElementById('readbar');
+$('#topdate') && ($('#topdate').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }));
+function onScroll() {
+  if (!readbar) return;
+  if (S.view !== 'topic' && S.view !== 'project') { readbar.style.width = '0'; return; }
+  const max = document.documentElement.scrollHeight - innerHeight;
+  readbar.style.width = max > 0 ? Math.min(100, 100 * scrollY / max) + '%' : '0';
+  const toc = document.querySelector('.toc'); if (!toc) return;
+  let cur = null;
+  for (const a of toc.querySelectorAll('[data-go]')) { const el = document.getElementById(a.dataset.go); if (el && el.getBoundingClientRect().top < 150) cur = a; }
+  toc.querySelectorAll('a.on').forEach(x => x !== cur && x.classList.remove('on'));
+  if (cur && !cur.classList.contains('on')) { cur.classList.add('on'); toc.scrollTo({ left: cur.offsetLeft - 20, behavior: 'smooth' }); }
+}
+let scrollQueued = false;
+addEventListener('scroll', () => { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(() => { scrollQueued = false; onScroll(); }); } }, { passive: true });
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (['today', 'tracks', 'mock', 'progress', 'settings'].includes(h)) show(h); });
 
 // ---------------- Today ----------------
@@ -210,23 +226,24 @@ function vToday() {
   const nPractice = Math.max(4, Math.round(mins * 0.35 / 2));
   const needBackup = Object.keys(S.topics).length && Date.now() - (S.profile.lastExport || S.profile.created) > 30 * DAY;
   app.innerHTML = `
-  <section class="hero"><div class="wrap">
-    <p class="small" style="margin:0">${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+  <section class="hero" data-tc="${focusT || 'tmua'}"><div class="wrap">
+    <p class="eyebrow sub">${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
     <h1>Today's session</h1>
-    <div class="chips" role="group" aria-label="Session length">${[15, 30, 45, 60].map(m => `<button data-mins="${m}" aria-pressed="${m === mins}">${m} min</button>`).join('')}</div>
+    <div class="seg" role="group" aria-label="Session length">${[15, 30, 45, 60].map(m => `<button data-mins="${m}" aria-pressed="${m === mins}">${m} min</button>`).join('')}</div>
     <ol class="plan">
-      <li><b>${due ? Math.round(Math.min(due, nReview) * 1.5) + 'm' : '0m'}</b><span>${due ? `Review questions from ${due} topic${due > 1 ? 's' : ''} that are due` : 'No reviews due yet. They appear after you practise.'}</span></li>
-      ${focus ? `<li><b>${Math.round(mins * 0.3)}m</b><span>Learn: <strong>${esc(TOPICS[focus].name)}</strong> <span>(${esc(TRACK[focusT].short)})</span></span></li>
-      <li><b>${Math.round(mins * 0.35)}m</b><span>Practise ${nPractice} questions on it</span></li>` : '<li><span>No lessons available yet. New lessons arrive with each app update.</span></li>'}
+      <li${due ? '' : ' class="none"'}><span>${due ? `Review questions from ${due} topic${due > 1 ? 's' : ''} that are due` : 'No reviews due yet. They appear after you practise.'}</span><b>${due ? Math.round(Math.min(due, nReview) * 1.5) + ' min' : ''}</b></li>
+      ${focus ? `<li><span>Learn <strong>${esc(TOPICS[focus].name)}</strong> <span class="sub">(${esc(TRACK[focusT].short)})</span></span><b>${Math.round(mins * 0.3)} min</b></li>
+      <li><span>Practise ${nPractice} questions on it</span><b>${Math.round(mins * 0.35)} min</b></li>` : '<li class="none"><span>No lessons available yet. New lessons arrive with each app update.</span><b></b></li>'}
     </ol>
     <button class="primary" id="start" ${focus || due ? '' : 'disabled'}>Start ${mins}-minute session</button>
     <div class="stats"><div class="stat"><b>${streak()}</b><span>day streak</span></div><div class="stat"><b>${Math.round(d.minutes || 0)}</b><span>minutes today</span></div><div class="stat"><b>${due}</b><span>topics to review</span></div></div>
   </div></section>
   <section class="sec"><div class="wrap">
     ${needBackup ? `<div class="banner">It has been over a month since your last backup. <a href="#settings">Back up now</a>: it takes ten seconds.</div>` : ''}
-    <h2>Next up in each track</h2>
-    <p class="mute small">Every track gets equal priority: the one you have practised least this week comes first.</p>
-    <div class="grid2">${TRACKS.map(t => { const id = nextTopic(t.id); return `<button class="card trk" ${id ? `data-topic="${esc(id)}"` : `data-track="${t.id}"`}><span class="mute small">${esc(t.name)}</span><br><strong>${id ? esc(TOPICS[id].name) : 'Lessons coming soon'}</strong><div class="small mute">${trackWritten(t.id)} of ${t.ids.length} lessons in the library</div><div style="margin-top:8px">${bar(trackMastery(t.id))}</div></button>`; }).join('')}</div>
+    <p class="eyebrow mute">Across your tracks</p>
+    <h2>Next up</h2>
+    <p class="mute small">The track you have practised least this week comes first, so no track falls behind.</p>
+    <div class="grid2">${TRACKS.map(t => { const id = nextTopic(t.id); return `<button class="card trk next" data-tc="${t.id}" ${id ? `data-topic="${esc(id)}"` : `data-track="${t.id}"`}><span class="tag">${esc(t.short)}</span><strong>${id ? esc(TOPICS[id].name) : 'Lessons coming soon'}</strong><div class="small mute">${trackWritten(t.id)} of ${t.ids.length} lessons written</div><div style="margin-top:12px">${bar(trackMastery(t.id))}</div></button>`; }).join('')}</div>
   </div></section>`;
   app.querySelectorAll('[data-mins]').forEach(b => b.onclick = () => { S.profile.sessionMins = +b.dataset.mins; saveProfile(); render(); });
   app.querySelectorAll('[data-topic]').forEach(b => b.onclick = () => show('topic', b.dataset.topic));
@@ -242,19 +259,22 @@ function vToday() {
 // ---------------- Syllabus ----------------
 function vTracks() {
   const written = Object.keys(LIB).length;
-  app.innerHTML = `<section class="sec"><div class="wrap"><h1>Syllabus</h1><p class="mute">${Object.keys(TOPICS).length} topics across ${TRACKS.length} tracks. ${written} full lessons in the library so far; new ones arrive with each update.</p>
-  <button class="card trk" id="toproj" style="margin-bottom:12px;background:var(--mint);color:#0d0f12"><h3>Projects</h3><p class="small" style="margin:0">${Object.keys(PROJ).length} projects: mini projects to apply each topic, and major projects for your GitHub, critiqued against a rubric.</p></button>
-  <button class="card trk" id="tolib" style="margin-bottom:12px"><h3>Free resources library</h3><p class="small mute" style="margin:0">${RES.length} free courses, books, notes, problem sets and past papers from the universities and teachers behind each track, with the fastest way through each one. Turn any video into notes by pasting its transcript.</p></button>
-  <div class="grid2">${TRACKS.map(t => `<button class="card trk" data-track="${t.id}"><h3>${esc(t.name)}</h3><p class="mute small" style="margin:0 0 10px">${trackWritten(t.id)} lessons · ${trackStarted(t.id)} started · ${pct(trackMastery(t.id))}% mastery</p>${bar(trackMastery(t.id))}</button>`).join('')}</div></div></section>`;
+  app.innerHTML = `<section class="sec"><div class="wrap"><p class="eyebrow mute">${TRACKS.length} tracks · ${Object.keys(TOPICS).length} topics</p><h1>Syllabus</h1><p class="mute">${written} full lessons in the library so far; new ones arrive with each update.</p>
+  <div class="grid2" style="margin-bottom:12px">
+  <button class="trk ink wide" id="toproj"><div><h3>Projects</h3><p class="small mute" style="margin:0">${Object.keys(PROJ).length} projects: mini projects for each topic, and major ones for your GitHub, critiqued against a rubric.</p></div><span class="go" aria-hidden="true">→</span></button>
+  <button class="trk card wide" id="tolib"><div><h3>Free resources library</h3><p class="small mute" style="margin:0">${RES.length} free courses, books, notes and past papers, with the fastest way through each. Turn any video into notes by pasting its transcript.</p></div><span class="go" aria-hidden="true">→</span></button>
+  </div>
+  <div class="grid2">${TRACKS.map(t => `<button class="trk block" data-tc="${t.id}" data-track="${t.id}"><p class="eyebrow">${esc(t.short)}</p><h3>${esc(t.name)}</h3><p class="small mute" style="margin:0 0 14px">${trackWritten(t.id)} of ${t.ids.length} lessons · ${trackStarted(t.id)} started · ${pct(trackMastery(t.id))}% mastery</p>${bar(trackMastery(t.id))}</button>`).join('')}</div></div></section>`;
   app.querySelectorAll('[data-track]').forEach(b => b.onclick = () => show('track', b.dataset.track));
   $('#toproj').onclick = () => show('projects');
   $('#tolib').onclick = () => show('library');
 }
 function vTrack() {
   const t = TRACK[S.param];
-  app.innerHTML = `<section class="sec"><div class="wrap"><button class="back" id="bk">← Syllabus</button><h1>${esc(t.name)}</h1><p class="mute">${esc(t.blurb)}</p>
-  <div class="card small"><strong>Official papers and sources</strong><ul>${t.links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul></div>
-  ${t.units.map(u => `<div class="unit">${esc(u.name)}</div>${u.topics.map(x => { const s = topicState(x.id); return `<button class="topic" data-topic="${esc(x.id)}">${dot(s.mastery, s.attempts || s.lessonDone)}<span style="flex:1">${esc(x.name)}</span>${x.as ? '<span class="badge">AS</span>' : ''}${LIB[x.id] ? '' : `<span class="badge">${s.gen ? 'AI lesson' : 'coming'}</span>`}<span class="mute small">${s.attempts ? pct(s.mastery) + '%' : ''}</span></button>`; }).join('')}`).join('')}
+  app.innerHTML = `<section class="hero" data-tc="${t.id}"><div class="wrap"><button class="back" id="bk">← Syllabus</button><p class="eyebrow sub">${trackWritten(t.id)} of ${t.ids.length} lessons written · ${pct(trackMastery(t.id))}% mastery</p><h1>${esc(t.name)}</h1><p style="margin:0;max-width:62ch">${esc(t.blurb)}</p></div></section>
+  <section class="sec"><div class="wrap">
+  <details class="card small"><summary>Official papers and sources</summary><ul>${t.links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul></details>
+  ${t.units.map(u => `<div class="unit">${esc(u.name)}</div>${u.topics.map(x => { const s = topicState(x.id); return `<button class="topic" data-topic="${esc(x.id)}">${dot(s.mastery, s.attempts || s.lessonDone)}<span style="flex:1">${esc(x.name)}</span>${x.as ? '<span class="badge">AS</span>' : ''}${LIB[x.id] ? '<span class="badge on">Lesson</span>' : `<span class="badge">${s.gen ? 'AI lesson' : 'Coming'}</span>`}<span class="mute small">${s.attempts ? pct(s.mastery) + '%' : ''}</span></button>`; }).join('')}`).join('')}
   </div></section>`;
   $('#bk').onclick = () => show('tracks');
   app.querySelectorAll('[data-topic]').forEach(b => b.onclick = () => show('topic', b.dataset.topic));
@@ -263,10 +283,10 @@ function vTrack() {
 // ---------------- Topic and lesson ----------------
 async function vTopic() {
   const id = S.param, T = TOPICS[id], tr = TRACK[T.track], st = topicState(id);
-  app.innerHTML = `<section class="sec"><div class="wrap"><button class="back" id="bk">← ${esc(tr.name)}</button>
-  <p class="mute small" style="margin:0">${esc(T.unit)}${T.as ? ' · AS' : ''}</p><h1>${esc(T.name)}</h1>
-  <div class="small mute" style="margin-bottom:12px">${st.attempts ? `Mastery ${pct(st.mastery)}% · ${st.attempts} answered` : 'Not started'}</div>
-  <div id="lesson"><p class="mute">Opening lesson…</p></div></div></section>`;
+  app.innerHTML = `<section class="hero" data-tc="${T.track}"><div class="wrap"><button class="back" id="bk">← ${esc(tr.name)}</button>
+  <p class="eyebrow sub">${esc(T.unit)}${T.as ? ' · AS' : ''}</p><h1>${esc(T.name)}</h1>
+  <p class="small" style="margin:0">${st.attempts ? `Mastery ${pct(st.mastery)}% · ${st.attempts} answered` : 'Not started'}</p></div></section>
+  <section class="sec" data-tc="${T.track}" style="padding-top:8px"><div class="wrap"><div id="lesson"><p class="mute">Opening lesson…</p></div></div></section>`;
   $('#bk').onclick = () => show('track', T.track);
   S.lastAct = Date.now();
   const L = await getLesson(id);
