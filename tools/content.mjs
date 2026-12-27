@@ -4,10 +4,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const { parse } = require('../www/lesson.js');
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = path.join(root, 'content/lessons'), out = path.join(root, 'www/content');
 const strict = process.argv.includes('--strict');
 const cur = JSON.parse(fs.readFileSync(path.join(root, 'www/curriculum.json'), 'utf8'));
