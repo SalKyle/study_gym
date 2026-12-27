@@ -113,10 +113,12 @@
 
     // pull out ::: blocks first, leaving placeholders, so headings inside blocks are safe
     const blocks = [];
-    text = text.replace(/^:::\s*(.+)\n([\s\S]*?)\n:::\s*$/gm, (m, head, body) => { blocks.push({ head, body }); return '\u0000B' + (blocks.length - 1) + '\u0000'; });
+    text = text.replace(/^:::[ \t]*(.+)\n(?:([\s\S]*?)\n)??:::[ \t]*$/gm, (m, head, body = '') => { blocks.push({ head, body }); return '\u0000B' + (blocks.length - 1) + '\u0000'; });
 
     // split by level-1 headings
-    const chunks = text.split(/^# (.+)$/m);
+    // '#' lines inside fenced code (Python comments) are not headings
+    text = text.replace(/^```[\s\S]*?^```/gm, m => m.replace(/^#/gm, '\u0002#'));
+    const chunks = text.split(/^# (.+)$/m).map(c => c.replace(/\u0002/g, ''));
     for (let i = 1; i < chunks.length; i += 2) {
       const heading = chunks[i].trim(), body = chunks[i + 1] || '';
       const key = SPECIAL[heading.toLowerCase()];
@@ -178,7 +180,9 @@
     const P = { id: meta.id, title: meta.title, kind: meta.kind, subject: meta.subject, track: meta.track, hours: +(meta.hours || 0),
       github: /^(yes|true)$/i.test(meta.github || ''), updated: meta.updated,
       topics: (meta.topics || '').split(',').map(s => s.trim()).filter(Boolean), sections: [], rubric: [] };
-    const chunks = text.split(/^# (.+)$/m);
+    // '#' lines inside fenced code (Python comments) are not headings
+    text = text.replace(/^```[\s\S]*?^```/gm, m => m.replace(/^#/gm, '\u0002#'));
+    const chunks = text.split(/^# (.+)$/m).map(c => c.replace(/\u0002/g, ''));
     for (let i = 1; i < chunks.length; i += 2) {
       const heading = chunks[i].trim(), body = (chunks[i + 1] || '').trim();
       P.sections.push({ heading, body });
