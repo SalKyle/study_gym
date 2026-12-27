@@ -1,0 +1,1025 @@
+{
+ "version": 1,
+ "updated": "2026-12-27",
+ "resources": [
+  {
+   "id": "uat-prepare",
+   "title": "TMUA preparation: past papers 2016–2023 with worked answers",
+   "by": "UAT-UK",
+   "type": "papers",
+   "url": "https://esat-tmua.ac.uk/prepare/",
+   "units": [
+    "tmua|*"
+   ],
+   "about": "The official source. Past papers with worked answers, plus the official notes on logic and proof that the app's Paper 2 lessons follow.",
+   "fast": "Do the papers timed; read the worked answers only for questions you dropped."
+  },
+  {
+   "id": "warwick-tmua",
+   "title": "TMUA support with video walkthroughs",
+   "by": "University of Warwick, Mathematics",
+   "type": "video",
+   "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support",
+   "units": [
+    "tmua|*"
+   ],
+   "about": "Warwick's free TMUA support: walkthroughs of past questions by topic.",
+   "fast": "Try the question first; open the walkthrough only after you have committed to an answer."
+  },
+  {
+   "id": "pmt-tmua",
+   "title": "TMUA past papers and solutions",
+   "by": "Physics & Maths Tutor",
+   "type": "papers",
+   "url": "https://www.physicsandmathstutor.com/?p=40837",
+   "units": [
+    "tmua|*"
+   ],
+   "about": "Mirror of TMUA papers and solutions, handy offline."
+  },
+  {
+   "id": "step-support",
+   "title": "STEP Support Programme",
+   "by": "University of Cambridge, Faculty of Mathematics",
+   "type": "problems",
+   "url": "https://step.maths.org/",
+   "units": [
+    "tmua|*",
+    "alm|*",
+    "afm|*"
+   ],
+   "about": "Cambridge's free modules: foundation, STEP 2 and STEP 3 assignments with hints and worked solutions. Harder than TMUA, so it is the best training for an 8 or 9.",
+   "fast": "One assignment a week. Attempt, then hints, then the solution."
+  },
+  {
+   "id": "underground",
+   "title": "Underground Mathematics",
+   "by": "University of Cambridge",
+   "type": "problems",
+   "url": "https://undergroundmathematics.org/",
+   "units": [
+    "tmua|*",
+    "alm|*",
+    "afm|*"
+   ],
+   "about": "Rich problems that join A-level topics up. Built by Cambridge for exactly the kind of thinking TMUA rewards."
+  },
+  {
+   "id": "book-of-proof",
+   "title": "Book of Proof (3rd edition), free PDF",
+   "by": "Richard Hammack",
+   "type": "book",
+   "url": "https://richardhammack.github.io/BookOfProof/",
+   "units": [
+    "tmua|Paper 2: The logic of arguments",
+    "tmua|Paper 2: Mathematical proof",
+    "tmua|Paper 2: Errors in proofs",
+    "alm|Proof",
+    "afm|Proof",
+    "cam1|Discrete Mathematics",
+    "uni|Logic and proof",
+    "uni|Mathematics for CS (MIT 6.1200 / Stanford CS103)"
+   ],
+   "about": "The clearest free introduction to logic, sets, conditional statements and proof methods. Chapters 2 (logic) and 4–6 (direct, contrapositive, contradiction) map straight onto TMUA Paper 2.",
+   "fast": "Chapter 2 is about 40 pages and covers almost all of Paper 2's logic."
+  },
+  {
+   "id": "ukmt-smc",
+   "title": "Senior Mathematical Challenge papers",
+   "by": "UKMT",
+   "type": "papers",
+   "url": "https://ukmt.org.uk/senior-challenges/senior-mathematical-challenge",
+   "units": [
+    "tmua|Stretch: Olympiad problem solving",
+    "tmua|Section 1 Part 2: GCSE toolkit"
+   ],
+   "about": "25 multiple-choice problems in 90 minutes: the closest thing to TMUA pacing outside TMUA itself. Recent papers are free."
+  },
+  {
+   "id": "bmo",
+   "title": "British Mathematical Olympiad past papers",
+   "by": "UKMT",
+   "type": "papers",
+   "url": "https://bmos.ukmt.org.uk/home/bmo",
+   "units": [
+    "tmua|Stretch: Olympiad problem solving"
+   ],
+   "about": "BMO1 and BMO2 papers for stretch work once TMUA papers feel routine."
+  },
+  {
+   "id": "tlmaths",
+   "title": "TLMaths A-level Maths",
+   "by": "TLMaths",
+   "type": "video",
+   "url": "https://sites.google.com/view/tlmaths/home/a-level-maths",
+   "units": [
+    "alm|*"
+   ],
+   "about": "About 3,000 short videos organised by spec section (AS and A2, topics A–J), each with matching worksheets.",
+   "fast": "Videos are 3–10 minutes, so watch at 1.5× only for the one sub-skill you are stuck on, or paste a transcript into the app."
+  },
+  {
+   "id": "bicen",
+   "title": "Bicen Maths (YouTube)",
+   "by": "Bicen Maths",
+   "type": "channel",
+   "url": "https://www.youtube.com/results?search_query=bicen+maths",
+   "units": [
+    "alm|*",
+    "afm|*"
+   ],
+   "about": "Widely recommended for Edexcel Maths and Further Maths: full past-paper walkthroughs and topic videos.",
+   "fast": "Use the past-paper walkthroughs as answer checks rather than lessons."
+  },
+  {
+   "id": "examsolutions",
+   "title": "ExamSolutions A-level Maths and Further Maths",
+   "by": "Stuart Sidders",
+   "type": "video",
+   "url": "https://examsolutions.net/a-level-maths",
+   "units": [
+    "alm|*",
+    "afm|*"
+   ],
+   "about": "Free video lessons, past papers, mark schemes and worked solutions for every board. No account needed to watch.",
+   "fast": "Go straight to the worked solution for the question type you keep dropping."
+  },
+  {
+   "id": "alevelmathsrevision",
+   "title": "A Level Maths full lesson library (165 lessons)",
+   "by": "John Armstrong",
+   "type": "video",
+   "url": "https://alevelmathsrevision.com/lessons/",
+   "units": [
+    "alm|*"
+   ],
+   "about": "Every Year 1 and Year 2 topic across Pure, Statistics and Mechanics, taught from first principles, with worksheets."
+  },
+  {
+   "id": "mathsgenie",
+   "title": "Maths Genie A Level videos (Edexcel 9MA0)",
+   "by": "Maths Genie",
+   "type": "video",
+   "url": "https://mathsgenie.co.uk/a-level/maths/edexcel/videos",
+   "units": [
+    "alm|*"
+   ],
+   "about": "Topic videos plus exam questions arranged by topic with solutions."
+  },
+  {
+   "id": "drfrost",
+   "title": "Dr Frost Maths",
+   "by": "Jamie Frost",
+   "type": "problems",
+   "url": "https://www.drfrost.org/students",
+   "units": [
+    "alm|*",
+    "afm|*",
+    "tmua|Section 1 Part 2: GCSE toolkit"
+   ],
+   "about": "Free student accounts: a huge auto-marked question bank and slide decks by topic.",
+   "fast": "Use it for volume practice after a lesson here."
+  },
+  {
+   "id": "mrbarton-notes",
+   "title": "A Level notes, videos and examples (collection)",
+   "by": "Mr Barton Maths",
+   "type": "notes",
+   "url": "https://mrbartonmaths.com/students/a-level/a-level-notes.html",
+   "units": [
+    "alm|*",
+    "afm|*"
+   ],
+   "about": "A curated index of free revision notes and video series from many teachers, by module."
+  },
+  {
+   "id": "pmt-alevel",
+   "title": "A-level Maths past papers by board",
+   "by": "Physics & Maths Tutor",
+   "type": "papers",
+   "url": "https://www.physicsandmathstutor.com/past-papers/a-level-maths-papers",
+   "units": [
+    "alm|*",
+    "afm|*"
+   ],
+   "about": "Past papers and mark schemes for every board, plus topic-sorted questions."
+  },
+  {
+   "id": "step-alevel-notes",
+   "title": "A-level notes for STEP preparation",
+   "by": "STEP Support Programme",
+   "type": "notes",
+   "url": "https://step.maths.org/node/13",
+   "units": [
+    "alm|*",
+    "afm|*"
+   ],
+   "about": "Short notes on the A-level content STEP assumes, written by the Cambridge team."
+  },
+  {
+   "id": "qmul-explained",
+   "title": "A-level Maths Explained",
+   "by": "Queen Mary University of London",
+   "type": "video",
+   "url": "https://www.qmul.ac.uk/maths/about-us/outreach/a-level-maths-explained/index.html",
+   "units": [
+    "alm|*"
+   ],
+   "about": "Short videos showing where each A-level topic turns up in real life. Good for motivation and context, not for exam practice."
+  },
+  {
+   "id": "amsp-fm",
+   "title": "Further Maths videos",
+   "by": "Advanced Maths Support Programme (AMSP)",
+   "type": "video",
+   "url": "https://amsp.org.uk/teachers/a-level-further-mathematics/resources/fm-videos/",
+   "units": [
+    "afm|*"
+   ],
+   "about": "Free videos across the Further Maths content, from the national support programme."
+  },
+  {
+   "id": "mei-fm",
+   "title": "Further Maths videos (AQA)",
+   "by": "MEI",
+   "type": "video",
+   "url": "https://mei.org.uk/resource/FM-Videos-AQA/",
+   "units": [
+    "afm|*"
+   ],
+   "about": "MEI's video series mapped to the AQA Further Maths specification; the content is shared with other boards."
+  },
+  {
+   "id": "craigndave-yt",
+   "title": "Craig 'n' Dave OCR A-level CS videos",
+   "by": "Craig 'n' Dave",
+   "type": "video",
+   "url": "https://www.youtube.com/@CraigDave",
+   "units": [
+    "ocs|*"
+   ],
+   "about": "A short video for every specification point of OCR H446 (about 160 videos), the standard free route through the course.",
+   "fast": "Videos run 5–15 minutes; paste a transcript into the app to turn each into notes."
+  },
+  {
+   "id": "craigndave-free",
+   "title": "Free OCR H046/H446 cheat sheets",
+   "by": "Craig 'n' Dave",
+   "type": "notes",
+   "url": "https://craigndave.org/product-tag/h046-h446-free/",
+   "units": [
+    "ocs|*"
+   ],
+   "about": "One-page summaries by topic. Quicker than the videos for revision."
+  },
+  {
+   "id": "isaac-cs",
+   "title": "Isaac Computer Science (now Ada Computer Science)",
+   "by": "University of Cambridge and Raspberry Pi Foundation",
+   "type": "course",
+   "url": "https://teachcomputing.org/isaac-computer-science",
+   "units": [
+    "ocs|*"
+   ],
+   "about": "A free online textbook and auto-marked question bank covering the full AQA and OCR A-level CS specifications, built by Cambridge's Computer Science department. It has since been relaunched as Ada Computer Science.",
+   "fast": "Text first: read the topic page, then do its questions. No video needed."
+  },
+  {
+   "id": "mit-6042-text",
+   "title": "Mathematics for Computer Science (textbook PDF)",
+   "by": "Lehman, Leighton and Meyer (MIT 6.042J)",
+   "type": "book",
+   "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook_pdf/",
+   "units": [
+    "uni|Mathematics for CS (MIT 6.1200 / Stanford CS103)",
+    "cam1|Discrete Mathematics",
+    "uni|Logic and proof",
+    "tmua|Paper 2: Mathematical proof",
+    "cam1|Introduction to Probability"
+   ],
+   "about": "The free MIT textbook: proofs, induction, number theory, graphs, counting and probability. About 1,000 pages; read the chapters that match the topic."
+  },
+  {
+   "id": "mit-6042-course",
+   "title": "MIT 6.042J Mathematics for Computer Science (2015): lectures and problem sets",
+   "by": "MIT OpenCourseWare",
+   "type": "course",
+   "url": "https://www.ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015",
+   "units": [
+    "uni|Mathematics for CS (MIT 6.1200 / Stanford CS103)",
+    "cam1|Discrete Mathematics"
+   ],
+   "about": "Video lectures, in-class problems and problem sets with solutions.",
+   "fast": "Read the textbook chapter instead of the video; do the in-class problems."
+  },
+  {
+   "id": "erickson",
+   "title": "Algorithms (free textbook, CC-BY)",
+   "by": "Jeff Erickson, University of Illinois",
+   "type": "book",
+   "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+   "units": [
+    "uni|Algorithms (MIT 6.006 and 6.046, Stanford CS161)",
+    "uni|Advanced algorithms and complexity",
+    "cam1|Algorithms 1 and 2",
+    "ocs|2.3 Algorithms"
+   ],
+   "about": "A beautifully written algorithms book: recursion, dynamic programming, greedy, graphs, NP-hardness. Many exercises.",
+   "fast": "Chapters are self-contained; the recursion and dynamic programming chapters are the best in print."
+  },
+  {
+   "id": "mit-6006",
+   "title": "MIT 6.006 Introduction to Algorithms (Spring 2020)",
+   "by": "MIT OpenCourseWare",
+   "type": "course",
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+   "units": [
+    "uni|Algorithms (MIT 6.006 and 6.046, Stanford CS161)",
+    "cam1|Algorithms 1 and 2",
+    "ocs|1.4 Data types, structures and algorithms",
+    "ocs|2.3 Algorithms"
+   ],
+   "about": "Lecture videos, lecture notes, and problem sets with solutions. Lectures: 1 intro, 2 data structures, 3 sorting, 4 hashing, 5 linear sorting, 6–7 binary trees and AVL, 8 heaps, 9 BFS, 10 DFS, 11 weighted shortest paths, 12 Bellman-Ford, 13 Dijkstra, then dynamic programming.",
+   "fast": "Every lecture has written notes: read those at your own pace and keep the video for the parts you cannot follow."
+  },
+  {
+   "id": "tsinghua-dsa",
+   "title": "Data Structures and Algorithms (Tsinghua)",
+   "by": "Junhui Deng, Tsinghua University",
+   "type": "course",
+   "url": "https://www.coursera.org/specializations/data-structures-algorithms-tsinghua",
+   "units": [
+    "uni|Algorithms (MIT 6.006 and 6.046, Stanford CS161)",
+    "cam1|Algorithms 1 and 2"
+   ],
+   "about": "Tsinghua's famous data structures course in English, four parts. Taught by a former IOI China head coach. Coursera usually lets you audit for free."
+  },
+  {
+   "id": "cs3110",
+   "title": "OCaml Programming: Correct + Efficient + Beautiful",
+   "by": "Michael Clarkson et al., Cornell CS 3110",
+   "type": "book",
+   "url": "https://cs3110.github.io/textbook/cover.html",
+   "units": [
+    "cam1|Foundations of Computer Science (OCaml)",
+    "uni|Programming languages"
+   ],
+   "about": "Free open-source textbook for functional programming in OCaml, with over 200 short videos embedded. The closest free match to Cambridge's Foundations of CS.",
+   "fast": "The text expands on each video, so you can skip most videos and just read."
+  },
+  {
+   "id": "cam-founds-old",
+   "title": "Foundations of Computer Science: course notes and exercises (Paulson)",
+   "by": "University of Cambridge Computer Laboratory",
+   "type": "notes",
+   "url": "https://www.cl.cam.ac.uk/teaching/0708/FoundsCS/",
+   "units": [
+    "cam1|Foundations of Computer Science (OCaml)"
+   ],
+   "about": "Larry Paulson's Part IA course page (2007–08, in Standard ML, OCaml's close cousin): course notes PDF, practical exercises and sample programs. The ideas are the same as today's OCaml course."
+  },
+  {
+   "id": "composing-programs",
+   "title": "Composing Programs",
+   "by": "John DeNero, UC Berkeley (CS 61A)",
+   "type": "book",
+   "url": "https://www.composingprograms.com",
+   "units": [
+    "uni|Programming and software engineering",
+    "uni|Programming languages",
+    "ocs|2.2 Problem solving and programming",
+    "ds|Programming for data"
+   ],
+   "about": "The free CS 61A textbook: SICP's ideas (abstraction, higher-order functions, recursion, interpreters) in Python."
+  },
+  {
+   "id": "cs61a",
+   "title": "CS 61A Structure and Interpretation of Computer Programs (Fall 2023)",
+   "by": "UC Berkeley",
+   "type": "course",
+   "url": "https://inst.eecs.berkeley.edu/~cs61a/fa23",
+   "units": [
+    "uni|Programming and software engineering",
+    "uni|Programming languages"
+   ],
+   "about": "Lectures, labs, homework and projects (Hog, Cats, Ants, Scheme interpreter) with autograders.",
+   "fast": "Do the labs and projects; read Composing Programs rather than watching lectures."
+  },
+  {
+   "id": "sicp-harvey",
+   "title": "Brian Harvey's CS 61A archive (SICP in Scheme)",
+   "by": "Brian Harvey, UC Berkeley",
+   "type": "course",
+   "url": "https://people.eecs.berkeley.edu/~bh/61a-pages",
+   "units": [
+    "uni|Programming languages",
+    "cam1|Foundations of Computer Science (OCaml)"
+   ],
+   "about": "The classic Scheme version of 61A with the online SICP textbook and old lecture videos."
+  },
+  {
+   "id": "cs50x",
+   "title": "CS50x Introduction to Computer Science",
+   "by": "Harvard University",
+   "type": "course",
+   "url": "https://cs50.harvard.edu/x/2024/",
+   "units": [
+    "uni|Programming and software engineering",
+    "ocs|1.2 Software and software development",
+    "ocs|2.2 Problem solving and programming"
+   ],
+   "about": "Free OpenCourseWare: eleven weeks covering C, Python, SQL and web, with ten problem sets and a final project that get automated feedback.",
+   "fast": "Each week has written notes; read them and spend your time on the problem sets."
+  },
+  {
+   "id": "missing-semester",
+   "title": "The Missing Semester of Your CS Education",
+   "by": "MIT CSAIL",
+   "type": "course",
+   "url": "https://missing.csail.mit.edu/",
+   "units": [
+    "uni|Programming and software engineering",
+    "ds|Programming for data",
+    "ds|Data engineering at scale"
+   ],
+   "about": "Shell, Git, editors, debugging, scripting: the tools no course teaches. Directly useful at work.",
+   "fast": "Every lecture has full written notes on the page; you never need the video."
+  },
+  {
+   "id": "3b1b-la",
+   "title": "Essence of Linear Algebra",
+   "by": "Grant Sanderson (3Blue1Brown)",
+   "type": "video",
+   "url": "https://3blue1brown.com/topics/linear-algebra",
+   "units": [
+    "uni|Linear algebra (MIT 18.06)",
+    "afm|Matrices",
+    "ds|Mathematics for machine learning",
+    "cam1|Introduction to Graphics"
+   ],
+   "about": "Fifteen short animated chapters giving the geometric picture: vectors, span, linear maps as matrices, determinants, inverses, eigenvectors, change of basis.",
+   "fast": "About 2.5 hours in total and worth watching: the animation is the point. The app's matrix lessons have an interactive version."
+  },
+  {
+   "id": "3b1b-calc",
+   "title": "Essence of Calculus",
+   "by": "Grant Sanderson (3Blue1Brown)",
+   "type": "video",
+   "url": "https://3blue1brown.com/topics/calculus",
+   "units": [
+    "alm|Differentiation",
+    "alm|Integration",
+    "tmua|MM6 Differentiation",
+    "tmua|MM7 Integration",
+    "uni|Calculus, analysis and probability for CS"
+   ],
+   "about": "Calculus built from scratch visually, so it feels like something you could have invented."
+  },
+  {
+   "id": "mit-1806sc",
+   "title": "MIT 18.06SC Linear Algebra (Gilbert Strang)",
+   "by": "MIT OpenCourseWare",
+   "type": "course",
+   "url": "https://ocw.mit.edu/18-06SCF11",
+   "units": [
+    "uni|Linear algebra (MIT 18.06)",
+    "afm|Matrices",
+    "ds|Mathematics for machine learning"
+   ],
+   "about": "Strang's lectures plus problem-solving videos, notes and exams with solutions: the most watched linear algebra course in the world.",
+   "fast": "Each session has a summary and exercises with solutions; read those first."
+  },
+  {
+   "id": "mit-1806-web",
+   "title": "18.06 course page with Strang's notes",
+   "by": "MIT Mathematics",
+   "type": "notes",
+   "url": "https://web.mit.edu/18.06/www/",
+   "units": [
+    "uni|Linear algebra (MIT 18.06)"
+   ],
+   "about": "Current 18.06 materials, problem sets and exams."
+  },
+  {
+   "id": "mit-18065",
+   "title": "MIT 18.065 Matrix Methods in Data Analysis, Signal Processing and ML",
+   "by": "MIT OpenCourseWare",
+   "type": "course",
+   "url": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/",
+   "units": [
+    "ds|Mathematics for machine learning",
+    "uni|Linear algebra (MIT 18.06)",
+    "ds|Unsupervised learning"
+   ],
+   "about": "Strang on SVD, PCA, least squares, gradient descent and neural nets. The bridge from linear algebra to single-cell PCA."
+  },
+  {
+   "id": "ladr",
+   "title": "Linear Algebra Done Right (4th edition, open access)",
+   "by": "Sheldon Axler",
+   "type": "book",
+   "url": "https://linear.axler.net/",
+   "units": [
+    "uni|Linear algebra (MIT 18.06)"
+   ],
+   "about": "Rigorous, proof-based linear algebra, free from the author, with a video and slides for almost every section. The level of Cambridge's maths courses."
+  },
+  {
+   "id": "mml",
+   "title": "Mathematics for Machine Learning (free PDF)",
+   "by": "Deisenroth, Faisal and Ong",
+   "type": "book",
+   "url": "https://mml-book.com",
+   "units": [
+    "ds|Mathematics for machine learning",
+    "uni|Data science and machine learning"
+   ],
+   "about": "Linear algebra, calculus, probability and optimisation exactly as ML uses them, then PCA, regression, GMMs and SVMs."
+  },
+  {
+   "id": "stat110",
+   "title": "Harvard Stat 110 Probability",
+   "by": "Joe Blitzstein",
+   "type": "course",
+   "url": "https://stat110.hsites.harvard.edu/",
+   "units": [
+    "uni|Calculus, analysis and probability for CS",
+    "cam1|Introduction to Probability",
+    "ds|Statistics foundations",
+    "alm|Statistics",
+    "afm|Option: Further statistics"
+   ],
+   "about": "Lecture videos, handouts, strategic practice problems with solutions, and the free book (probabilitybook.net).",
+   "fast": "The strategic practice sets with solutions are the real gold; use the book over the videos."
+  },
+  {
+   "id": "mit-1805",
+   "title": "MIT 18.05 Introduction to Probability and Statistics (Spring 2022)",
+   "by": "Jeremy Orloff and Jonathan Bloom, MIT OCW",
+   "type": "notes",
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/classes-reading-and-in-class-materials",
+   "units": [
+    "ds|Statistics foundations",
+    "cam1|Introduction to Probability",
+    "alm|Statistics",
+    "afm|Option: Further statistics"
+   ],
+   "about": "A text-only course: short readings for every class (counting, Bayes, random variables, MLE, Bayesian updating, NHST, bootstrap, regression), slides, problem sets and exams with solutions. Online reading questions are on MIT's Open Learning Library.",
+   "fast": "No videos at all, so it is the fastest serious statistics course."
+  },
+  {
+   "id": "statquest",
+   "title": "StatQuest video index",
+   "by": "Josh Starmer",
+   "type": "channel",
+   "url": "https://statquest.org/video-index/",
+   "units": [
+    "ds|*",
+    "alm|Statistics"
+   ],
+   "about": "Clear step-by-step explainers for statistics and ML: PCA, t-SNE, k-means, regression, random forests, ROC, regularisation, and gentle introductions to RNA-seq.",
+   "fast": "Videos are 10–20 minutes; paste the transcript into the app for notes, or watch at 1.5×."
+  },
+  {
+   "id": "inferential",
+   "title": "Computational and Inferential Thinking (Data 8 textbook)",
+   "by": "Adhikari, DeNero and Wagner, UC Berkeley",
+   "type": "book",
+   "url": "https://inferentialthinking.com/",
+   "units": [
+    "ds|Statistics foundations",
+    "ds|Computational statistics",
+    "ds|Programming for data"
+   ],
+   "about": "Free interactive textbook: tables, visualisation, randomness, simulation, hypothesis testing, the bootstrap, regression and classification, all in Python."
+  },
+  {
+   "id": "isl",
+   "title": "An Introduction to Statistical Learning (free PDFs, R and Python editions)",
+   "by": "James, Witten, Hastie, Tibshirani and Taylor",
+   "type": "book",
+   "url": "https://statlearning.com",
+   "units": [
+    "ds|Linear models",
+    "ds|Supervised machine learning",
+    "ds|Unsupervised learning",
+    "uni|Data science and machine learning",
+    "cam1|Machine Learning and Real-world Data"
+   ],
+   "about": "The standard first ML textbook with labs in Python. Each chapter has a free video lecture series too."
+  },
+  {
+   "id": "esl",
+   "title": "The Elements of Statistical Learning (free PDF)",
+   "by": "Hastie, Tibshirani and Friedman",
+   "type": "book",
+   "url": "http://www-stat.stanford.edu/~tibs/ElemStatLearn/",
+   "units": [
+    "ds|Supervised machine learning",
+    "ds|Linear models",
+    "ds|Unsupervised learning"
+   ],
+   "about": "ISL's more mathematical big brother. Use it when ISL leaves you wanting the derivation."
+  },
+  {
+   "id": "msmb",
+   "title": "Modern Statistics for Modern Biology",
+   "by": "Susan Holmes and Wolfgang Huber",
+   "type": "book",
+   "url": "https://www.huber.embl.de/msmb/",
+   "units": [
+    "ds|Genomics data science",
+    "ds|Statistics foundations",
+    "ds|Unsupervised learning",
+    "uni|Computational biology"
+   ],
+   "about": "Free online book: statistics for high-throughput biology in R and Bioconductor, from testing and mixture models to clustering, multivariate methods and images."
+  },
+  {
+   "id": "fpp3",
+   "title": "Forecasting: Principles and Practice (3rd edition)",
+   "by": "Hyndman and Athanasopoulos",
+   "type": "book",
+   "url": "https://otexts.com/fpp3/",
+   "units": [
+    "ds|Time series and sequential data"
+   ],
+   "about": "The free standard text on time series and forecasting."
+  },
+  {
+   "id": "whatif",
+   "title": "Causal Inference: What If",
+   "by": "Miguel Hernán and James Robins",
+   "type": "book",
+   "url": "https://miguelhernan.org/whatifbook",
+   "units": [
+    "ds|Experimental design and causal inference"
+   ],
+   "about": "The free causal inference text from Harvard epidemiology: potential outcomes, confounding, IP weighting, g-methods."
+  },
+  {
+   "id": "mixtape",
+   "title": "Causal Inference: The Mixtape (online edition)",
+   "by": "Scott Cunningham",
+   "type": "book",
+   "url": "https://mixtape.scunning.com/",
+   "units": [
+    "ds|Experimental design and causal inference"
+   ],
+   "about": "Free online edition with runnable code: DAGs, matching, regression discontinuity, instrumental variables, difference-in-differences, synthetic control."
+  },
+  {
+   "id": "cs229",
+   "title": "Stanford CS229 Machine Learning",
+   "by": "Andrew Ng et al., Stanford",
+   "type": "course",
+   "url": "https://cs229.stanford.edu/",
+   "units": [
+    "ds|Supervised machine learning",
+    "ds|Unsupervised learning",
+    "uni|Data science and machine learning"
+   ],
+   "about": "Main notes (a free book in themselves), section notes and problem sets. The 2018 lectures are on YouTube; Stanford Engineering Everywhere hosts the classic 2008 version.",
+   "fast": "The main notes PDF covers the whole course; read it instead of watching."
+  },
+  {
+   "id": "cs229-see",
+   "title": "CS229 on Stanford Engineering Everywhere",
+   "by": "Stanford",
+   "type": "video",
+   "url": "https://see.stanford.edu/Course/CS229",
+   "units": [
+    "ds|Supervised machine learning"
+   ],
+   "about": "The classic Andrew Ng lectures with handouts and full lecture transcripts on the page.",
+   "fast": "Each lecture has a written transcript on SEE: read it at reading speed."
+  },
+  {
+   "id": "prml",
+   "title": "Pattern Recognition and Machine Learning (free PDF)",
+   "by": "Christopher Bishop, Microsoft Research",
+   "type": "book",
+   "url": "https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/",
+   "units": [
+    "ds|Supervised machine learning",
+    "ds|Unsupervised learning",
+    "uni|Data science and machine learning"
+   ],
+   "about": "The Bayesian classic, now free: graphical models, mixture models and EM, approximate inference."
+  },
+  {
+   "id": "dlbook",
+   "title": "Deep Learning (free online)",
+   "by": "Goodfellow, Bengio and Courville",
+   "type": "book",
+   "url": "http://www.deeplearningbook.org/",
+   "units": [
+    "ds|Deep learning",
+    "uni|Data science and machine learning"
+   ],
+   "about": "The standard deep learning text. Part I is a compact review of the maths you need."
+  },
+  {
+   "id": "d2l",
+   "title": "Dive into Deep Learning",
+   "by": "Zhang, Lipton, Li and Smola",
+   "type": "book",
+   "url": "https://d2l.ai",
+   "units": [
+    "ds|Deep learning",
+    "uni|Data science and machine learning",
+    "uni|Artificial intelligence"
+   ],
+   "about": "Interactive book where every idea is code you run (PyTorch), from linear regression to transformers."
+  },
+  {
+   "id": "cs231n-notes",
+   "title": "CS231n course notes",
+   "by": "Karpathy, Johnson et al., Stanford",
+   "type": "notes",
+   "url": "https://cs231n.github.io/",
+   "units": [
+    "ds|Deep learning",
+    "uni|Graphics, vision and interaction"
+   ],
+   "about": "Probably the best notes ever written on backprop, neural nets and CNNs. Readable on their own."
+  },
+  {
+   "id": "cs231n",
+   "title": "CS231n Convolutional Neural Networks for Visual Recognition (2017)",
+   "by": "Stanford",
+   "type": "course",
+   "url": "https://cs231n.stanford.edu/2017/",
+   "units": [
+    "ds|Deep learning",
+    "uni|Graphics, vision and interaction"
+   ],
+   "about": "The 2017 lectures and assignments (k-NN, SVM, softmax, two-layer net, BatchNorm, dropout, ConvNets).",
+   "fast": "Read the notes; do assignments 1 and 2; watch only where stuck."
+  },
+  {
+   "id": "cs224n",
+   "title": "CS224N NLP with Deep Learning (Spring 2024)",
+   "by": "Christopher Manning et al., Stanford",
+   "type": "course",
+   "url": "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1246/index.html",
+   "units": [
+    "ds|Deep learning",
+    "uni|Artificial intelligence"
+   ],
+   "about": "Word vectors, backprop, RNNs, attention and transformers through to large language models. Slides, notes and assignments."
+  },
+  {
+   "id": "cs188",
+   "title": "CS 188 Introduction to Artificial Intelligence (Fall 2018)",
+   "by": "UC Berkeley",
+   "type": "course",
+   "url": "https://inst.eecs.berkeley.edu/~cs188/fa18/",
+   "units": [
+    "uni|Artificial intelligence"
+   ],
+   "about": "Search, games, MDPs, reinforcement learning, Bayes nets and the famous Pacman projects. ZIPs of all lecture PDFs, homework and sections."
+  },
+  {
+   "id": "sutton-barto",
+   "title": "Reinforcement Learning: An Introduction (2nd edition, free PDF)",
+   "by": "Sutton and Barto",
+   "type": "book",
+   "url": "http://incompleteideas.net/book/the-book-2nd.html",
+   "units": [
+    "uni|Artificial intelligence"
+   ],
+   "about": "The reinforcement learning textbook, free from the authors."
+  },
+  {
+   "id": "nand2tetris",
+   "title": "From Nand to Tetris",
+   "by": "Noam Nisan and Shimon Schocken",
+   "type": "course",
+   "url": "https://www.nand2tetris.org/",
+   "units": [
+    "uni|Hardware and machine-level programming",
+    "cam1|Digital Electronics",
+    "ocs|1.1 Processors, input, output and storage",
+    "uni|Programming languages"
+   ],
+   "about": "Build a computer from Nand gates up: ALU, CPU, assembler, virtual machine, compiler, OS. Twelve projects; everything free.",
+   "fast": "Lecture notes and project specs are on the site; the projects are the course."
+  },
+  {
+   "id": "cmu-15213",
+   "title": "CMU 15-213 Introduction to Computer Systems",
+   "by": "Carnegie Mellon University",
+   "type": "course",
+   "url": "https://www.cs.cmu.edu/~213/schedule.html",
+   "units": [
+    "uni|Hardware and machine-level programming",
+    "uni|Systems"
+   ],
+   "about": "Slides for every lecture (bits and integers, machine code, caches, linking, processes, virtual memory, I/O, networking, concurrency) mapped to CS:APP chapters, plus the famous labs.",
+   "fast": "Slides plus the readings beat the recordings."
+  },
+  {
+   "id": "ostep",
+   "title": "Operating Systems: Three Easy Pieces",
+   "by": "Remzi and Andrea Arpaci-Dusseau",
+   "type": "book",
+   "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+   "units": [
+    "uni|Systems",
+    "cam1|Operating Systems",
+    "ocs|1.2 Software and software development"
+   ],
+   "about": "Free, funny, clear OS book: virtualisation, concurrency, persistence. Short chapters with homework simulators."
+  },
+  {
+   "id": "kleppmann-notes",
+   "title": "Distributed Systems lecture notes",
+   "by": "Martin Kleppmann, University of Cambridge",
+   "type": "notes",
+   "url": "https://www.cl.cam.ac.uk/teaching/2122/ConcDisSys/dist-sys-notes.pdf",
+   "units": [
+    "uni|Systems",
+    "uni|System design and scalability",
+    "ds|Data engineering at scale"
+   ],
+   "about": "Kleppmann's Cambridge Part IB notes: time and clocks, replication, quorums, consensus, CRDTs.",
+   "fast": "About 80 pages; reading them is faster than the videos."
+  },
+  {
+   "id": "kleppmann-videos",
+   "title": "Distributed Systems lecture series",
+   "by": "Martin Kleppmann",
+   "type": "video",
+   "url": "https://www.youtube.com/playlist?list=PLeKd45zvjcDFUEv_ohr_HdUFe97RItdiB",
+   "units": [
+    "uni|Systems",
+    "uni|System design and scalability"
+   ],
+   "about": "The eight-lecture Cambridge course on YouTube, matching the notes."
+  },
+  {
+   "id": "cam-concdis",
+   "title": "Concurrent and Distributed Systems course page",
+   "by": "University of Cambridge Computer Laboratory",
+   "type": "course",
+   "url": "https://www.cl.cam.ac.uk/teaching/2627/ConcDisSys/",
+   "units": [
+    "uni|Systems"
+   ],
+   "about": "The current Cambridge course page."
+  },
+  {
+   "id": "cmu-15445",
+   "title": "CMU 15-445 Database Systems (Fall 2024)",
+   "by": "Andy Pavlo, Carnegie Mellon",
+   "type": "course",
+   "url": "https://15445.courses.cs.cmu.edu/fall2024/",
+   "units": [
+    "uni|Databases and data management",
+    "cam1|Databases",
+    "ocs|1.3 Exchanging data"
+   ],
+   "about": "Storage, buffer pools, indexes, query execution, concurrency control and recovery, with the BusTub project. Lectures are on YouTube.",
+   "fast": "Slides and notes per lecture; the projects teach more than the videos."
+  },
+  {
+   "id": "boneh-crypto",
+   "title": "Online Cryptography Course",
+   "by": "Dan Boneh, Stanford",
+   "type": "course",
+   "url": "https://crypto.stanford.edu/~dabo/courses/OnlineCrypto/",
+   "units": [
+    "uni|Security and cryptography",
+    "cam1|Software and Security Engineering"
+   ],
+   "about": "All the lectures of Crypto I with slides, plus the free Boneh–Shoup textbook: stream and block ciphers, MACs, authenticated encryption, public-key crypto."
+  },
+  {
+   "id": "crafting",
+   "title": "Crafting Interpreters (free online)",
+   "by": "Robert Nystrom",
+   "type": "book",
+   "url": "https://craftinginterpreters.com",
+   "units": [
+    "uni|Programming languages",
+    "uni|Theory of computation (Cambridge Computation Theory)"
+   ],
+   "about": "Build two complete interpreters, tree-walking in Java and bytecode in C. Every line of code is in the book."
+  },
+  {
+   "id": "sc-best",
+   "title": "Single-cell Best Practices (online book)",
+   "by": "Theis lab and the Single-cell Best Practices Consortium",
+   "type": "book",
+   "url": "https://www.sc-best-practices.org",
+   "units": [
+    "ds|Genomics data science",
+    "uni|Computational biology"
+   ],
+   "about": "The living companion to Heumos et al. (2023, Nature Reviews Genetics): QC, normalisation, feature selection, dimensionality reduction, clustering, annotation, integration and more, as runnable scanpy notebooks. The closest match to the work you do.",
+   "fast": "Read the chapter, run its notebook on public data."
+  },
+  {
+   "id": "heumos-2023",
+   "title": "Best practices for single-cell analysis across modalities (paper)",
+   "by": "Heumos et al., Nature Reviews Genetics 2023",
+   "type": "notes",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10066026",
+   "units": [
+    "ds|Genomics data science"
+   ],
+   "about": "The review behind the book, free on PubMed Central. Read it once end to end."
+  },
+  {
+   "id": "luecken-2019",
+   "title": "Current best practices in single-cell RNA-seq analysis: a tutorial",
+   "by": "Luecken and Theis, Molecular Systems Biology 2019",
+   "type": "notes",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6582955",
+   "units": [
+    "ds|Genomics data science"
+   ],
+   "about": "The 2019 tutorial that defined the standard scRNA-seq workflow. Still the cleanest overview of each step and why."
+  },
+  {
+   "id": "osca",
+   "title": "Orchestrating Single-Cell Analysis with Bioconductor (OSCA)",
+   "by": "Amezquita, Lun, Hicks, Gottardo",
+   "type": "book",
+   "url": "https://www.bioconductor.org/books/release/OSCA",
+   "units": [
+    "ds|Genomics data science"
+   ],
+   "about": "The R/Bioconductor view of the same workflow, with deeper statistical reasoning (Aaron Lun's chapters on normalisation and feature selection are excellent). CC BY 4.0."
+  },
+  {
+   "id": "hbc-scrna",
+   "title": "Single-cell RNA-seq analysis workshop",
+   "by": "Harvard Chan Bioinformatics Core",
+   "type": "course",
+   "url": "https://hbctraining.github.io/scRNA-seq_online/schedule/links-to-lessons.html",
+   "units": [
+    "ds|Genomics data science"
+   ],
+   "about": "Self-paced lessons: experimental design, raw data to counts, QC, normalisation, integration, clustering, marker genes (in Seurat).",
+   "fast": "Text lessons; no video needed."
+  },
+  {
+   "id": "hbc-intro",
+   "title": "Introduction to single-cell RNA-seq",
+   "by": "Harvard Chan Bioinformatics Core",
+   "type": "course",
+   "url": "https://hbctraining.github.io/Intro-to-scRNAseq",
+   "units": [
+    "ds|Genomics data science"
+   ],
+   "about": "The newer hands-on workshop version."
+  },
+  {
+   "id": "hemberg",
+   "title": "Analysis of single-cell RNA-seq data (course)",
+   "by": "Hemberg lab",
+   "type": "course",
+   "url": "https://hemberg-lab.github.io/scRNA.seq.course/",
+   "units": [
+    "ds|Genomics data science"
+   ],
+   "about": "A long-running open course from the Sanger-era Hemberg lab covering the analysis pipeline in depth."
+  },
+  {
+   "id": "hbc-list",
+   "title": "Curated online bioinformatics training",
+   "by": "Harvard Chan Bioinformatics Core",
+   "type": "notes",
+   "url": "https://hbctraining.github.io/bioinformatics_online/lists/online_trainings.html",
+   "units": [
+    "ds|Genomics data science",
+    "uni|Computational biology"
+   ],
+   "about": "HBC's own list of the best free bioinformatics material (RNA-seq, scRNA-seq, ChIP-seq, R)."
+  },
+  {
+   "id": "scanpy",
+   "title": "Scanpy documentation and tutorials",
+   "by": "scverse",
+   "type": "notes",
+   "url": "https://scanpy.readthedocs.io/",
+   "units": [
+    "ds|Genomics data science"
+   ],
+   "about": "The Python toolkit you use at work. The tutorials (PBMC3k especially) are the fastest hands-on practice."
+  },
+  {
+   "id": "seurat",
+   "title": "Seurat vignettes",
+   "by": "Satija lab",
+   "type": "notes",
+   "url": "https://satijalab.org/Seurat/",
+   "units": [
+    "ds|Genomics data science"
+   ],
+   "about": "The R counterpart. Worth reading so you can follow papers and colleagues who use it."
+  }
+ ]
+}

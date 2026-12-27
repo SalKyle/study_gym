@@ -14,6 +14,8 @@ Installing a newer build over an older one keeps your progress.
 
 ## How it works
 - **Projects** are Markdown files in `content/projects`: mini projects to apply a topic and major projects for GitHub, each with a rubric and reviewer questions. Critique comes from Claude (with an API key) or by copying your work into a Claude chat.
+- **Free resources** (`content/resources.json`): a checked catalogue of free university courses, textbooks, notes, problem sets and past papers for every unit, shown on each topic page and in Syllabus, Free resources library. For any video, paste its YouTube transcript and the app turns it into notes (with Claude) or cleaned readable text (without).
+- **Visuals**: lessons contain interactive illustrations (`::: viz` blocks, drawn by `www/viz.js`): graphs with sliders, number lines that test implications, Venn diagrams to shade, truth tables to fill in, matrix transformations, probability distributions, sorting and graph-search step-throughs, k-means, least squares, and step-by-step reveals.
 - **Lessons** are Markdown files in `content/lessons`, written to the standard in `LESSON_GUIDE.md`. They are checked and bundled into the app at build time, so every push to `main` produces new installers with the latest lessons.
 - **Optional Claude**: with your own Anthropic API key (entered in More), the app can write lessons for topics not yet in the library, write fresh questions, mark written answers and act as a tutor. Without a key, written answers are self-marked against the mark scheme.
 - **Storage** is IndexedDB on the device, designed to stay small and fast for years:

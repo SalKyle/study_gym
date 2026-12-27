@@ -1,5 +1,5 @@
-:root{color-scheme:light dark;--bg:#ffffff;--ink:#0d0f12;--mute:#5b6168;--line:#e3e6e8;--card:#f5f7f6;--mint:#b8f5d0;--ok:#137a43;--bad:#c03535;--warn:#b7861f}
-@media (prefers-color-scheme:dark){:root{--bg:#0b0c0e;--ink:#eef1ef;--mute:#9aa1a8;--line:#23262b;--card:#15171a;--ok:#5ee39a;--bad:#ff7b7b;--warn:#e9c46a}}
+:root{color-scheme:light dark;--a1:#1f8f5a;--a2:#2f62c9;--a3:#c0532b;--a4:#8a4fc2;--bg:#ffffff;--ink:#0d0f12;--mute:#5b6168;--line:#e3e6e8;--card:#f5f7f6;--mint:#b8f5d0;--ok:#137a43;--bad:#c03535;--warn:#b7861f}
+@media (prefers-color-scheme:dark){:root{--a1:#5ee39a;--a2:#8fb0ff;--a3:#ff9f7a;--a4:#c9a4ff;--bg:#0b0c0e;--ink:#eef1ef;--mute:#9aa1a8;--line:#23262b;--card:#15171a;--ok:#5ee39a;--bad:#ff7b7b;--warn:#e9c46a}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;overflow-x:clip;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
@@ -74,3 +74,47 @@ details summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;alig
 .back{background:none;border:0;padding:0;min-height:36px;color:var(--mute)}
 .banner{border:2px solid var(--warn);border-radius:12px;padding:10px 14px;margin:12px 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* visuals */
+figure.viz{margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+figure.viz figcaption{margin-top:8px}
+.vz-svg{width:100%;height:auto;display:block;touch-action:none;user-select:none}
+.vz-canvas{width:100%;height:auto;display:block;cursor:pointer;border-radius:10px;background:var(--bg)}
+.vz-grid{stroke:var(--line);stroke-width:1}
+.vz-axis{stroke:var(--mute);stroke-width:1.5}
+.vz-tick{fill:var(--mute);font:12px system-ui,sans-serif}
+.vz-curve{fill:none;stroke-width:2.5;stroke-linejoin:round}
+.vz-band{stroke-width:8;stroke-linecap:round;opacity:.85}
+.vz-cursor{stroke:var(--ink);stroke-dasharray:4 4}
+.vz-knob{fill:var(--ink);cursor:grab}
+.vz-tgrid{stroke:var(--a2);stroke-width:1;opacity:.35}
+.vz-square{fill:var(--a1);fill-opacity:.25;stroke:var(--a1);stroke-width:1.5}
+.vz-eig{stroke:var(--a3);stroke-width:1.5;stroke-dasharray:6 5}
+.vz-vec{stroke-width:3}
+.vz-area{fill:var(--a1);fill-opacity:.3}
+.vz-bar{fill:var(--line)}.vz-bar.on{fill:var(--a1)}.vz-bar.hi{fill:var(--a3)}
+.vz-edge{stroke:var(--mute);stroke-width:2}.vz-arrowhead{fill:var(--mute)}
+.vz-node{fill:var(--bg);stroke:var(--mute);stroke-width:2}.vz-node.front{stroke:var(--a2);stroke-width:3}.vz-node.done{fill:var(--a1);stroke:var(--a1)}.vz-node.cur{fill:var(--ink);stroke:var(--ink)}
+.vz-nlab{font:600 14px system-ui,sans-serif;fill:var(--ink);pointer-events:none}
+.vz-node.cur + .vz-nlab{fill:var(--bg)}
+.vz-centre{stroke:var(--ink);stroke-width:2}
+.vz-res{stroke:var(--a3);stroke-dasharray:3 3}.vz-pt{fill:var(--ink)}
+.vz-read{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0;font-size:14px;align-items:baseline}
+.vz-key::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--k);margin-right:6px;vertical-align:-1px}
+.vz-verdict{font-weight:600}.vz-verdict.ok{color:var(--ok)}.vz-verdict.bad{color:var(--bad)}
+.vz-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.vz-row button{min-height:40px}
+.vz-slider{display:grid;grid-template-columns:2.5em 1fr 3.5em;gap:8px;align-items:center;margin:4px 0;font-size:14px}
+.vz-slider input{padding:0;border:0;background:none;accent-color:var(--a1)}
+.vz-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px}
+.vz-legend{margin:6px 0}
+.vz-scroll{overflow-x:auto}
+.vz-tt{display:table;margin:0}.vz-tt th{font-family:ui-monospace,monospace;font-size:13px;white-space:nowrap}
+.vz-tt td{text-align:center;font-weight:600}.vz-t{color:var(--ok)}.vz-f{color:var(--bad)}
+.vz-cell{min-height:34px;min-width:44px;padding:0 8px}.vz-cell.ok{border-color:var(--ok);color:var(--ok)}.vz-cell.bad{border-color:var(--bad);color:var(--bad)}
+.vz-step{min-height:80px}
+.vz-static svg{width:100%;height:auto}
+/* resources */
+.res{border-top:1px solid var(--line);padding:12px 0}
+.res:first-of-type{border-top:0}
+.res button{min-height:36px}

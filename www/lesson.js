@@ -30,6 +30,9 @@
  *   :::
  *   ::: q numeric d1 id=impl-02 answer=0.5 tol=0.001
  *   ::: q written d3 id=impl-03 marks=4      (parts: --- markscheme (bullets), --- model, --- explanation)
+ *   ::: viz <kind> key=value | Caption   <- a visual aid or interactive illustration, inside a teaching section;
+ *   ...                                       it renders where it stands. Kinds and body formats: see viz.js.
+ *   :::
  *   Optional on every question: sec=<n> (the teaching section it tests, counting teaching sections from 1)
  *   and kind=detail (a question on a specific named fact, condition or exception from the lesson).
  */
@@ -106,7 +109,7 @@
     else errors.push('missing front matter');
     const L = { id: meta.id, title: meta.title, version: +(meta.version || 1), updated: meta.updated, minutes: +(meta.minutes || 0),
       objectives: [], prerequisites: [], sections: [], workedExamples: [], stretch: [], mistakes: [], examTechnique: [],
-      boardNotes: [], summary: [], connections: [], sources: [], retrieval: [], questions: [] };
+      boardNotes: [], summary: [], connections: [], sources: [], retrieval: [], questions: [], visuals: [] };
 
     // pull out ::: blocks first, leaving placeholders, so headings inside blocks are safe
     const blocks = [];
@@ -124,6 +127,12 @@
         const [kind, ...rest] = b.head.trim().split(/\s+/);
         const restStr = rest.join(' ');
         if (kind === 'q') L.questions.push(parseQuestion(restStr, b.body, errors));
+        else if (kind === 'viz') {
+          const [left, caption] = restStr.split('|').map(x => x && x.trim());
+          const [vk, ...va] = (left || '').split(/\s+/);
+          b.viz = L.visuals.length;
+          L.visuals.push({ kind: vk, attrs: attrs(va.join(' ')), caption: caption || '', body: b.body, sec: key ? 0 : L.sections.length + 1 });
+        }
         else if (kind === 'example' || kind === 'stretch') {
           const [left, title] = restStr.split('|').map(s => s && s.trim());
           const d = ((left || '').match(/d([123])/) || [0, kind === 'stretch' ? 3 : 2])[1];
@@ -142,7 +151,7 @@
         }
         continue;
       }
-      const cleaned = plain.replace(/\u0000E\d+\u0000/g, '').trim();
+      const cleaned = plain.replace(/\u0000E(\d+)\u0000/g, (m, n) => (local[+n].viz !== undefined ? '\n\n[[viz:' + local[+n].viz + ']]\n\n' : '')).trim();
       if (key) { L[key] = bullets(cleaned); continue; }
       if (cleaned) L.sections.push({ heading, body: cleaned });
     }

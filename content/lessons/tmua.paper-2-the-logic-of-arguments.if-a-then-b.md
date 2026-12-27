@@ -1,7 +1,7 @@
 ---
 id: tmua.paper-2-the-logic-of-arguments.if-a-then-b
 title: If A then B
-version: 2
+version: 3
 updated: 2026-12-27
 minutes: 100
 ---
@@ -60,6 +60,10 @@ So there is exactly **one** way for *if A then B* to be false: **A true and B fa
 > *If A then B* is false precisely when A is true and B is false.
 
 Everything else in this lesson follows from that sentence.
+
+::: viz truthtable vars=A,B quiz=yes | Fill in the last column from the promise model, then check. Only one row should come out F.
+A -> B
+:::
 
 Now return to your prediction. In *"if 0 = 1, then 2 + 2 = 5"*, the hypothesis $0 = 1$ is false. A false hypothesis can never produce the one bad situation (A true, B false), so the statement is **true**. It is true even though its conclusion is false. Many people find this uncomfortable at first. The next section explains why mathematicians are right to insist on it.
 
@@ -124,6 +128,23 @@ In words: every value that makes A true also makes B true, so the A-set sits ent
 
 For example, take real $x$ with A: $x > 3$ and B: $x^2 > 9$. The A-set is the interval $(3, \infty)$. The B-set is $(-\infty, -3) \cup (3, \infty)$. The first is contained in the second, so *if $x > 3$ then $x^2 > 9$* is true. The reverse containment fails, because $-4$ is in the B-set but not the A-set, so *if $x^2 > 9$ then $x > 3$* is false, with counterexample $x = -4$.
 
+::: viz venn | A is the set where $x > 3$; B is the set where $x^2 > 9$. Shade the values that are in B but not in A: each one is a counterexample to the converse.
+A: values with x > 3 (where the hypothesis holds)
+B: values with x² > 9 (where the conclusion holds)
+subset: A in B
+check: B and not A
+:::
+
+::: viz numberline from=-6 to=6 int=no x=4 | Drag x. While A holds, B holds too: you cannot make the verdict turn red.
+A: x > 3
+B: x^2 > 9
+:::
+
+::: viz numberline from=-6 to=6 int=no x=4 | The converse, "if $x^2 > 9$ then $x > 3$". Drag x until you find a counterexample.
+A: x^2 > 9
+B: x > 3
+:::
+
 This "subset" picture is often the fastest way to answer TMUA questions involving inequalities, because you can solve each condition to get an interval and then simply compare intervals. Keep it in your toolkit.
 
 # Counterexamples: how a "for all" implication fails
@@ -136,6 +157,11 @@ This definition rules out several tempting non-answers:
 - A value where A is false is **never** a counterexample, whatever happens to B. (It is a vacuous case, and vacuous cases are true.)
 - A value where B is true is **never** a counterexample, whatever happens to A.
 - So when hunting for a counterexample, restrict your search to values that satisfy the hypothesis, and among those look for one where the conclusion fails.
+
+::: viz numberline from=-6 to=6 int=no x=3 | "For all real x, if $x^2 > 4$ then $x > 2$." Only values inside the A band can be counterexamples. Find one.
+A: x^2 > 4
+B: x > 2
+:::
 
 Example: *for all integers $n$, if $n$ is prime then $n$ is odd.* Search among primes for one that is not odd: $n = 2$. That single value makes the statement false. Note that $n = 9$ (odd, not prime) is not a counterexample: its hypothesis is false.
 
@@ -151,6 +177,14 @@ $$\text{not (if A then B)} \;\equiv\; \text{not ((not A) or B)} \;\equiv\; \text
 That matches the promise model perfectly: the negation of a promise is the claim that it was broken, and it is broken exactly when A happens and B does not. So:
 
 > The negation of *if A then B* is **A and not B**. It is not an "if" statement at all.
+
+::: viz venn | Each region is a situation: A true or false, B true or false. Compare the three statements, and notice the region outside both circles is shaded for "if A then B" and for "if A then not B".
+A: A is true
+B: B is true
+preset: A -> B | If A then B
+preset: A and not B | Its negation: A and not B
+preset: A -> not B | If A then not B
+:::
 
 Why is "if A then not B" wrong? Because both *if A then B* and *if A then not B* can be true at the same time: whenever A is false, both are vacuously true. A statement and its negation can never be true together, so "if A then not B" cannot be the negation.
 
@@ -199,6 +233,13 @@ You will often meet implications whose parts are themselves compound statements,
 Take *if (A and B) then C*. It is false only when A and B are both true and C is false: one row out of eight. Compare it with *if A then (if B then C)*. This is false only when A is true and the inner implication is false, which needs B true and C false: the same single row. So the two statements are equivalent. This is why mathematicians happily write "if $x$ is an integer and $x > 2$, then …" and "if $x$ is an integer, then if $x > 2$, …" interchangeably.
 
 Now take *if (A or B) then C*. It is false whenever the hypothesis is true and C is false: that is, when C is false and at least one of A, B is true. Three bad rows. It is equivalent to the pair of statements *if A then C* **and** *if B then C*. This is the logic behind proof by cases: to prove that something follows from "$n$ is even or $n$ is odd", you prove it separately from each.
+
+::: viz truthtable vars=A,B,C | Columns 1 and 2 agree in every row, and so do columns 3 and 4. That is what "equivalent" means.
+(A and B) -> C
+A -> (B -> C)
+(A or B) -> C
+(A -> C) and (B -> C)
+:::
 
 You will never be asked to complete a formal truth table in the TMUA, but sketching the relevant rows on scrap paper is often the fastest and safest way to check a tricky equivalence under time pressure.
 

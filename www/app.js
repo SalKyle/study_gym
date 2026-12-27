@@ -22,17 +22,23 @@ let PROJ = {};
 try { PROJ = await (await fetch('content/projects/index.json')).json(); } catch {}
 let QUEUE = [];
 try { QUEUE = await (await fetch('content/queue.json')).json(); } catch {}
+let RES = [];
+try { RES = (await (await fetch('content/resources.json')).json()).resources || []; } catch {}
+const RTYPE = { video: 'Video', book: 'Book', notes: 'Notes', problems: 'Problems', course: 'Course', channel: 'Channel', papers: 'Past papers' };
+const RORDER = { book: 0, notes: 1, course: 2, problems: 3, papers: 4, video: 5, channel: 6 };
+const resFor = id => { const T = TOPICS[id]; return RES.filter(r => (r.topics || []).includes(id) || r.units.includes(T.track + '|' + T.unit) || r.units.includes(T.track + '|*')).sort((a, b) => ((a.topics || []).includes(id) ? -1 : 0) - ((b.topics || []).includes(id) ? -1 : 0) || (a.units.includes(T.track + '|*') - b.units.includes(T.track + '|*')) || RORDER[a.type] - RORDER[b.type]); };
+const isAV = r => ['video', 'channel', 'course'].includes(r.type);
 
 // ---------------- storage (IndexedDB) ----------------
 // Stores: kv (profile, due index), topics (one per topic), cards (one per topic, holding all its review items),
 // months (one per month, holding daily logs), mocks (one per mock), gen (API-written lessons, last 3 versions).
-const STORES = ['kv', 'topics', 'cards', 'months', 'mocks', 'gen', 'projects'];
+const STORES = ['kv', 'topics', 'cards', 'months', 'mocks', 'gen', 'projects', 'notes'];
 let idb = null;
 try {
   idb = await new Promise((res, rej) => {
-    const r = indexedDB.open('studygym', 2);
+    const r = indexedDB.open('studygym', 3);
     r.onupgradeneeded = () => {
-      const d = r.result, defs = [['kv'], ['topics', { keyPath: 'id' }], ['cards', { keyPath: 'topicId' }], ['months', { keyPath: 'ym' }], ['mocks', { keyPath: 'id' }], ['gen', { keyPath: 'id' }], ['projects', { keyPath: 'id' }]];
+      const d = r.result, defs = [['kv'], ['topics', { keyPath: 'id' }], ['cards', { keyPath: 'topicId' }], ['months', { keyPath: 'ym' }], ['mocks', { keyPath: 'id' }], ['gen', { keyPath: 'id' }], ['projects', { keyPath: 'id' }], ['notes', { keyPath: 'id' }]];
       for (const [n, o] of defs) if (!d.objectStoreNames.contains(n)) d.createObjectStore(n, o);
     };
     r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
@@ -188,10 +194,10 @@ function learner(tid) {
 
 // ---------------- router ----------------
 function show(view, param) { S.view = view; S.param = param ?? null; if (view !== 'run') { S.run = null; clearInterval(S.timer); } render(); scrollTo(0, 0); }
-const tabOf = v => ({ track: 'tracks', topic: 'tracks', projects: 'tracks', project: 'tracks', run: S.run?.mode === 'mock' ? 'mock' : 'today' }[v] || v);
+const tabOf = v => ({ track: 'tracks', topic: 'tracks', projects: 'tracks', project: 'tracks', library: 'tracks', vnote: 'tracks', vnotes: 'tracks', run: S.run?.mode === 'mock' ? 'mock' : 'today' }[v] || v);
 function render() {
   document.querySelectorAll('nav.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.v === tabOf(S.view) ? 'page' : 'false'));
-  ({ today: vToday, tracks: vTracks, track: vTrack, topic: vTopic, run: vRun, mock: vMock, progress: vProgress, settings: vSettings, projects: vProjects, project: vProject }[S.view] || vToday)();
+  ({ today: vToday, tracks: vTracks, track: vTrack, topic: vTopic, run: vRun, mock: vMock, progress: vProgress, settings: vSettings, projects: vProjects, project: vProject, library: vLibrary, vnote: vNote, vnotes: vNoteNew }[S.view] || vToday)();
   typeset();
 }
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (['today', 'tracks', 'mock', 'progress', 'settings'].includes(h)) show(h); });
@@ -238,9 +244,11 @@ function vTracks() {
   const written = Object.keys(LIB).length;
   app.innerHTML = `<section class="sec"><div class="wrap"><h1>Syllabus</h1><p class="mute">${Object.keys(TOPICS).length} topics across ${TRACKS.length} tracks. ${written} full lessons in the library so far; new ones arrive with each update.</p>
   <button class="card trk" id="toproj" style="margin-bottom:12px;background:var(--mint);color:#0d0f12"><h3>Projects</h3><p class="small" style="margin:0">${Object.keys(PROJ).length} projects: mini projects to apply each topic, and major projects for your GitHub, critiqued against a rubric.</p></button>
+  <button class="card trk" id="tolib" style="margin-bottom:12px"><h3>Free resources library</h3><p class="small mute" style="margin:0">${RES.length} free courses, books, notes, problem sets and past papers from the universities and teachers behind each track, with the fastest way through each one. Turn any video into notes by pasting its transcript.</p></button>
   <div class="grid2">${TRACKS.map(t => `<button class="card trk" data-track="${t.id}"><h3>${esc(t.name)}</h3><p class="mute small" style="margin:0 0 10px">${trackWritten(t.id)} lessons · ${trackStarted(t.id)} started · ${pct(trackMastery(t.id))}% mastery</p>${bar(trackMastery(t.id))}</button>`).join('')}</div></div></section>`;
   app.querySelectorAll('[data-track]').forEach(b => b.onclick = () => show('track', b.dataset.track));
   $('#toproj').onclick = () => show('projects');
+  $('#tolib').onclick = () => show('library');
 }
 function vTrack() {
   const t = TRACK[S.param];
@@ -270,8 +278,9 @@ function drawNoLesson(id) {
   const pos = QUEUE.indexOf(id);
   $('#lesson').innerHTML = `<div class="card"><p>The full library lesson for this topic has not been written yet${pos >= 0 ? ` (it is number ${pos + 1} in the writing queue)` : ''}. It will arrive in an app update.</p>
   ${canGenerate() ? `<p>You can have Claude write one now with your API key. It is saved on this device.</p><button class="primary" id="gen">Write a lesson now</button><p class="small mute" id="genst"></p>` : `<p class="small mute">Or add your Anthropic API key in More to have lessons written on demand.</p>`}
-  <p class="small">Meanwhile, official sources: ${TRACK[TOPICS[id].track].links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p></div>`;
+  <p class="small">Meanwhile, official sources: ${TRACK[TOPICS[id].track].links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')}</p></div>${resCard(id)}`;
   if ($('#gen')) $('#gen').onclick = () => generateLesson(id);
+  wireRes(id);
 }
 const FORMAT_SPEC = `Write the lesson as a Markdown file in exactly this format:
 ---
@@ -371,7 +380,7 @@ function drawLesson(id, L) {
     <nav class="toc" aria-label="Lesson sections">${parts.map(([a, h]) => `<a href="javascript:void 0" data-go="${a}">${esc(h)}</a>`).join('')}</nav>
     <div class="lesson">
     ${list('By the end you will', L.objectives, 'ob')}${list('You should already know', L.prerequisites, 'pq')}
-    ${L.sections.map((s, i) => `<h2 id="s${i}">${esc(s.heading)}</h2>${md(s.body)}`).join('')}
+    ${L.sections.map((s, i) => `<h2 id="s${i}">${esc(s.heading)}</h2>${withViz(md(s.body))}`).join('')}
     ${L.workedExamples.length ? `<h2 id="we">Worked examples</h2>${L.workedExamples.map((w, i) => `<div class="we"><strong>Example ${i + 1}${w.title ? ': ' + esc(w.title) : ''}</strong> <span class="badge">${'●'.repeat(w.difficulty)}${'○'.repeat(3 - w.difficulty)}</span>${md(w.question)}<details><summary>Try it first, then show the solution</summary>${md(w.solution)}</details></div>`).join('')}` : ''}
     ${L.stretch.length ? `<h2>Stretch</h2>${L.stretch.map(w => `<div class="we"><strong>${esc(w.title || 'Stretch problem')}</strong>${md(w.question)}<details><summary>Show the solution</summary>${md(w.solution)}</details></div>`).join('')}` : ''}
     ${list('Common mistakes', L.mistakes, 'mi')}${list('Exam technique', L.examTechnique, 'ex')}${list('Where exam boards differ', L.boardNotes, 'bn')}${list('Connections', L.connections, 'cn')}${list('Summary', L.summary, 'su')}
@@ -379,11 +388,14 @@ function drawLesson(id, L) {
     ${list('Sources and further reading', L.sources, 'so')}
     </div>
     ${(() => { const ps = Object.entries(PROJ).filter(([, p]) => p.topics.includes(id)); return ps.length ? `<div class="card" style="margin-top:20px"><h2>Apply it</h2><p class="small mute">Projects that use this topic.</p>${ps.map(([pid, p]) => `<button class="topic" data-proj="${esc(pid)}"><span class="badge">${p.kind}</span><span style="flex:1">${esc(p.title)}</span><span class="small mute">${p.hours} h</span></button>`).join('')}</div>` : ''; })()}
+    ${resCard(id)}
     <div class="card" id="pr" style="margin-top:20px"><h2>Practise</h2><p class="small mute">${L.questions.length} questions in this lesson. The whole-lesson check asks at least one question on every section, plus the fine details that usually slip from memory, and shows which sections need another read.</p><div class="row"><button class="primary" id="prac" ${L.questions.length ? '' : 'disabled'}>Practise ${Math.min(n, L.questions.length)} questions</button><button id="chk" ${L.questions.length ? '' : 'disabled'}>Whole-lesson check</button>${canGenerate() ? '<button id="more">New questions at my level</button>' : ''}</div><p class="small mute" id="morest"></p></div>
     ${canGenerate() ? `<div class="card" style="margin-top:12px"><h2>Ask your tutor</h2><textarea id="tq" rows="3" placeholder="What are you stuck on?"></textarea><div class="row" style="margin-top:8px"><button id="ta">Ask</button></div><div id="tans" class="lesson"></div></div>` : ''}
     ${L.source === 'generated' && canGenerate() ? '<div class="row" style="margin-top:16px"><button id="regen">Rewrite this lesson</button></div><p class="small mute" id="genst"></p>' : ''}`;
   app.querySelectorAll('[data-proj]').forEach(b => b.onclick = () => show('project', b.dataset.proj));
   app.querySelectorAll('[data-go]').forEach(a => a.onclick = () => document.getElementById(a.dataset.go)?.scrollIntoView({ behavior: 'smooth' }));
+  if (window.Viz) app.querySelectorAll('figure[data-viz]').forEach(f => { const v = L.visuals[+f.dataset.viz]; if (v) Viz.mount(f, v, md); });
+  wireRes(id);
   $('#prac').onclick = async () => { await loadCards(id); startRun(spread(L, n, S.cards[id]?.items || {}).map(q => ({ q, topicId: id })), 'practice', () => show('topic', id)); };
   $('#chk').onclick = async () => { await loadCards(id); startRun(lessonCheck(L, S.cards[id]?.items || {}).map(q => ({ q, topicId: id })), 'check', null, { lesson: L, topic: id }); };
   if ($('#more')) $('#more').onclick = () => moreQuestions(id);
@@ -628,6 +640,105 @@ async function finishMock() {
   next();
 }
 
+
+// ---------------- visuals ----------------
+const withViz = h => h.replace(/<p>\[\[viz:(\d+)\]\]<\/p>/g, '<figure data-viz="$1"></figure>');
+window.typesetEl = el => typeset(el);
+
+// ---------------- free resources and video notes ----------------
+function resRow(r, topicId) {
+  return `<div class="res"><div class="row" style="justify-content:space-between;align-items:baseline;gap:8px"><a href="${esc(r.url)}" target="_blank" rel="noopener"><strong>${esc(r.title)}</strong></a><span class="badge">${RTYPE[r.type]}</span></div>
+  <div class="small mute">${esc(r.by)}</div><p class="small" style="margin:6px 0">${esc(r.about)}</p>${r.fast ? `<p class="small" style="margin:0 0 6px"><b>Fastest route:</b> ${esc(r.fast)}</p>` : ''}
+  ${isAV(r) ? `<button class="small" data-vn="${esc(r.id)}" data-vt="${esc(topicId || '')}">Make notes from a transcript</button>` : ''}</div>`;
+}
+function resCard(id) {
+  const rs = resFor(id); if (!rs.length) return '';
+  const first = rs.slice(0, 4), rest = rs.slice(4);
+  return `<div class="card" style="margin-top:20px" id="rsc"><h2>Free resources for this topic</h2><p class="small mute">Reading is usually faster than watching, so books and notes come first. For any video, paste its transcript to get notes in seconds.</p>
+  ${first.map(r => resRow(r, id)).join('')}${rest.length ? `<details><summary class="small">${rest.length} more</summary>${rest.map(r => resRow(r, id)).join('')}</details>` : ''}</div>`;
+}
+function wireRes(topicId) { app.querySelectorAll('[data-vn]').forEach(b => b.onclick = () => show('vnotes', { res: b.dataset.vn, topic: b.dataset.vt || topicId || '' })); }
+async function vLibrary() {
+  const f = S.libf || (S.libf = { track: '', type: '', q: '' }), notes = (await db.all('notes')).sort((a, b) => b.created - a.created);
+  const list = () => {
+    const q = f.q.toLowerCase(), rs = RES.filter(r => (!f.track || r.units.some(u => u.startsWith(f.track + '|'))) && (!f.type || r.type === f.type) && (!q || (r.title + ' ' + r.by + ' ' + r.about).toLowerCase().includes(q))).sort((a, b) => RORDER[a.type] - RORDER[b.type]);
+    $('#rl').innerHTML = rs.length ? rs.map(r => resRow(r, '')).join('') : '<p class="mute">Nothing matches.</p>'; $('#rn').textContent = rs.length + ' of ' + RES.length; wireRes('');
+  };
+  app.innerHTML = `<section class="sec"><div class="wrap"><button class="back" id="bk">← Syllabus</button><h1>Free resources</h1>
+  <p class="mute">Every link was checked when it was added. Each topic page shows the resources for its unit; this is the whole catalogue.</p>
+  <div class="card"><h2>Watch less: turn videos into notes</h2><ol class="small" style="padding-left:18px;margin:0 0 8px">
+    <li>Open the video on YouTube. Below the video, open the description and choose <b>Show transcript</b> (on the phone app it is at the bottom of the description).</li>
+    <li>Turn timestamps off from the transcript's menu if you can, then select all the text and copy it.</li>
+    <li>Choose <b>Make notes from a transcript</b> on any video resource here, and paste. ${canGenerate() ? 'Claude turns it into structured notes with recall questions.' : 'The app cleans it into readable text (add an API key in More and Claude will turn it into structured notes and questions).'}</li></ol>
+    <p class="small mute" style="margin:0">Reading a transcript takes about a third of the time of watching. Notes stay on this device and go into your backups.</p>
+    <div class="row" style="margin-top:8px"><button id="newvn">Paste a transcript</button></div></div>
+  ${notes.length ? `<h2 style="margin-top:20px">Your video notes</h2>${notes.map(n => `<button class="topic" data-note="${esc(n.id)}"><span style="flex:1">${esc(n.title)}<br><span class="small mute">${esc(RES.find(r => r.id === n.res)?.title || 'Video')} · ${new Date(n.created).toLocaleDateString('en-GB')}${n.notes ? '' : ' · plain transcript'}</span></span></button>`).join('')}` : ''}
+  <h2 style="margin-top:20px">Catalogue <span class="small mute" id="rn"></span></h2>
+  <div class="grid2" style="margin-bottom:8px"><select id="ft"><option value="">All tracks</option>${TRACKS.map(t => `<option value="${t.id}" ${f.track === t.id ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select>
+  <select id="fy"><option value="">All types</option>${Object.entries(RTYPE).map(([k, v]) => `<option value="${k}" ${f.type === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+  <input id="fq" type="search" placeholder="Search titles and descriptions" value="${esc(f.q)}">
+  <div id="rl" style="margin-top:12px"></div></div></section>`;
+  $('#bk').onclick = () => show('tracks');
+  $('#ft').onchange = e => { f.track = e.target.value; list(); }; $('#fy').onchange = e => { f.type = e.target.value; list(); }; $('#fq').oninput = e => { f.q = e.target.value; list(); };
+  $('#newvn').onclick = () => show('vnotes', { res: '', topic: '' });
+  app.querySelectorAll('[data-note]').forEach(b => b.onclick = () => show('vnote', b.dataset.note));
+  list();
+}
+function cleanTranscript(t) {
+  t = String(t).replace(/\r/g, '').split('\n').map(l => l.trim()).filter(l => l && !/^\d{1,2}(:\d{2}){1,2}$/.test(l) && !/^\d+ (seconds?|minutes?)(, \d+ seconds?)?$/i.test(l))
+    .map(l => l.replace(/^\d{1,2}(:\d{2}){1,2}\s*/, '')).join(' ').replace(/\[(music|applause|laughter|inaudible)\]/gi, '').replace(/\s+/g, ' ').trim();
+  const sent = t.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [t], paras = [];
+  if (sent.length < 3) { const w = t.split(' '); for (let i = 0; i < w.length; i += 110) paras.push(w.slice(i, i + 110).join(' ')); return paras.join('\n\n'); }
+  for (let i = 0; i < sent.length; i += 5) paras.push(sent.slice(i, i + 5).join(' ').trim());
+  return paras.join('\n\n');
+}
+function vNoteNew() {
+  const prm = S.param || {}, r = RES.find(x => x.id === prm.res), T = TOPICS[prm.topic];
+  app.innerHTML = `<section class="sec"><div class="wrap"><button class="back" id="bk">← Back</button><h1>Notes from a video</h1>
+  ${r ? `<p class="mute">From <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>${T ? ' · for ' + esc(T.name) : ''}</p>` : ''}
+  <label for="vt">Which lecture or video?</label><input id="vt" placeholder="e.g. Lecture 9: Breadth-first search">
+  <label for="vu" style="margin-top:8px">Link (optional)</label><input id="vu" placeholder="https://www.youtube.com/watch?v=…">
+  <label for="vx" style="margin-top:8px">Transcript</label><textarea id="vx" rows="10" placeholder="Paste the transcript here. Timestamps are removed for you."></textarea>
+  <div class="row" style="margin-top:8px">${canGenerate() ? '<button class="primary" id="vgo">Make notes with Claude</button>' : ''}<button id="vplain" ${canGenerate() ? '' : 'class="primary"'}>Save as readable text</button></div><p class="small mute" id="vst"></p></div></section>`;
+  $('#bk').onclick = () => (T ? show('topic', prm.topic) : show('library'));
+  const base = () => { const raw = $('#vx').value.trim(); if (raw.split(/\s+/).length < 40) { $('#vst').textContent = 'Paste the whole transcript first.'; return null; } return { id: 'vn-' + Date.now().toString(36), res: prm.res || '', topic: prm.topic || '', title: $('#vt').value.trim() || (r ? r.title : 'Video notes'), url: $('#vu').value.trim(), created: Date.now(), transcript: cleanTranscript(raw), notes: '', cards: [] }; };
+  $('#vplain').onclick = async () => { const n = base(); if (!n) return; await db.put('notes', n); show('vnote', n.id); };
+  if ($('#vgo')) $('#vgo').onclick = async () => {
+    const n = base(); if (!n) return; $('#vgo').disabled = true; $('#vst').textContent = 'Writing notes… a long lecture takes up to a minute.';
+    try {
+      const out = await claude(`Below is the transcript of a lecture or video${r ? ` from "${r.title}" by ${r.by}` : ''}, titled "${n.title}"${T ? `, studied for the topic "${T.name}" (${TRACK[T.track].name})` : ''}. Turn it into study notes for an ambitious student who wants to learn this without watching the video.
+Write British English Markdown with LaTeX in $...$ for maths. Use exactly these level-2 headings in this order:
+## In one paragraph
+## Key ideas
+(each idea as a short bold name followed by a clear explanation; keep every definition, theorem, condition and formula the speaker gives, and fix obvious transcription errors in technical terms)
+## Worked examples from the lecture
+(each example the speaker works through, with the steps; write "None" if there are none)
+## Pitfalls the lecturer flags
+## Check yourself
+(8 to 12 lines in pairs: "Q: question" on one line, "A: answer" on the next; mix recall, explanation and one application question)
+Do not add material that is not in the transcript except to correct a clear error, which you mark as "(correction)".
+
+Transcript:
+${n.transcript.slice(0, 120000)}`, 8000);
+      n.notes = out; n.cards = [...out.matchAll(/^Q:\s*(.+)\nA:\s*(.+)$/gm)].map(m => ({ q: m[1].trim(), a: m[2].trim() }));
+      await db.put('notes', n); show('vnote', n.id);
+    } catch (e) { $('#vst').textContent = e.message; $('#vgo').disabled = false; }
+  };
+}
+async function vNote() {
+  const n = await db.get('notes', S.param); if (!n) return show('library');
+  const r = RES.find(x => x.id === n.res), body = n.notes ? n.notes.replace(/## Check yourself[\s\S]*$/, '') : '';
+  app.innerHTML = `<section class="sec"><div class="wrap"><button class="back" id="bk">← Free resources</button><h1>${esc(n.title)}</h1>
+  <p class="mute small">${r ? esc(r.title) + ' · ' : ''}${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener">open the video</a> · ` : ''}${new Date(n.created).toLocaleDateString('en-GB')}${n.topic && TOPICS[n.topic] ? ` · <a href="javascript:void 0" id="tt">${esc(TOPICS[n.topic].name)}</a>` : ''}</p>
+  <div class="lesson">${n.notes ? md(body) : ''}
+  ${n.cards.length ? `<h2>Check yourself</h2><div class="flash">${n.cards.map(c => `<details class="card"><summary>${mdInline(c.q)}</summary>${md(c.a)}</details>`).join('')}</div>` : ''}
+  <details ${n.notes ? '' : 'open'}><summary>${n.notes ? 'Full transcript' : 'Transcript, cleaned for reading'}</summary>${n.transcript.split('\n\n').map(p => `<p>${esc(p)}</p>`).join('')}</details></div>
+  <div class="row" style="margin-top:16px">${!n.notes && canGenerate() ? '<button class="primary" id="mk">Make notes with Claude</button>' : ''}<button id="del">Delete these notes</button></div><p class="small mute" id="vst"></p></div></section>`;
+  $('#bk').onclick = () => show('library');
+  if ($('#tt')) $('#tt').onclick = () => show('topic', n.topic);
+  $('#del').onclick = async () => { if ($('#del').dataset.sure !== '1') { $('#del').dataset.sure = '1'; $('#del').textContent = 'Tap again to delete'; return; } await db.del('notes', n.id); show('library'); };
+  if ($('#mk')) $('#mk').onclick = () => { S.param = { res: n.res, topic: n.topic }; vNoteNew(); $('#vt').value = n.title; $('#vu').value = n.url; $('#vx').value = n.transcript; };
+}
 
 // ---------------- projects ----------------
 const SUBJ = { maths: 'Mathematics', cs: 'Computer science', ds: 'Data science' };
