@@ -1,7 +1,7 @@
 ---
 id: tmua.paper-2-the-logic-of-arguments.converse-of-a-statement
 title: Converse of a statement
-version: 1
+version: 2
 updated: 2026-12-27
 minutes: 100
 ---
@@ -93,6 +93,11 @@ It is one thing to know that the converse can fail and another to see why, at th
 | false | true | true | **false** |
 | false | false | true | true |
 
+::: viz truthtable vars=A,B quiz=yes | Fill in both columns before reading on. The two F entries should land in different rows.
+A -> B
+B -> A
+:::
+
 The original is false only in row 2. The converse is false only in row 3. They fail in **different** rows. Knowing that the original is true tells you that row 2 is not the actual situation, but row 3 might be, and in row 3 the converse is false. So the truth of the original leaves the converse undecided. For two statements to be equivalent they must agree in every row; these two disagree in rows 2 and 3.
 
 **Way 2: the set picture.** For statements with a variable, *for all $x$, if A($x$) then B($x$)* means the A-set is inside the B-set: $S_A \subseteq S_B$. The converse says $S_B \subseteq S_A$. Draw a small circle inside a big one. The small circle being inside the big one is certainly no reason for the big one to be inside the small one. The two containments hold together only when the two sets are **equal**. So:
@@ -102,9 +107,26 @@ The original is false only in row 2. The converse is false only in row 3. They f
 - original false, converse true: $S_B$ is a proper subset of $S_A$;
 - both false: neither set is inside the other (they overlap partly, or not at all).
 
+::: viz venn | The original says A sits inside B. Shade the region where a counterexample to the converse must live, then check.
+A: where the hypothesis A holds
+B: where the conclusion B holds
+subset: A in B
+check: B and not A
+:::
+
 The picture also tells you **where to look for a counterexample to the converse**: in $S_B$ but outside $S_A$, that is, a value that satisfies the original's conclusion but not its hypothesis.
 
 **Way 3: numerically, with a real case.** Take the true statement "if a positive integer is a multiple of 4, then it is even". In the range 1 to 20 the multiples of 4 are 4, 8, 12, 16, 20 (five numbers) and the even numbers are 2, 4, 6, …, 20 (ten numbers). Every one of the five is among the ten: the original is true. The converse says every one of the ten is among the five. The other five even numbers, 2, 6, 10, 14, 18, are exactly the counterexamples to the converse: even, not multiples of 4. The converse fails five times out of ten in this range, while the original never fails. Counting like this makes concrete what the picture shows: the converse asks the bigger set to fit inside the smaller one.
+
+::: viz numberline from=1 to=20 int=yes x=8 | Original: "if n is a multiple of 4 then n is even". Step through 1 to 20: it never fails.
+A: x % 4 = 0
+B: x % 2 = 0
+:::
+
+::: viz numberline from=1 to=20 int=yes x=8 | Converse: "if n is even then n is a multiple of 4". Step through until the verdict turns red: 2, 6, 10, 14 and 18 are all counterexamples.
+A: x % 2 = 0
+B: x % 4 = 0
+:::
 
 The three views say the same thing. Use the table to explain, the picture to solve inequality questions, and counting to convince yourself in an unfamiliar case.
 
@@ -122,6 +144,13 @@ Two of these pairs are equivalent:
 
 - The **original and its contrapositive** are equivalent. Both are false only when A is true and B is false. (The contrapositive is false when "not B" is true and "not A" is false, that is, B false and A true: the same row.)
 - The **converse and the inverse** are equivalent, because the inverse is the contrapositive of the converse. The inverse *if not A then not B* is false only when "not A" is true and "not B" is false, that is, A false and B true: the same row as the converse.
+
+::: viz truthtable vars=A,B | Original, converse, inverse, contrapositive. Columns 1 and 4 match in every row; so do columns 2 and 3. Those are the two teams.
+A -> B
+B -> A
+not A -> not B
+not B -> not A
+:::
 
 So the four statements fall into two teams. The original and contrapositive always share a truth value; the converse and inverse always share a truth value; and the two teams are independent of each other.
 
@@ -175,6 +204,12 @@ The converse error is not only a matter of reading statements. It hides inside c
 **Applying a function that is not one-to-one.** *If $A = B$ then $\sin A = \sin B$* is true; its converse fails ($\sin 30^\circ = \sin 150^\circ$). The official notes give exactly this example of a common error. In general, *if $x = y$ then $f(x) = f(y)$* is true for every function, while its converse holds only for one-to-one functions.
 
 **Inequalities.** *If $0 < a < b$ then $a^2 < b^2$* is true; but *if $a < b$ then $a^2 < b^2$* is false ($-3 < 1$, yet $9 > 1$), and so the converse-style step from $a^2 < b^2$ to $a < b$ is unsafe without knowing signs.
+
+::: viz plot x=-3:4 y=-3:4 | Solving $\sqrt{x+2} = x$ by squaring gives $x^2 = x + 2$, so $x = 2$ or $x = -1$. The squared equation also holds where $-\sqrt{x+2} = x$, which is why $x = -1$ appears: the curves $y = \sqrt{x+2}$ and $y = x$ meet only at $x = 2$.
+y = sqrt(x + 2)
+y2 = x
+y3 = -sqrt(x + 2)
+:::
 
 The repair is always the same: **either justify the reverse direction, or check the candidates in the original equation.** Writing $\Rightarrow$ (rather than $\Leftrightarrow$) between lines of working is a written promise that you have only the forward direction, and that you will check at the end.
 

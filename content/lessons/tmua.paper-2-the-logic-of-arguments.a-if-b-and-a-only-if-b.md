@@ -1,7 +1,7 @@
 ---
 id: tmua.paper-2-the-logic-of-arguments.a-if-b-and-a-only-if-b
 title: A if B and A only if B
-version: 1
+version: 2
 updated: 2026-12-27
 minutes: 100
 ---
@@ -92,6 +92,11 @@ This is the hardest idea in the lesson, and it is where most marks are lost, so 
 
 The single forbidden row is A true with B false. That is precisely the single falsifying row of *if A then B*. Two statements that are false in exactly the same situations are logically equivalent. So "A only if B" is *if A then B*.
 
+::: viz truthtable vars=A,B quiz=yes | Column 1 is "A only if B" (if A then B); column 2 is "A if B" (if B then A). Fill both using the single forbidden row of each, then check.
+A -> B
+B -> A
+:::
+
 **Way 2: an everyday example that cannot be misread.** Consider "you may board the plane only if you have a boarding pass". Nobody thinks this means "if you have a boarding pass, you may board": you might have a pass but arrive after the gate closes, or be refused for carrying something dangerous. What it does mean is that anyone who boards has a pass. In standard form: *if you board, then you have a boarding pass*. The boarding pass is required for boarding; it does not guarantee boarding. "Only if" introduces a requirement.
 
 **Way 3: through the contrapositive.** "A only if B" says that without B, there is no A. That is: *if not B then not A*. And you know from the previous lesson that *if not B then not A* is the contrapositive of *if A then B*, and is logically equivalent to it. So "A only if B" is *if A then B*. This is often the fastest way to see it in the exam: read "only if B" as "not without B".
@@ -124,6 +129,16 @@ Here is the picture in action with intervals. For real $x$, let A be $0 < x < 1$
 - "$0 < x < 1$ if $x < 5$" is **false**: it claims $(-\infty, 5) \subseteq (0, 1)$, broken by $x = 2$.
 - "$x < 5$ only if $0 < x < 1$" is **false**, for the same reason and with the same counterexample.
 
+::: viz numberline from=-2 to=7 int=no x=0.5 | "$0 < x < 1$ only if $x < 5$", that is, if $0 < x < 1$ then $x < 5$. Drag x: the verdict never turns red, because the A band sits inside the B band.
+A: x > 0 and x < 1
+B: x < 5
+:::
+
+::: viz numberline from=-2 to=7 int=no x=0.5 | "$0 < x < 1$ if $x < 5$", that is, if $x < 5$ then $0 < x < 1$. Now the big set is the hypothesis. Drag x to find a counterexample such as $x = 2$.
+A: x < 5
+B: x > 0 and x < 1
+:::
+
 Notice how the four sentences pair up: the first two say the same thing, and so do the last two. When you are unsure, draw two intervals on a number line, decide which is inside which, and then check whether the sentence puts the smaller set in the "only if" position or the "if" position.
 
 # A second way to read "only if": the contrapositive and "not without"
@@ -140,6 +155,15 @@ Why is this route so robust? Because it matches the way "only" works in ordinary
 - "Only even numbers are divisible by 4" means *if a number is divisible by 4, then it is even*.
 
 Look at the last one carefully, because it is a frequent TMUA disguise. "Only P are Q" puts the **requirement** P first and the **hypothesis** Q second: *if Q then P*. It is the reverse of "all P are Q", which means *if P then Q*. So "only even numbers are divisible by 4" is true, while "all even numbers are divisible by 4" is false ($n = 2$).
+
+::: viz venn | "Only even numbers are divisible by 4". Shade "not even", then "not divisible by 4": the first region lies inside the second, so without B there is no A.
+A: divisible by 4
+B: even
+subset: A in B
+preset: not B | Not even
+preset: not A | Not divisible by 4
+preset: A -> B | If divisible by 4 then even
+:::
 
 Pause and predict: is "only positive numbers have real square roots" true or false, for real numbers? (Translate: *if a number has a real square root, then it is positive*. The number 0 has the real square root 0 and is not positive. So the statement is false, and the correct version is "only non-negative numbers have real square roots". Boundary values strike again.)
 
