@@ -5,6 +5,11 @@
     "tmua.paper-2-the-logic-of-arguments.converse-of-a-statement",
     "tmua.paper-2-the-logic-of-arguments.contrapositive-of-a-statement",
     "tmua.paper-2-the-logic-of-arguments.necessary-and-sufficient-conditions",
-    "tmua.paper-2-the-logic-of-arguments.a-if-and-only-if-b"
+    "tmua.paper-2-the-logic-of-arguments.a-if-and-only-if-b",
+    "ds.genomics-data-science.single-cell-quality-control",
+    "ds.genomics-data-science.single-cell-normalisation",
+    "ds.genomics-data-science.single-cell-feature-selection",
+    "ds.genomics-data-science.single-cell-dimensionality-reduction",
+    "ds.genomics-data-science.single-cell-clustering-and-cell-type-annotation"
   ]
 }

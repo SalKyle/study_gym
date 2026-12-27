@@ -1470,6 +1470,306 @@
    ]
   },
   {
+   "id": "ds",
+   "name": "Data Science and Machine Learning",
+   "short": "Data Sci",
+   "blurb": "Statistics, programming, machine learning and deep learning, with a genomics unit matched to single-cell work. Pitched at degree level, with the maths shown in full.",
+   "style": "Degree-level coursework and exam style: derivations, interpreting output, choosing and justifying methods, short code reading and writing in Python and R.",
+   "links": [
+    {
+     "label": "Single-cell best practices (online book)",
+     "url": "https://www.sc-best-practices.org"
+    },
+    {
+     "label": "An Introduction to Statistical Learning (free book)",
+     "url": "https://www.statlearning.com"
+    },
+    {
+     "label": "scikit-learn user guide",
+     "url": "https://scikit-learn.org/stable/user_guide.html"
+    },
+    {
+     "label": "StatQuest videos",
+     "url": "https://www.youtube.com/@statquest"
+    }
+   ],
+   "units": [
+    {
+     "name": "Statistics foundations",
+     "topics": [
+      {
+       "id": "ds.statistics-foundations.descriptive-statistics-and-exploratory-analysis",
+       "name": "Descriptive statistics and exploratory analysis"
+      },
+      {
+       "id": "ds.statistics-foundations.probability-distributions-binomial-poisson-normal-negative-binomial",
+       "name": "Probability distributions: binomial, Poisson, normal, negative binomial"
+      },
+      {
+       "id": "ds.statistics-foundations.sampling-distributions-and-the-central-limit-theorem",
+       "name": "Sampling distributions and the central limit theorem"
+      },
+      {
+       "id": "ds.statistics-foundations.estimation-and-confidence-intervals",
+       "name": "Estimation and confidence intervals"
+      },
+      {
+       "id": "ds.statistics-foundations.hypothesis-testing-and-p-values",
+       "name": "Hypothesis testing and p-values"
+      },
+      {
+       "id": "ds.statistics-foundations.multiple-testing-and-the-false-discovery-rate",
+       "name": "Multiple testing and the false discovery rate"
+      },
+      {
+       "id": "ds.statistics-foundations.bayesian-inference-basics",
+       "name": "Bayesian inference basics"
+      },
+      {
+       "id": "ds.statistics-foundations.resampling-bootstrap-and-permutation-tests",
+       "name": "Resampling: bootstrap and permutation tests"
+      }
+     ]
+    },
+    {
+     "name": "Linear models",
+     "topics": [
+      {
+       "id": "ds.linear-models.simple-and-multiple-linear-regression",
+       "name": "Simple and multiple linear regression"
+      },
+      {
+       "id": "ds.linear-models.generalised-linear-models-and-logistic-regression",
+       "name": "Generalised linear models and logistic regression"
+      },
+      {
+       "id": "ds.linear-models.design-matrices-and-contrasts",
+       "name": "Design matrices and contrasts"
+      },
+      {
+       "id": "ds.linear-models.mixed-effects-models-basics",
+       "name": "Mixed-effects models basics"
+      }
+     ]
+    },
+    {
+     "name": "Programming for data",
+     "topics": [
+      {
+       "id": "ds.programming-for-data.python-and-numpy-for-data",
+       "name": "Python and NumPy for data"
+      },
+      {
+       "id": "ds.programming-for-data.data-wrangling-with-pandas",
+       "name": "Data wrangling with pandas"
+      },
+      {
+       "id": "ds.programming-for-data.r-and-the-tidyverse",
+       "name": "R and the tidyverse"
+      },
+      {
+       "id": "ds.programming-for-data.visualisation-with-ggplot2-and-matplotlib",
+       "name": "Visualisation with ggplot2 and matplotlib"
+      },
+      {
+       "id": "ds.programming-for-data.reproducible-workflows-git-environments-notebooks",
+       "name": "Reproducible workflows: git, environments, notebooks"
+      },
+      {
+       "id": "ds.programming-for-data.sql-for-analysis",
+       "name": "SQL for analysis"
+      }
+     ]
+    },
+    {
+     "name": "Mathematics for machine learning",
+     "topics": [
+      {
+       "id": "ds.mathematics-for-machine-learning.linear-algebra-for-data",
+       "name": "Linear algebra for data"
+      },
+      {
+       "id": "ds.mathematics-for-machine-learning.calculus-and-gradients",
+       "name": "Calculus and gradients"
+      },
+      {
+       "id": "ds.mathematics-for-machine-learning.optimisation-and-gradient-descent",
+       "name": "Optimisation and gradient descent"
+      },
+      {
+       "id": "ds.mathematics-for-machine-learning.information-theory-entropy-and-kl-divergence",
+       "name": "Information theory: entropy and KL divergence"
+      }
+     ]
+    },
+    {
+     "name": "Supervised machine learning",
+     "topics": [
+      {
+       "id": "ds.supervised-machine-learning.the-machine-learning-workflow-and-the-bias-variance-trade-off",
+       "name": "The machine learning workflow and the bias-variance trade-off"
+      },
+      {
+       "id": "ds.supervised-machine-learning.train-test-splits-cross-validation-and-data-leakage",
+       "name": "Train-test splits, cross-validation and data leakage"
+      },
+      {
+       "id": "ds.supervised-machine-learning.evaluation-metrics-roc-precision-recall-calibration",
+       "name": "Evaluation metrics: ROC, precision-recall, calibration"
+      },
+      {
+       "id": "ds.supervised-machine-learning.regularisation-ridge-lasso-elastic-net",
+       "name": "Regularisation: ridge, lasso, elastic net"
+      },
+      {
+       "id": "ds.supervised-machine-learning.decision-trees-and-random-forests",
+       "name": "Decision trees and random forests"
+      },
+      {
+       "id": "ds.supervised-machine-learning.gradient-boosting",
+       "name": "Gradient boosting"
+      },
+      {
+       "id": "ds.supervised-machine-learning.support-vector-machines",
+       "name": "Support vector machines"
+      },
+      {
+       "id": "ds.supervised-machine-learning.k-nearest-neighbours-and-naive-bayes",
+       "name": "k-nearest neighbours and naive Bayes"
+      },
+      {
+       "id": "ds.supervised-machine-learning.feature-engineering-and-selection",
+       "name": "Feature engineering and selection"
+      },
+      {
+       "id": "ds.supervised-machine-learning.imbalanced-data",
+       "name": "Imbalanced data"
+      },
+      {
+       "id": "ds.supervised-machine-learning.model-interpretability-and-shap",
+       "name": "Model interpretability and SHAP"
+      }
+     ]
+    },
+    {
+     "name": "Unsupervised learning",
+     "topics": [
+      {
+       "id": "ds.unsupervised-learning.principal-component-analysis",
+       "name": "Principal component analysis"
+      },
+      {
+       "id": "ds.unsupervised-learning.k-means-and-hierarchical-clustering",
+       "name": "k-means and hierarchical clustering"
+      },
+      {
+       "id": "ds.unsupervised-learning.graph-based-clustering-louvain-and-leiden",
+       "name": "Graph-based clustering: Louvain and Leiden"
+      },
+      {
+       "id": "ds.unsupervised-learning.t-sne-and-umap",
+       "name": "t-SNE and UMAP"
+      }
+     ]
+    },
+    {
+     "name": "Deep learning",
+     "topics": [
+      {
+       "id": "ds.deep-learning.neural-networks-and-backpropagation",
+       "name": "Neural networks and backpropagation"
+      },
+      {
+       "id": "ds.deep-learning.training-deep-networks",
+       "name": "Training deep networks"
+      },
+      {
+       "id": "ds.deep-learning.convolutional-neural-networks",
+       "name": "Convolutional neural networks"
+      },
+      {
+       "id": "ds.deep-learning.recurrent-networks-and-sequence-models",
+       "name": "Recurrent networks and sequence models"
+      },
+      {
+       "id": "ds.deep-learning.transformers-and-attention",
+       "name": "Transformers and attention"
+      }
+     ]
+    },
+    {
+     "name": "Genomics data science",
+     "topics": [
+      {
+       "id": "ds.genomics-data-science.rna-seq-from-sample-to-count-matrix",
+       "name": "RNA-seq: from sample to count matrix"
+      },
+      {
+       "id": "ds.genomics-data-science.bulk-differential-expression-with-edger-limma-and-deseq2",
+       "name": "Bulk differential expression with edgeR, limma and DESeq2"
+      },
+      {
+       "id": "ds.genomics-data-science.gene-set-enrichment-over-representation-and-gsea",
+       "name": "Gene set enrichment: over-representation and GSEA"
+      },
+      {
+       "id": "ds.genomics-data-science.single-cell-rna-seq-technologies-and-raw-data-processing",
+       "name": "Single-cell RNA-seq technologies and raw data processing"
+      },
+      {
+       "id": "ds.genomics-data-science.single-cell-quality-control",
+       "name": "Single-cell quality control"
+      },
+      {
+       "id": "ds.genomics-data-science.single-cell-normalisation",
+       "name": "Single-cell normalisation"
+      },
+      {
+       "id": "ds.genomics-data-science.single-cell-feature-selection",
+       "name": "Single-cell feature selection"
+      },
+      {
+       "id": "ds.genomics-data-science.single-cell-dimensionality-reduction",
+       "name": "Single-cell dimensionality reduction"
+      },
+      {
+       "id": "ds.genomics-data-science.single-cell-clustering-and-cell-type-annotation",
+       "name": "Single-cell clustering and cell type annotation"
+      },
+      {
+       "id": "ds.genomics-data-science.single-cell-differential-expression-and-pseudobulk",
+       "name": "Single-cell differential expression and pseudobulk"
+      },
+      {
+       "id": "ds.genomics-data-science.batch-correction-and-data-integration",
+       "name": "Batch correction and data integration"
+      },
+      {
+       "id": "ds.genomics-data-science.spatial-transcriptomics",
+       "name": "Spatial transcriptomics"
+      }
+     ]
+    },
+    {
+     "name": "Data ethics and practice",
+     "topics": [
+      {
+       "id": "ds.data-ethics-and-practice.data-protection-and-gdpr",
+       "name": "Data protection and GDPR"
+      },
+      {
+       "id": "ds.data-ethics-and-practice.fairness-and-ethics-in-machine-learning",
+       "name": "Fairness and ethics in machine learning"
+      },
+      {
+       "id": "ds.data-ethics-and-practice.communicating-results",
+       "name": "Communicating results"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "cam1",
    "name": "Cambridge CS Part IA",
    "short": "Part IA",

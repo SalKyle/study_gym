@@ -2,7 +2,7 @@
 
 A personal study app laid out like a training log: short daily sessions, in-depth lessons, spaced-repetition reviews, timed mocks and progress tracking. It runs fully offline on Android and on Windows or macOS. No account and no server.
 
-Tracks: TMUA, A-level Maths, A-level Further Maths, OCR A-level Computer Science, Cambridge Computer Science Part IA, and university computer science (Cambridge Part IB, MIT and Stanford core courses). 392 topics in total.
+Tracks: TMUA, A-level Maths, A-level Further Maths, OCR A-level Computer Science, Data Science and Machine Learning, Cambridge Computer Science Part IA, and university computer science (Cambridge Part IB, MIT and Stanford core courses). 449 topics in total.
 
 ## Install
 Open the latest release on this repository:
