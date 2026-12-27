@@ -363,11 +363,11 @@ The bound holds for disconnected planar graphs too (add edges to connect them fi
 $$e \le 2v - 4 \quad \text{for triangle-free planar graphs with } v \ge 3,$$
 while $K_{3,3}$ has $e = 9 > 2 \cdot 6 - 4 = 8$. This is the "three utilities" puzzle: three houses cannot each be joined to gas, water and electricity without crossings.
 
-::: viz plot x=0:12 y=0:60 | Compare the number of edges of the complete graph $K_n$ (the curve) with the planar maximum $3n - 6$ (the line). Move along the n axis: at n = 4 they are equal (K4 is planar, with 6 edges), and from n = 5 the curve is above the line (10 > 9), so no complete graph on 5 or more vertices is planar. Drag the girth slider g from 3 to 5 to see the stronger bound g(n - 2)/(g - 2) for graphs with no cycle shorter than g: with g = 5 and n = 10 the line gives about 13.3, below the Petersen graph's 15 edges.
+::: viz plot x=0:12 y=0:60 | Compare the number of edges of the complete graph $K_n$ (the curve) with the planar maximum $3n - 6$ (the line). Move along the n axis: at n = 4 they are equal (K4 is planar, with 6 edges), and from n = 5 the curve is above the line (10 > 9), so no complete graph on 5 or more vertices is planar. Drag the girth slider g (it snaps to whole numbers) from 3 to 5 to see the stronger bound g(n - 2)/(g - 2) for graphs with no cycle shorter than g: with g = 5 and n = 10 the line gives about 13.3, below the Petersen graph's 15 edges.
 y = x*(x - 1)/2
 y = 3*x - 6
-y = g*(x - 2)/(g - 2)
-param g = 3 [3, 6]
+y = floor(g)*(x - 2)/(floor(g) - 2)
+param g = 3 [3, 6.9]
 :::
 
 The general version is: if every cycle has length at least $g$ (the **girth** is at least $g$), then $g f \le 2e$, and so $e \le \dfrac{g}{g - 2}(v - 2)$. With $g = 3$ this is $3v - 6$, with $g = 4$ it is $2v - 4$, and with $g = 5$ it shows the Petersen graph is not planar (Worked example 4).
