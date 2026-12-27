@@ -1,7 +1,7 @@
 ---
 id: ocs.1-1-processors-input-output-and-.gpus-and-multicore-and-parallel-systems
 title: GPUs and multicore and parallel systems
-version: 1
+version: 2
 updated: 2026-12-27
 minutes: 105
 ---
@@ -501,7 +501,7 @@ You must add $n = 1024$ numbers using $p$ processors, where $p$ is a power of 2 
 
 # Board notes
 - OCR H446 Component 01, section 1.1.2 Types of processor: (b) GPUs and their uses (including those not related to graphics); (c) multicore and parallel systems. Section 1.1.2 (a), CISC and RISC, is a separate lesson. Section 2.1.5 (thinking concurrently) in Component 02 covers determining which parts of a problem can be tackled at the same time and the benefits and trade-offs of concurrent processing; this lesson's algorithms section prepares you for it.
-- OCR's key terms for 1.1.2 include GPU, high performance computing (HPC), parallelisation, multicore, parallel processing and SIMD.
+- The standard key terms for 1.1.2 include GPU, high performance computing (HPC), parallelisation, multicore, parallel processing and SIMD.
 - AQA 7517 treats multiple cores mainly as one of the factors affecting processor performance (section 4.7.3) and has no separate specification point on GPU uses; OCR's explicit requirement to know non-graphical GPU uses is distinctive.
 - Amdahl's and Gustafson's laws and Flynn's taxonomy go beyond the minimum OCR requirement but are standard in first-year university courses, and using them precisely strengthens extended answers.
 - Cambridge Part IA *Introduction to Computer Architecture* and Part IB *Concurrent and Distributed Systems* develop these ideas: hardware parallelism in the first, locks, deadlock and distributed coordination in the second.
@@ -527,7 +527,7 @@ You must add $n = 1024$ numbers using $p$ processors, where $p$ is a power of 2 
 - GPUs are poor at sequential, branching or small tasks, where copying data and start-up overheads dominate.
 
 # Sources
-- OCR, A-level Computer Science specification H446, Component 01 section 1.1.2 (b) and (c), and Component 02 section 2.1.5 (thinking concurrently); key terms as listed in OCR's teaching materials for 1.1.2.
+- OCR, A-level Computer Science specification H446, Component 01 section 1.1.2 (b) and (c), and Component 02 section 2.1.5 (thinking concurrently); key terms for 1.1.2 as collected in the withcode.uk OCR A-level keyword lists.
 - Craig 'n' Dave, OCR A-level (H446) SLR2 videos "1.1 GPUs and their uses" and "1.1 Multicore and parallel systems", and the free H446 cheat sheets.
 - Isaac Computer Science (now Ada Computer Science), topic pages on types of processor and on parallel processing.
 - R. and A. Arpaci-Dusseau, *Operating Systems: Three Easy Pieces*, chapters 26 (Concurrency: an introduction) and 28 (Locks), for race conditions, critical sections and mutual exclusion.
