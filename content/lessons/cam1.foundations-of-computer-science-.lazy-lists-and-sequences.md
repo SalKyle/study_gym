@@ -516,7 +516,7 @@ type 'a Seq.t = unit -> 'a Seq.node
 and 'a node = Nil | Cons of 'a * 'a Seq.t
 ```
 
-Here the **whole** sequence is a thunk, including its first element, so even the head is not computed until forced. That fixes the `100 / 0` problem from the functionals section. `Seq` is not memoised. (`Seq.memoize` exists from OCaml 4.14 if you want memoisation.) Its functions have the familiar names:
+Here the **whole** sequence is a thunk, including its first element, so even the head is not computed until forced. So mapping `fun x -> 100 / x` over a `Seq.t` that starts at 0 does not fail when the mapped sequence is built, as it did with `mapq`; it fails only when a consumer demands that first element. `Seq` is not memoised. (`Seq.memoize` exists from OCaml 4.14 if you want memoisation.) Its functions have the familiar names:
 
 ```ocaml
 # let s = Seq.ints 1 |> Seq.map (fun x -> x * x) |> Seq.filter (fun x -> x mod 2 = 1) |> Seq.take 4 |> List.of_seq;;
