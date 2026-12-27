@@ -1,7 +1,7 @@
 ---
 id: alm.algebra-and-functions.simultaneous-equations-and-inequalities
 title: Simultaneous equations and inequalities
-version: 1
+version: 2
 updated: 2026-12-27
 minutes: 130
 ---
@@ -354,8 +354,8 @@ param a = 2 [-1, 6]
   <text x="104" y="192" fill="currentColor">(1, 0)</text>
   <text x="228" y="92" fill="currentColor">(4, 3)</text>
   <text x="166" y="178" fill="currentColor" font-weight="bold">R</text>
-  <text x="70" y="60" fill="currentColor">y = x² − 4x + 3</text>
-  <text x="236" y="36" fill="currentColor">y = x − 1</text>
+  <text x="96" y="40" fill="currentColor">y = x² − 4x + 3</text>
+  <text x="100" y="132" fill="currentColor">y = x − 1</text>
 </svg>
 :::
 
