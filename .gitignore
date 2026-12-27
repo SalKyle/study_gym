@@ -1,0 +1,6 @@
+node_modules/
+android/
+src-tauri/target/
+src-tauri/gen/
+www/content/
+.DS_Store

@@ -1,0 +1,23 @@
+{
+  "name": "study-gym",
+  "version": "0.2.0",
+  "description": "Offline study app: TMUA, A-level Maths, Further Maths, OCR CS, Cambridge CS",
+  "scripts": {
+    "content": "node tools/content.mjs",
+    "content:strict": "node tools/content.mjs --strict",
+    "serve": "npx --yes http-server www -p 8080 -c-1"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/core": "^7.6.11",
+    "dompurify": "^3.5.0",
+    "katex": "^0.16.22",
+    "marked": "^15.0.12"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.11",
+    "@tauri-apps/cli": "^2.13.1"
+  },
+  "private": true
+}

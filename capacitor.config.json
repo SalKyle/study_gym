@@ -1,0 +1,6 @@
+{
+  "appId": "com.salkyle.studygym",
+  "appName": "Study Gym",
+  "webDir": "www",
+  "android": { "adjustMarginsForEdgeToEdge": "force" }
+}

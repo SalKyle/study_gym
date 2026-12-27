@@ -1,0 +1,2075 @@
+{
+ "version": 1,
+ "note": "Topic ids are permanent. Never change an id; to rename a topic change only its name. Removed or merged ids go in aliases.",
+ "aliases": {},
+ "tracks": [
+  {
+   "id": "tmua",
+   "name": "TMUA",
+   "short": "TMUA",
+   "blurb": "Test of Mathematics for University Admission: Paper 1 (applications, AS pure + GCSE) and Paper 2 (logic, proof and reasoning). No calculator, no formula booklet, 20 multiple-choice questions in 75 minutes per paper.",
+   "style": "TMUA multiple-choice style: 5 to 8 options, no calculator, elegant reasoning over long algebra.",
+   "links": [
+    {
+     "label": "UAT-UK TMUA preparation (official past papers and worked answers)",
+     "url": "https://esat-tmua.ac.uk/prepare/"
+    },
+    {
+     "label": "Warwick TMUA support (video solutions)",
+     "url": "https://warwick.ac.uk/fac/sci/maths/studywithus/ug/entrance-exams/tmua-support"
+    },
+    {
+     "label": "UKMT competition papers",
+     "url": "https://ukmt.org.uk/competition-papers"
+    }
+   ],
+   "units": [
+    {
+     "name": "Paper 2: The logic of arguments",
+     "topics": [
+      {
+       "id": "tmua.paper-2-the-logic-of-arguments.true-false-and-statements",
+       "name": "True, false and statements"
+      },
+      {
+       "id": "tmua.paper-2-the-logic-of-arguments.not-and-or-inclusive-or",
+       "name": "Not, and, or (inclusive or)"
+      },
+      {
+       "id": "tmua.paper-2-the-logic-of-arguments.negating-compound-statements",
+       "name": "Negating compound statements"
+      },
+      {
+       "id": "tmua.paper-2-the-logic-of-arguments.if-a-then-b",
+       "name": "If A then B"
+      },
+      {
+       "id": "tmua.paper-2-the-logic-of-arguments.a-if-b-and-a-only-if-b",
+       "name": "A if B and A only if B"
+      },
+      {
+       "id": "tmua.paper-2-the-logic-of-arguments.a-if-and-only-if-b",
+       "name": "A if and only if B"
+      },
+      {
+       "id": "tmua.paper-2-the-logic-of-arguments.converse-of-a-statement",
+       "name": "Converse of a statement"
+      },
+      {
+       "id": "tmua.paper-2-the-logic-of-arguments.contrapositive-of-a-statement",
+       "name": "Contrapositive of a statement"
+      },
+      {
+       "id": "tmua.paper-2-the-logic-of-arguments.necessary-and-sufficient-conditions",
+       "name": "Necessary and sufficient conditions"
+      },
+      {
+       "id": "tmua.paper-2-the-logic-of-arguments.for-all-for-some-there-exists",
+       "name": "For all, for some, there exists"
+      },
+      {
+       "id": "tmua.paper-2-the-logic-of-arguments.order-of-quantifiers",
+       "name": "Order of quantifiers"
+      },
+      {
+       "id": "tmua.paper-2-the-logic-of-arguments.negating-quantified-statements",
+       "name": "Negating quantified statements"
+      }
+     ]
+    },
+    {
+     "name": "Paper 2: Mathematical proof",
+     "topics": [
+      {
+       "id": "tmua.paper-2-mathematical-proof.direct-deductive-proof",
+       "name": "Direct deductive proof"
+      },
+      {
+       "id": "tmua.paper-2-mathematical-proof.proof-by-cases",
+       "name": "Proof by cases"
+      },
+      {
+       "id": "tmua.paper-2-mathematical-proof.proof-by-contradiction",
+       "name": "Proof by contradiction"
+      },
+      {
+       "id": "tmua.paper-2-mathematical-proof.proof-by-contrapositive",
+       "name": "Proof by contrapositive"
+      },
+      {
+       "id": "tmua.paper-2-mathematical-proof.disproof-by-counterexample",
+       "name": "Disproof by counterexample"
+      },
+      {
+       "id": "tmua.paper-2-mathematical-proof.deducing-implications-from-given-statements",
+       "name": "Deducing implications from given statements"
+      },
+      {
+       "id": "tmua.paper-2-mathematical-proof.conjectures-from-small-cases",
+       "name": "Conjectures from small cases"
+      },
+      {
+       "id": "tmua.paper-2-mathematical-proof.ordering-statements-into-a-proof",
+       "name": "Ordering statements into a proof"
+      },
+      {
+       "id": "tmua.paper-2-mathematical-proof.sophisticated-chains-of-reasoning",
+       "name": "Sophisticated chains of reasoning"
+      }
+     ]
+    },
+    {
+     "name": "Paper 2: Errors in proofs",
+     "topics": [
+      {
+       "id": "tmua.paper-2-errors-in-proofs.identifying-errors-in-purported-proofs",
+       "name": "Identifying errors in purported proofs"
+      },
+      {
+       "id": "tmua.paper-2-errors-in-proofs.dividing-by-zero-and-cancelling",
+       "name": "Dividing by zero and cancelling"
+      },
+      {
+       "id": "tmua.paper-2-errors-in-proofs.squaring-equations-and-extra-solutions",
+       "name": "Squaring equations and extra solutions"
+      },
+      {
+       "id": "tmua.paper-2-errors-in-proofs.inequalities-multiplying-squaring-applying-functions",
+       "name": "Inequalities: multiplying, squaring, applying functions"
+      },
+      {
+       "id": "tmua.paper-2-errors-in-proofs.invalid-deductions-with-trig-and-inverse-functions",
+       "name": "Invalid deductions with trig and inverse functions"
+      }
+     ]
+    },
+    {
+     "name": "MM1 Algebra and functions",
+     "topics": [
+      {
+       "id": "tmua.mm1-algebra-and-functions.laws-of-indices-rational-exponents",
+       "name": "Laws of indices (rational exponents)"
+      },
+      {
+       "id": "tmua.mm1-algebra-and-functions.surds-and-rationalising",
+       "name": "Surds and rationalising"
+      },
+      {
+       "id": "tmua.mm1-algebra-and-functions.quadratics-discriminant-completing-the-square",
+       "name": "Quadratics, discriminant, completing the square"
+      },
+      {
+       "id": "tmua.mm1-algebra-and-functions.simultaneous-equations-linear-and-quadratic",
+       "name": "Simultaneous equations (linear and quadratic)"
+      },
+      {
+       "id": "tmua.mm1-algebra-and-functions.linear-and-quadratic-inequalities",
+       "name": "Linear and quadratic inequalities"
+      },
+      {
+       "id": "tmua.mm1-algebra-and-functions.polynomials-expanding-factorising-division",
+       "name": "Polynomials: expanding, factorising, division"
+      },
+      {
+       "id": "tmua.mm1-algebra-and-functions.factor-and-remainder-theorems",
+       "name": "Factor and Remainder Theorems"
+      },
+      {
+       "id": "tmua.mm1-algebra-and-functions.functions-mappings-modulus-and-square-root",
+       "name": "Functions, mappings, modulus and square root"
+      }
+     ]
+    },
+    {
+     "name": "MM2 Sequences and series",
+     "topics": [
+      {
+       "id": "tmua.mm2-sequences-and-series.sequences-and-recurrence-relations",
+       "name": "Sequences and recurrence relations"
+      },
+      {
+       "id": "tmua.mm2-sequences-and-series.arithmetic-series",
+       "name": "Arithmetic series"
+      },
+      {
+       "id": "tmua.mm2-sequences-and-series.geometric-series-and-sum-to-infinity",
+       "name": "Geometric series and sum to infinity"
+      },
+      {
+       "id": "tmua.mm2-sequences-and-series.binomial-expansion-and-ncr",
+       "name": "Binomial expansion and nCr"
+      }
+     ]
+    },
+    {
+     "name": "MM3 Coordinate geometry",
+     "topics": [
+      {
+       "id": "tmua.mm3-coordinate-geometry.straight-lines-parallel-and-perpendicular",
+       "name": "Straight lines, parallel and perpendicular"
+      },
+      {
+       "id": "tmua.mm3-coordinate-geometry.equation-of-a-circle",
+       "name": "Equation of a circle"
+      },
+      {
+       "id": "tmua.mm3-coordinate-geometry.circle-theorems-in-coordinate-problems",
+       "name": "Circle theorems in coordinate problems"
+      }
+     ]
+    },
+    {
+     "name": "MM4 Trigonometry",
+     "topics": [
+      {
+       "id": "tmua.mm4-trigonometry.sine-and-cosine-rules-area-ambiguous-case",
+       "name": "Sine and cosine rules, area, ambiguous case"
+      },
+      {
+       "id": "tmua.mm4-trigonometry.radians-arc-length-sector-and-segment",
+       "name": "Radians, arc length, sector and segment"
+      },
+      {
+       "id": "tmua.mm4-trigonometry.exact-values-and-trig-graphs",
+       "name": "Exact values and trig graphs"
+      },
+      {
+       "id": "tmua.mm4-trigonometry.identities-tan-sin-cos-and-sin-2-cos-2-1",
+       "name": "Identities tan = sin/cos and sin^2 + cos^2 = 1"
+      },
+      {
+       "id": "tmua.mm4-trigonometry.solving-trig-equations-in-an-interval",
+       "name": "Solving trig equations in an interval"
+      }
+     ]
+    },
+    {
+     "name": "MM5 Exponentials and logarithms",
+     "topics": [
+      {
+       "id": "tmua.mm5-exponentials-and-logarithms.exponential-graphs",
+       "name": "Exponential graphs"
+      },
+      {
+       "id": "tmua.mm5-exponentials-and-logarithms.laws-of-logarithms",
+       "name": "Laws of logarithms"
+      },
+      {
+       "id": "tmua.mm5-exponentials-and-logarithms.solving-a-x-b-and-disguised-quadratics",
+       "name": "Solving a^x = b and disguised quadratics"
+      }
+     ]
+    },
+    {
+     "name": "MM6 Differentiation",
+     "topics": [
+      {
+       "id": "tmua.mm6-differentiation.derivative-as-gradient-and-rate-of-change",
+       "name": "Derivative as gradient and rate of change"
+      },
+      {
+       "id": "tmua.mm6-differentiation.differentiating-x-n",
+       "name": "Differentiating x^n"
+      },
+      {
+       "id": "tmua.mm6-differentiation.tangents-normals-stationary-points-increasing-and-decreasing",
+       "name": "Tangents, normals, stationary points, increasing and decreasing"
+      }
+     ]
+    },
+    {
+     "name": "MM7 Integration",
+     "topics": [
+      {
+       "id": "tmua.mm7-integration.definite-integrals-versus-area",
+       "name": "Definite integrals versus area"
+      },
+      {
+       "id": "tmua.mm7-integration.integrating-x-n",
+       "name": "Integrating x^n"
+      },
+      {
+       "id": "tmua.mm7-integration.fundamental-theorem-of-calculus",
+       "name": "Fundamental Theorem of Calculus"
+      },
+      {
+       "id": "tmua.mm7-integration.combining-integrals-and-ranges",
+       "name": "Combining integrals and ranges"
+      },
+      {
+       "id": "tmua.mm7-integration.trapezium-rule-over-or-underestimate",
+       "name": "Trapezium rule: over or underestimate"
+      },
+      {
+       "id": "tmua.mm7-integration.solving-dy-dx-f-x",
+       "name": "Solving dy/dx = f(x)"
+      }
+     ]
+    },
+    {
+     "name": "MM8 Graphs of functions",
+     "topics": [
+      {
+       "id": "tmua.mm8-graphs-of-functions.sketching-standard-graphs",
+       "name": "Sketching standard graphs"
+      },
+      {
+       "id": "tmua.mm8-graphs-of-functions.transformations-and-composition",
+       "name": "Transformations and composition"
+      },
+      {
+       "id": "tmua.mm8-graphs-of-functions.using-differentiation-to-sketch",
+       "name": "Using differentiation to sketch"
+      },
+      {
+       "id": "tmua.mm8-graphs-of-functions.roots-intercepts-and-numbers-of-solutions",
+       "name": "Roots, intercepts and numbers of solutions"
+      },
+      {
+       "id": "tmua.mm8-graphs-of-functions.intersections-and-simultaneous-equations",
+       "name": "Intersections and simultaneous equations"
+      }
+     ]
+    },
+    {
+     "name": "Section 1 Part 2: GCSE toolkit",
+     "topics": [
+      {
+       "id": "tmua.section-1-part-2-gcse-toolkit.number-primes-hcf-lcm-factorisation",
+       "name": "Number, primes, HCF, LCM, factorisation"
+      },
+      {
+       "id": "tmua.section-1-part-2-gcse-toolkit.counting-and-systematic-listing",
+       "name": "Counting and systematic listing"
+      },
+      {
+       "id": "tmua.section-1-part-2-gcse-toolkit.ratio-proportion-and-percentages",
+       "name": "Ratio, proportion and percentages"
+      },
+      {
+       "id": "tmua.section-1-part-2-gcse-toolkit.bounds-estimation-and-standard-form",
+       "name": "Bounds, estimation and standard form"
+      },
+      {
+       "id": "tmua.section-1-part-2-gcse-toolkit.geometry-congruence-similarity-vectors",
+       "name": "Geometry, congruence, similarity, vectors"
+      },
+      {
+       "id": "tmua.section-1-part-2-gcse-toolkit.statistics-and-averages",
+       "name": "Statistics and averages"
+      },
+      {
+       "id": "tmua.section-1-part-2-gcse-toolkit.probability-tree-diagrams-and-conditional-probability",
+       "name": "Probability, tree diagrams and conditional probability"
+      }
+     ]
+    },
+    {
+     "name": "Stretch: Olympiad problem solving",
+     "topics": [
+      {
+       "id": "tmua.stretch-olympiad-problem-solving.pigeonhole-principle",
+       "name": "Pigeonhole principle"
+      },
+      {
+       "id": "tmua.stretch-olympiad-problem-solving.invariants-and-the-extremal-principle",
+       "name": "Invariants and the extremal principle"
+      },
+      {
+       "id": "tmua.stretch-olympiad-problem-solving.elementary-number-theory-and-modular-arithmetic",
+       "name": "Elementary number theory and modular arithmetic"
+      },
+      {
+       "id": "tmua.stretch-olympiad-problem-solving.counting-and-combinatorics",
+       "name": "Counting and combinatorics"
+      },
+      {
+       "id": "tmua.stretch-olympiad-problem-solving.classical-inequalities-am-gm-cauchy-schwarz",
+       "name": "Classical inequalities (AM-GM, Cauchy-Schwarz)"
+      },
+      {
+       "id": "tmua.stretch-olympiad-problem-solving.olympiad-geometry-techniques",
+       "name": "Olympiad geometry techniques"
+      },
+      {
+       "id": "tmua.stretch-olympiad-problem-solving.functional-equations",
+       "name": "Functional equations"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alm",
+   "name": "A-level Maths",
+   "short": "Maths",
+   "blurb": "Common content of AQA 7357, Edexcel 9MA0 and OCR H240 (the DfE subject content). Pure, statistics and mechanics.",
+   "style": "A-level exam style: structured multi-part questions with mark allocations, command words such as show that, hence, prove, find the exact value.",
+   "links": [
+    {
+     "label": "AQA past papers and mark schemes",
+     "url": "https://www.aqa.org.uk/find-past-papers-and-mark-schemes"
+    },
+    {
+     "label": "Pearson Edexcel past papers",
+     "url": "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html"
+    },
+    {
+     "label": "OCR past paper finder",
+     "url": "https://www.ocr.org.uk/qualifications/past-paper-finder/"
+    }
+   ],
+   "units": [
+    {
+     "name": "Proof",
+     "topics": [
+      {
+       "id": "alm.proof.proof-by-deduction-and-exhaustion",
+       "name": "Proof by deduction and exhaustion"
+      },
+      {
+       "id": "alm.proof.disproof-by-counterexample",
+       "name": "Disproof by counterexample"
+      },
+      {
+       "id": "alm.proof.proof-by-contradiction",
+       "name": "Proof by contradiction"
+      }
+     ]
+    },
+    {
+     "name": "Algebra and functions",
+     "topics": [
+      {
+       "id": "alm.algebra-and-functions.indices-and-surds",
+       "name": "Indices and surds"
+      },
+      {
+       "id": "alm.algebra-and-functions.quadratics-and-the-discriminant",
+       "name": "Quadratics and the discriminant"
+      },
+      {
+       "id": "alm.algebra-and-functions.simultaneous-equations-and-inequalities",
+       "name": "Simultaneous equations and inequalities"
+      },
+      {
+       "id": "alm.algebra-and-functions.polynomials-and-the-factor-theorem",
+       "name": "Polynomials and the factor theorem"
+      },
+      {
+       "id": "alm.algebra-and-functions.algebraic-fractions-and-partial-fractions",
+       "name": "Algebraic fractions and partial fractions"
+      },
+      {
+       "id": "alm.algebra-and-functions.graphs-modulus-and-transformations",
+       "name": "Graphs, modulus and transformations"
+      },
+      {
+       "id": "alm.algebra-and-functions.composite-and-inverse-functions",
+       "name": "Composite and inverse functions"
+      },
+      {
+       "id": "alm.algebra-and-functions.modelling-with-functions",
+       "name": "Modelling with functions"
+      }
+     ]
+    },
+    {
+     "name": "Coordinate geometry",
+     "topics": [
+      {
+       "id": "alm.coordinate-geometry.straight-lines",
+       "name": "Straight lines"
+      },
+      {
+       "id": "alm.coordinate-geometry.circles",
+       "name": "Circles"
+      },
+      {
+       "id": "alm.coordinate-geometry.parametric-equations",
+       "name": "Parametric equations"
+      }
+     ]
+    },
+    {
+     "name": "Sequences and series",
+     "topics": [
+      {
+       "id": "alm.sequences-and-series.binomial-expansion-positive-integer-n",
+       "name": "Binomial expansion (positive integer n)"
+      },
+      {
+       "id": "alm.sequences-and-series.binomial-expansion-any-rational-n",
+       "name": "Binomial expansion (any rational n)"
+      },
+      {
+       "id": "alm.sequences-and-series.sequences-recurrence-sigma-notation",
+       "name": "Sequences, recurrence, sigma notation"
+      },
+      {
+       "id": "alm.sequences-and-series.arithmetic-sequences-and-series",
+       "name": "Arithmetic sequences and series"
+      },
+      {
+       "id": "alm.sequences-and-series.geometric-sequences-and-series",
+       "name": "Geometric sequences and series"
+      }
+     ]
+    },
+    {
+     "name": "Trigonometry",
+     "topics": [
+      {
+       "id": "alm.trigonometry.trig-ratios-sine-and-cosine-rules",
+       "name": "Trig ratios, sine and cosine rules"
+      },
+      {
+       "id": "alm.trigonometry.radians-arcs-and-sectors",
+       "name": "Radians, arcs and sectors"
+      },
+      {
+       "id": "alm.trigonometry.small-angle-approximations",
+       "name": "Small angle approximations"
+      },
+      {
+       "id": "alm.trigonometry.sec-cosec-cot-and-inverse-trig",
+       "name": "Sec, cosec, cot and inverse trig"
+      },
+      {
+       "id": "alm.trigonometry.trig-identities",
+       "name": "Trig identities"
+      },
+      {
+       "id": "alm.trigonometry.compound-and-double-angle-formulae",
+       "name": "Compound and double angle formulae"
+      },
+      {
+       "id": "alm.trigonometry.r-cos-x-a-form",
+       "name": "R cos(x + a) form"
+      },
+      {
+       "id": "alm.trigonometry.solving-trig-equations",
+       "name": "Solving trig equations"
+      },
+      {
+       "id": "alm.trigonometry.trig-proofs-and-modelling",
+       "name": "Trig proofs and modelling"
+      }
+     ]
+    },
+    {
+     "name": "Exponentials and logarithms",
+     "topics": [
+      {
+       "id": "alm.exponentials-and-logarithms.exponential-functions-and-e-x",
+       "name": "Exponential functions and e^x"
+      },
+      {
+       "id": "alm.exponentials-and-logarithms.logarithms-and-ln-x",
+       "name": "Logarithms and ln x"
+      },
+      {
+       "id": "alm.exponentials-and-logarithms.exponential-modelling",
+       "name": "Exponential modelling"
+      },
+      {
+       "id": "alm.exponentials-and-logarithms.linearising-with-logs",
+       "name": "Linearising with logs"
+      }
+     ]
+    },
+    {
+     "name": "Differentiation",
+     "topics": [
+      {
+       "id": "alm.differentiation.first-principles",
+       "name": "First principles"
+      },
+      {
+       "id": "alm.differentiation.standard-derivatives",
+       "name": "Standard derivatives"
+      },
+      {
+       "id": "alm.differentiation.tangents-normals-and-stationary-points",
+       "name": "Tangents, normals and stationary points"
+      },
+      {
+       "id": "alm.differentiation.second-derivatives-concavity-inflection",
+       "name": "Second derivatives, concavity, inflection"
+      },
+      {
+       "id": "alm.differentiation.chain-product-and-quotient-rules",
+       "name": "Chain, product and quotient rules"
+      },
+      {
+       "id": "alm.differentiation.implicit-and-parametric-differentiation",
+       "name": "Implicit and parametric differentiation"
+      },
+      {
+       "id": "alm.differentiation.connected-rates-of-change",
+       "name": "Connected rates of change"
+      }
+     ]
+    },
+    {
+     "name": "Integration",
+     "topics": [
+      {
+       "id": "alm.integration.standard-integrals",
+       "name": "Standard integrals"
+      },
+      {
+       "id": "alm.integration.definite-integrals-and-areas",
+       "name": "Definite integrals and areas"
+      },
+      {
+       "id": "alm.integration.integration-by-substitution",
+       "name": "Integration by substitution"
+      },
+      {
+       "id": "alm.integration.integration-by-parts",
+       "name": "Integration by parts"
+      },
+      {
+       "id": "alm.integration.integration-with-partial-fractions",
+       "name": "Integration with partial fractions"
+      },
+      {
+       "id": "alm.integration.differential-equations-separable",
+       "name": "Differential equations (separable)"
+      },
+      {
+       "id": "alm.integration.trapezium-rule",
+       "name": "Trapezium rule"
+      }
+     ]
+    },
+    {
+     "name": "Numerical methods",
+     "topics": [
+      {
+       "id": "alm.numerical-methods.locating-roots-and-change-of-sign",
+       "name": "Locating roots and change of sign"
+      },
+      {
+       "id": "alm.numerical-methods.iteration-x-g-x",
+       "name": "Iteration x = g(x)"
+      },
+      {
+       "id": "alm.numerical-methods.newton-raphson",
+       "name": "Newton-Raphson"
+      }
+     ]
+    },
+    {
+     "name": "Vectors",
+     "topics": [
+      {
+       "id": "alm.vectors.vectors-in-2d-and-3d",
+       "name": "Vectors in 2D and 3D"
+      },
+      {
+       "id": "alm.vectors.vector-geometry-problems",
+       "name": "Vector geometry problems"
+      }
+     ]
+    },
+    {
+     "name": "Statistics",
+     "topics": [
+      {
+       "id": "alm.statistics.sampling-methods",
+       "name": "Sampling methods"
+      },
+      {
+       "id": "alm.statistics.data-presentation-and-interpretation",
+       "name": "Data presentation and interpretation"
+      },
+      {
+       "id": "alm.statistics.measures-of-location-and-spread",
+       "name": "Measures of location and spread"
+      },
+      {
+       "id": "alm.statistics.correlation-and-regression",
+       "name": "Correlation and regression"
+      },
+      {
+       "id": "alm.statistics.probability-and-venn-diagrams",
+       "name": "Probability and Venn diagrams"
+      },
+      {
+       "id": "alm.statistics.conditional-probability",
+       "name": "Conditional probability"
+      },
+      {
+       "id": "alm.statistics.binomial-distribution",
+       "name": "Binomial distribution"
+      },
+      {
+       "id": "alm.statistics.normal-distribution",
+       "name": "Normal distribution"
+      },
+      {
+       "id": "alm.statistics.hypothesis-testing-binomial",
+       "name": "Hypothesis testing: binomial"
+      },
+      {
+       "id": "alm.statistics.hypothesis-testing-normal-mean",
+       "name": "Hypothesis testing: normal mean"
+      },
+      {
+       "id": "alm.statistics.hypothesis-testing-correlation",
+       "name": "Hypothesis testing: correlation"
+      },
+      {
+       "id": "alm.statistics.large-data-set-skills",
+       "name": "Large data set skills"
+      }
+     ]
+    },
+    {
+     "name": "Mechanics",
+     "topics": [
+      {
+       "id": "alm.mechanics.quantities-units-and-modelling",
+       "name": "Quantities, units and modelling"
+      },
+      {
+       "id": "alm.mechanics.kinematics-constant-acceleration",
+       "name": "Kinematics: constant acceleration"
+      },
+      {
+       "id": "alm.mechanics.kinematics-with-calculus",
+       "name": "Kinematics with calculus"
+      },
+      {
+       "id": "alm.mechanics.projectiles",
+       "name": "Projectiles"
+      },
+      {
+       "id": "alm.mechanics.forces-and-newton-s-laws",
+       "name": "Forces and Newton's laws"
+      },
+      {
+       "id": "alm.mechanics.friction",
+       "name": "Friction"
+      },
+      {
+       "id": "alm.mechanics.connected-particles-and-pulleys",
+       "name": "Connected particles and pulleys"
+      },
+      {
+       "id": "alm.mechanics.moments",
+       "name": "Moments"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afm",
+   "name": "A-level Further Maths",
+   "short": "Further",
+   "blurb": "Core pure common to AQA 7367, Edexcel 9FM0 and OCR H245, plus the main optional areas. Check which options your board and centre use.",
+   "style": "Further Maths exam style: proof-heavy, show that and hence parts, multi-step questions with mark allocations.",
+   "links": [
+    {
+     "label": "AQA past papers and mark schemes",
+     "url": "https://www.aqa.org.uk/find-past-papers-and-mark-schemes"
+    },
+    {
+     "label": "Pearson Edexcel past papers",
+     "url": "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html"
+    },
+    {
+     "label": "OCR past paper finder",
+     "url": "https://www.ocr.org.uk/qualifications/past-paper-finder/"
+    }
+   ],
+   "units": [
+    {
+     "name": "Proof",
+     "topics": [
+      {
+       "id": "afm.proof.proof-by-induction",
+       "name": "Proof by induction"
+      }
+     ]
+    },
+    {
+     "name": "Complex numbers",
+     "topics": [
+      {
+       "id": "afm.complex-numbers.arithmetic-and-conjugates",
+       "name": "Arithmetic and conjugates"
+      },
+      {
+       "id": "afm.complex-numbers.argand-diagrams-and-loci",
+       "name": "Argand diagrams and loci"
+      },
+      {
+       "id": "afm.complex-numbers.modulus-argument-and-exponential-form",
+       "name": "Modulus-argument and exponential form"
+      },
+      {
+       "id": "afm.complex-numbers.de-moivre-s-theorem",
+       "name": "De Moivre's theorem"
+      },
+      {
+       "id": "afm.complex-numbers.roots-of-unity-and-nth-roots",
+       "name": "Roots of unity and nth roots"
+      },
+      {
+       "id": "afm.complex-numbers.complex-numbers-and-trig-identities",
+       "name": "Complex numbers and trig identities"
+      }
+     ]
+    },
+    {
+     "name": "Matrices",
+     "topics": [
+      {
+       "id": "afm.matrices.matrix-arithmetic",
+       "name": "Matrix arithmetic"
+      },
+      {
+       "id": "afm.matrices.determinants-and-inverses",
+       "name": "Determinants and inverses"
+      },
+      {
+       "id": "afm.matrices.linear-transformations",
+       "name": "Linear transformations"
+      },
+      {
+       "id": "afm.matrices.invariant-points-and-lines",
+       "name": "Invariant points and lines"
+      },
+      {
+       "id": "afm.matrices.eigenvalues-and-diagonalisation",
+       "name": "Eigenvalues and diagonalisation"
+      },
+      {
+       "id": "afm.matrices.solving-systems-of-equations",
+       "name": "Solving systems of equations"
+      }
+     ]
+    },
+    {
+     "name": "Further algebra and functions",
+     "topics": [
+      {
+       "id": "afm.further-algebra-and-functions.roots-of-polynomials",
+       "name": "Roots of polynomials"
+      },
+      {
+       "id": "afm.further-algebra-and-functions.summation-of-series-and-method-of-differences",
+       "name": "Summation of series and method of differences"
+      },
+      {
+       "id": "afm.further-algebra-and-functions.maclaurin-series",
+       "name": "Maclaurin series"
+      },
+      {
+       "id": "afm.further-algebra-and-functions.rational-functions-and-inequalities",
+       "name": "Rational functions and inequalities"
+      }
+     ]
+    },
+    {
+     "name": "Further calculus",
+     "topics": [
+      {
+       "id": "afm.further-calculus.improper-integrals",
+       "name": "Improper integrals"
+      },
+      {
+       "id": "afm.further-calculus.volumes-of-revolution",
+       "name": "Volumes of revolution"
+      },
+      {
+       "id": "afm.further-calculus.mean-value-of-a-function",
+       "name": "Mean value of a function"
+      },
+      {
+       "id": "afm.further-calculus.integration-with-partial-fractions-and-inverse-trig",
+       "name": "Integration with partial fractions and inverse trig"
+      },
+      {
+       "id": "afm.further-calculus.arc-length-and-surface-area",
+       "name": "Arc length and surface area"
+      }
+     ]
+    },
+    {
+     "name": "Further vectors",
+     "topics": [
+      {
+       "id": "afm.further-vectors.vector-and-cartesian-equations-of-lines",
+       "name": "Vector and Cartesian equations of lines"
+      },
+      {
+       "id": "afm.further-vectors.equations-of-planes",
+       "name": "Equations of planes"
+      },
+      {
+       "id": "afm.further-vectors.scalar-and-vector-products",
+       "name": "Scalar and vector products"
+      },
+      {
+       "id": "afm.further-vectors.distances-and-angles-in-3d",
+       "name": "Distances and angles in 3D"
+      }
+     ]
+    },
+    {
+     "name": "Polar coordinates",
+     "topics": [
+      {
+       "id": "afm.polar-coordinates.polar-curves-and-sketching",
+       "name": "Polar curves and sketching"
+      },
+      {
+       "id": "afm.polar-coordinates.areas-in-polar-coordinates",
+       "name": "Areas in polar coordinates"
+      }
+     ]
+    },
+    {
+     "name": "Hyperbolic functions",
+     "topics": [
+      {
+       "id": "afm.hyperbolic-functions.definitions-and-graphs",
+       "name": "Definitions and graphs"
+      },
+      {
+       "id": "afm.hyperbolic-functions.hyperbolic-identities-and-inverses",
+       "name": "Hyperbolic identities and inverses"
+      },
+      {
+       "id": "afm.hyperbolic-functions.calculus-with-hyperbolic-functions",
+       "name": "Calculus with hyperbolic functions"
+      }
+     ]
+    },
+    {
+     "name": "Differential equations",
+     "topics": [
+      {
+       "id": "afm.differential-equations.first-order-integrating-factor",
+       "name": "First order: integrating factor"
+      },
+      {
+       "id": "afm.differential-equations.second-order-linear-with-constant-coefficients",
+       "name": "Second order linear with constant coefficients"
+      },
+      {
+       "id": "afm.differential-equations.simple-harmonic-motion-and-damping",
+       "name": "Simple harmonic motion and damping"
+      },
+      {
+       "id": "afm.differential-equations.coupled-first-order-systems",
+       "name": "Coupled first order systems"
+      }
+     ]
+    },
+    {
+     "name": "Option: Further mechanics",
+     "topics": [
+      {
+       "id": "afm.option-further-mechanics.momentum-and-impulse",
+       "name": "Momentum and impulse"
+      },
+      {
+       "id": "afm.option-further-mechanics.work-energy-and-power",
+       "name": "Work, energy and power"
+      },
+      {
+       "id": "afm.option-further-mechanics.elastic-strings-and-springs",
+       "name": "Elastic strings and springs"
+      },
+      {
+       "id": "afm.option-further-mechanics.elastic-collisions",
+       "name": "Elastic collisions"
+      },
+      {
+       "id": "afm.option-further-mechanics.circular-motion",
+       "name": "Circular motion"
+      },
+      {
+       "id": "afm.option-further-mechanics.centres-of-mass",
+       "name": "Centres of mass"
+      }
+     ]
+    },
+    {
+     "name": "Option: Further statistics",
+     "topics": [
+      {
+       "id": "afm.option-further-statistics.discrete-random-variables",
+       "name": "Discrete random variables"
+      },
+      {
+       "id": "afm.option-further-statistics.poisson-distribution",
+       "name": "Poisson distribution"
+      },
+      {
+       "id": "afm.option-further-statistics.geometric-distribution",
+       "name": "Geometric distribution"
+      },
+      {
+       "id": "afm.option-further-statistics.continuous-random-variables",
+       "name": "Continuous random variables"
+      },
+      {
+       "id": "afm.option-further-statistics.chi-squared-tests",
+       "name": "Chi-squared tests"
+      },
+      {
+       "id": "afm.option-further-statistics.confidence-intervals-and-t-tests",
+       "name": "Confidence intervals and t-tests"
+      }
+     ]
+    },
+    {
+     "name": "Option: Decision maths",
+     "topics": [
+      {
+       "id": "afm.option-decision-maths.algorithms-and-complexity",
+       "name": "Algorithms and complexity"
+      },
+      {
+       "id": "afm.option-decision-maths.graph-theory",
+       "name": "Graph theory"
+      },
+      {
+       "id": "afm.option-decision-maths.minimum-spanning-trees",
+       "name": "Minimum spanning trees"
+      },
+      {
+       "id": "afm.option-decision-maths.shortest-paths",
+       "name": "Shortest paths"
+      },
+      {
+       "id": "afm.option-decision-maths.route-inspection-and-travelling-salesperson",
+       "name": "Route inspection and travelling salesperson"
+      },
+      {
+       "id": "afm.option-decision-maths.critical-path-analysis",
+       "name": "Critical path analysis"
+      },
+      {
+       "id": "afm.option-decision-maths.linear-programming-and-simplex",
+       "name": "Linear programming and simplex"
+      },
+      {
+       "id": "afm.option-decision-maths.game-theory-and-network-flows",
+       "name": "Game theory and network flows"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ocs",
+   "name": "OCR A-level Computer Science",
+   "short": "CS",
+   "blurb": "OCR H446 (A level) and H046 (AS). Component 01: computer systems. Component 02: algorithms and programming. AS topics are marked AS.",
+   "style": "OCR exam style: short-answer and extended-response questions with mark allocations, trace tables, pseudocode in OCR reference language, levels-of-response essays.",
+   "links": [
+    {
+     "label": "OCR past paper finder",
+     "url": "https://www.ocr.org.uk/qualifications/past-paper-finder/"
+    },
+    {
+     "label": "OCR A level Computer Science H446",
+     "url": "https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/"
+    }
+   ],
+   "units": [
+    {
+     "name": "1.1 Processors, input, output and storage",
+     "topics": [
+      {
+       "id": "ocs.1-1-processors-input-output-and-.cpu-components-and-the-fetch-decode-execute-cycle",
+       "name": "CPU components and the fetch-decode-execute cycle",
+       "as": true
+      },
+      {
+       "id": "ocs.1-1-processors-input-output-and-.processor-performance-factors",
+       "name": "Processor performance factors",
+       "as": true
+      },
+      {
+       "id": "ocs.1-1-processors-input-output-and-.pipelining",
+       "name": "Pipelining"
+      },
+      {
+       "id": "ocs.1-1-processors-input-output-and-.von-neumann-harvard-and-contemporary-architectures",
+       "name": "Von Neumann, Harvard and contemporary architectures",
+       "as": true
+      },
+      {
+       "id": "ocs.1-1-processors-input-output-and-.cisc-versus-risc",
+       "name": "CISC versus RISC"
+      },
+      {
+       "id": "ocs.1-1-processors-input-output-and-.gpus-and-multicore-and-parallel-systems",
+       "name": "GPUs and multicore and parallel systems"
+      },
+      {
+       "id": "ocs.1-1-processors-input-output-and-.input-output-and-storage-devices",
+       "name": "Input, output and storage devices",
+       "as": true
+      },
+      {
+       "id": "ocs.1-1-processors-input-output-and-.ram-rom-and-virtual-storage",
+       "name": "RAM, ROM and virtual storage",
+       "as": true
+      }
+     ]
+    },
+    {
+     "name": "1.2 Software and software development",
+     "topics": [
+      {
+       "id": "ocs.1-2-software-and-software-develo.operating-systems-memory-management-paging-segmentation",
+       "name": "Operating systems: memory management, paging, segmentation",
+       "as": true
+      },
+      {
+       "id": "ocs.1-2-software-and-software-develo.interrupts-and-scheduling-algorithms",
+       "name": "Interrupts and scheduling algorithms",
+       "as": true
+      },
+      {
+       "id": "ocs.1-2-software-and-software-develo.types-of-operating-system",
+       "name": "Types of operating system",
+       "as": true
+      },
+      {
+       "id": "ocs.1-2-software-and-software-develo.bios-device-drivers-virtual-machines",
+       "name": "BIOS, device drivers, virtual machines",
+       "as": true
+      },
+      {
+       "id": "ocs.1-2-software-and-software-develo.applications-utilities-open-and-closed-source",
+       "name": "Applications, utilities, open and closed source",
+       "as": true
+      },
+      {
+       "id": "ocs.1-2-software-and-software-develo.translators-interpreters-compilers-assemblers",
+       "name": "Translators: interpreters, compilers, assemblers"
+      },
+      {
+       "id": "ocs.1-2-software-and-software-develo.stages-of-compilation",
+       "name": "Stages of compilation"
+      },
+      {
+       "id": "ocs.1-2-software-and-software-develo.linkers-loaders-and-libraries",
+       "name": "Linkers, loaders and libraries"
+      },
+      {
+       "id": "ocs.1-2-software-and-software-develo.software-development-methodologies",
+       "name": "Software development methodologies",
+       "as": true
+      },
+      {
+       "id": "ocs.1-2-software-and-software-develo.programming-paradigms-and-procedural-languages",
+       "name": "Programming paradigms and procedural languages",
+       "as": true
+      },
+      {
+       "id": "ocs.1-2-software-and-software-develo.assembly-language-and-lmc",
+       "name": "Assembly language and LMC"
+      },
+      {
+       "id": "ocs.1-2-software-and-software-develo.addressing-modes",
+       "name": "Addressing modes"
+      },
+      {
+       "id": "ocs.1-2-software-and-software-develo.object-oriented-languages",
+       "name": "Object-oriented languages"
+      }
+     ]
+    },
+    {
+     "name": "1.3 Exchanging data",
+     "topics": [
+      {
+       "id": "ocs.1-3-exchanging-data.lossy-and-lossless-compression",
+       "name": "Lossy and lossless compression",
+       "as": true
+      },
+      {
+       "id": "ocs.1-3-exchanging-data.encryption-symmetric-and-asymmetric",
+       "name": "Encryption: symmetric and asymmetric"
+      },
+      {
+       "id": "ocs.1-3-exchanging-data.hashing",
+       "name": "Hashing"
+      },
+      {
+       "id": "ocs.1-3-exchanging-data.relational-databases-keys-and-normalisation",
+       "name": "Relational databases, keys and normalisation",
+       "as": true
+      },
+      {
+       "id": "ocs.1-3-exchanging-data.sql",
+       "name": "SQL"
+      },
+      {
+       "id": "ocs.1-3-exchanging-data.referential-integrity-and-transaction-processing-acid",
+       "name": "Referential integrity and transaction processing (ACID)"
+      },
+      {
+       "id": "ocs.1-3-exchanging-data.networks-protocols-and-layers-tcp-ip",
+       "name": "Networks, protocols and layers (TCP/IP)",
+       "as": true
+      },
+      {
+       "id": "ocs.1-3-exchanging-data.lans-wans-packet-and-circuit-switching",
+       "name": "LANs, WANs, packet and circuit switching",
+       "as": true
+      },
+      {
+       "id": "ocs.1-3-exchanging-data.network-security-and-threats",
+       "name": "Network security and threats",
+       "as": true
+      },
+      {
+       "id": "ocs.1-3-exchanging-data.network-hardware-client-server-and-peer-to-peer",
+       "name": "Network hardware, client-server and peer-to-peer",
+       "as": true
+      },
+      {
+       "id": "ocs.1-3-exchanging-data.html-css-and-javascript",
+       "name": "HTML, CSS and JavaScript",
+       "as": true
+      },
+      {
+       "id": "ocs.1-3-exchanging-data.search-engine-indexing-and-pagerank",
+       "name": "Search engine indexing and PageRank"
+      },
+      {
+       "id": "ocs.1-3-exchanging-data.server-side-and-client-side-processing",
+       "name": "Server-side and client-side processing"
+      }
+     ]
+    },
+    {
+     "name": "1.4 Data types, structures and algorithms",
+     "topics": [
+      {
+       "id": "ocs.1-4-data-types-structures-and-al.primitive-data-types-and-binary-representation",
+       "name": "Primitive data types and binary representation",
+       "as": true
+      },
+      {
+       "id": "ocs.1-4-data-types-structures-and-al.hexadecimal-and-number-bases",
+       "name": "Hexadecimal and number bases",
+       "as": true
+      },
+      {
+       "id": "ocs.1-4-data-types-structures-and-al.sign-and-magnitude-two-s-complement",
+       "name": "Sign and magnitude, two's complement",
+       "as": true
+      },
+      {
+       "id": "ocs.1-4-data-types-structures-and-al.floating-point-representation-and-normalisation",
+       "name": "Floating point representation and normalisation"
+      },
+      {
+       "id": "ocs.1-4-data-types-structures-and-al.bitwise-operations-masks-and-shifts",
+       "name": "Bitwise operations, masks and shifts",
+       "as": true
+      },
+      {
+       "id": "ocs.1-4-data-types-structures-and-al.character-sets-ascii-unicode",
+       "name": "Character sets (ASCII, Unicode)",
+       "as": true
+      },
+      {
+       "id": "ocs.1-4-data-types-structures-and-al.arrays-records-lists-tuples",
+       "name": "Arrays, records, lists, tuples",
+       "as": true
+      },
+      {
+       "id": "ocs.1-4-data-types-structures-and-al.linked-lists-graphs-stacks-queues-trees-hash-tables",
+       "name": "Linked lists, graphs, stacks, queues, trees, hash tables"
+      },
+      {
+       "id": "ocs.1-4-data-types-structures-and-al.traversing-adding-and-removing-data-from-structures",
+       "name": "Traversing, adding and removing data from structures"
+      },
+      {
+       "id": "ocs.1-4-data-types-structures-and-al.boolean-algebra-and-logic-gates",
+       "name": "Boolean algebra and logic gates",
+       "as": true
+      },
+      {
+       "id": "ocs.1-4-data-types-structures-and-al.karnaugh-maps-and-simplification",
+       "name": "Karnaugh maps and simplification"
+      },
+      {
+       "id": "ocs.1-4-data-types-structures-and-al.de-morgan-s-laws-and-boolean-identities",
+       "name": "De Morgan's laws and Boolean identities"
+      },
+      {
+       "id": "ocs.1-4-data-types-structures-and-al.flip-flops-and-adders",
+       "name": "Flip-flops and adders"
+      }
+     ]
+    },
+    {
+     "name": "1.5 Legal, moral, cultural and ethical issues",
+     "topics": [
+      {
+       "id": "ocs.1-5-legal-moral-cultural-and-eth.computer-legislation-dpa-cma-cdpa-ripa",
+       "name": "Computer legislation (DPA, CMA, CDPA, RIPA)",
+       "as": true
+      },
+      {
+       "id": "ocs.1-5-legal-moral-cultural-and-eth.moral-and-ethical-issues-of-computing",
+       "name": "Moral and ethical issues of computing",
+       "as": true
+      }
+     ]
+    },
+    {
+     "name": "2.1 Computational thinking",
+     "topics": [
+      {
+       "id": "ocs.2-1-computational-thinking.thinking-abstractly",
+       "name": "Thinking abstractly",
+       "as": true
+      },
+      {
+       "id": "ocs.2-1-computational-thinking.thinking-ahead",
+       "name": "Thinking ahead",
+       "as": true
+      },
+      {
+       "id": "ocs.2-1-computational-thinking.thinking-procedurally",
+       "name": "Thinking procedurally",
+       "as": true
+      },
+      {
+       "id": "ocs.2-1-computational-thinking.thinking-logically",
+       "name": "Thinking logically",
+       "as": true
+      },
+      {
+       "id": "ocs.2-1-computational-thinking.thinking-concurrently",
+       "name": "Thinking concurrently",
+       "as": true
+      }
+     ]
+    },
+    {
+     "name": "2.2 Problem solving and programming",
+     "topics": [
+      {
+       "id": "ocs.2-2-problem-solving-and-programm.programming-constructs-sequence-selection-iteration",
+       "name": "Programming constructs: sequence, selection, iteration",
+       "as": true
+      },
+      {
+       "id": "ocs.2-2-problem-solving-and-programm.recursion-versus-iteration",
+       "name": "Recursion versus iteration"
+      },
+      {
+       "id": "ocs.2-2-problem-solving-and-programm.global-and-local-variables",
+       "name": "Global and local variables",
+       "as": true
+      },
+      {
+       "id": "ocs.2-2-problem-solving-and-programm.modularity-functions-procedures-parameters-by-value-and-reference",
+       "name": "Modularity, functions, procedures, parameters by value and reference",
+       "as": true
+      },
+      {
+       "id": "ocs.2-2-problem-solving-and-programm.ide-features-and-debugging",
+       "name": "IDE features and debugging",
+       "as": true
+      },
+      {
+       "id": "ocs.2-2-problem-solving-and-programm.object-oriented-techniques-classes-inheritance-polymorphism-encapsulation",
+       "name": "Object-oriented techniques: classes, inheritance, polymorphism, encapsulation"
+      },
+      {
+       "id": "ocs.2-2-problem-solving-and-programm.computational-methods-decomposition-divide-and-conquer-abstraction",
+       "name": "Computational methods: decomposition, divide and conquer, abstraction",
+       "as": true
+      },
+      {
+       "id": "ocs.2-2-problem-solving-and-programm.backtracking-data-mining-heuristics-performance-modelling-pipelining-visualisation",
+       "name": "Backtracking, data mining, heuristics, performance modelling, pipelining, visualisation"
+      }
+     ]
+    },
+    {
+     "name": "2.3 Algorithms",
+     "topics": [
+      {
+       "id": "ocs.2-3-algorithms.big-o-notation-and-complexity",
+       "name": "Big O notation and complexity"
+      },
+      {
+       "id": "ocs.2-3-algorithms.searching-linear-and-binary",
+       "name": "Searching: linear and binary",
+       "as": true
+      },
+      {
+       "id": "ocs.2-3-algorithms.sorting-bubble-and-insertion",
+       "name": "Sorting: bubble and insertion",
+       "as": true
+      },
+      {
+       "id": "ocs.2-3-algorithms.sorting-merge-sort-and-quick-sort",
+       "name": "Sorting: merge sort and quick sort"
+      },
+      {
+       "id": "ocs.2-3-algorithms.stack-queue-tree-and-linked-list-algorithms",
+       "name": "Stack, queue, tree and linked list algorithms"
+      },
+      {
+       "id": "ocs.2-3-algorithms.graph-traversal-depth-first-and-breadth-first",
+       "name": "Graph traversal: depth-first and breadth-first"
+      },
+      {
+       "id": "ocs.2-3-algorithms.dijkstra-s-shortest-path",
+       "name": "Dijkstra's shortest path"
+      },
+      {
+       "id": "ocs.2-3-algorithms.a-search",
+       "name": "A* search"
+      }
+     ]
+    },
+    {
+     "name": "03 Programming project (NEA)",
+     "topics": [
+      {
+       "id": "ocs.03-programming-project-nea.analysis-of-the-problem",
+       "name": "Analysis of the problem"
+      },
+      {
+       "id": "ocs.03-programming-project-nea.design-of-the-solution",
+       "name": "Design of the solution"
+      },
+      {
+       "id": "ocs.03-programming-project-nea.developing-the-coded-solution",
+       "name": "Developing the coded solution"
+      },
+      {
+       "id": "ocs.03-programming-project-nea.evaluation-and-testing",
+       "name": "Evaluation and testing"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cam1",
+   "name": "Cambridge CS Part IA",
+   "short": "Part IA",
+   "blurb": "First year of the Cambridge Computer Science Tripos (2026 to 27 course list). Taught at the depth of supervisions and Tripos exam questions.",
+   "style": "Cambridge Tripos style: rigorous multi-part questions mixing proof, derivation and short programming tasks.",
+   "links": [
+    {
+     "label": "Part IA course pages 2026 to 27",
+     "url": "https://www.cl.cam.ac.uk/teaching/2627/part1a.html"
+    },
+    {
+     "label": "Tripos past exam papers",
+     "url": "https://www.cl.cam.ac.uk/teaching/exams/pastpapers/"
+    }
+   ],
+   "units": [
+    {
+     "name": "Foundations of Computer Science (OCaml)",
+     "topics": [
+      {
+       "id": "cam1.foundations-of-computer-science-.expressions-types-and-recursion-in-ocaml",
+       "name": "Expressions, types and recursion in OCaml"
+      },
+      {
+       "id": "cam1.foundations-of-computer-science-.lists-and-pattern-matching",
+       "name": "Lists and pattern matching"
+      },
+      {
+       "id": "cam1.foundations-of-computer-science-.complexity-and-big-o-of-recursive-functions",
+       "name": "Complexity and big O of recursive functions"
+      },
+      {
+       "id": "cam1.foundations-of-computer-science-.sorting-in-functional-style",
+       "name": "Sorting in functional style"
+      },
+      {
+       "id": "cam1.foundations-of-computer-science-.datatypes-and-trees",
+       "name": "Datatypes and trees"
+      },
+      {
+       "id": "cam1.foundations-of-computer-science-.higher-order-functions",
+       "name": "Higher-order functions"
+      },
+      {
+       "id": "cam1.foundations-of-computer-science-.lazy-lists-and-sequences",
+       "name": "Lazy lists and sequences"
+      },
+      {
+       "id": "cam1.foundations-of-computer-science-.queues-and-functional-data-structures",
+       "name": "Queues and functional data structures"
+      },
+      {
+       "id": "cam1.foundations-of-computer-science-.imperative-features-and-references",
+       "name": "Imperative features and references"
+      }
+     ]
+    },
+    {
+     "name": "Object-Oriented Programming (Java)",
+     "topics": [
+      {
+       "id": "cam1.object-oriented-programming-java.types-objects-and-classes",
+       "name": "Types, objects and classes"
+      },
+      {
+       "id": "cam1.object-oriented-programming-java.encapsulation-and-immutability",
+       "name": "Encapsulation and immutability"
+      },
+      {
+       "id": "cam1.object-oriented-programming-java.inheritance-and-polymorphism",
+       "name": "Inheritance and polymorphism"
+      },
+      {
+       "id": "cam1.object-oriented-programming-java.interfaces-and-abstract-classes",
+       "name": "Interfaces and abstract classes"
+      },
+      {
+       "id": "cam1.object-oriented-programming-java.generics-and-collections",
+       "name": "Generics and collections"
+      },
+      {
+       "id": "cam1.object-oriented-programming-java.exceptions",
+       "name": "Exceptions"
+      },
+      {
+       "id": "cam1.object-oriented-programming-java.design-patterns",
+       "name": "Design patterns"
+      }
+     ]
+    },
+    {
+     "name": "Discrete Mathematics",
+     "topics": [
+      {
+       "id": "cam1.discrete-mathematics.propositional-logic-and-proof",
+       "name": "Propositional logic and proof"
+      },
+      {
+       "id": "cam1.discrete-mathematics.predicate-logic-and-quantifiers",
+       "name": "Predicate logic and quantifiers"
+      },
+      {
+       "id": "cam1.discrete-mathematics.proof-techniques-induction-and-strong-induction",
+       "name": "Proof techniques: induction and strong induction"
+      },
+      {
+       "id": "cam1.discrete-mathematics.divisibility-gcd-and-euclid-s-algorithm",
+       "name": "Divisibility, gcd and Euclid's algorithm"
+      },
+      {
+       "id": "cam1.discrete-mathematics.modular-arithmetic-and-fermat-s-little-theorem",
+       "name": "Modular arithmetic and Fermat's little theorem"
+      },
+      {
+       "id": "cam1.discrete-mathematics.rsa-and-diffie-hellman",
+       "name": "RSA and Diffie-Hellman"
+      },
+      {
+       "id": "cam1.discrete-mathematics.sets-relations-and-functions",
+       "name": "Sets, relations and functions"
+      },
+      {
+       "id": "cam1.discrete-mathematics.equivalence-relations-and-partial-orders",
+       "name": "Equivalence relations and partial orders"
+      },
+      {
+       "id": "cam1.discrete-mathematics.bijections-and-countability",
+       "name": "Bijections and countability"
+      },
+      {
+       "id": "cam1.discrete-mathematics.inductive-definitions-and-structural-induction",
+       "name": "Inductive definitions and structural induction"
+      },
+      {
+       "id": "cam1.discrete-mathematics.regular-expressions-and-finite-automata",
+       "name": "Regular expressions and finite automata"
+      },
+      {
+       "id": "cam1.discrete-mathematics.regular-languages-and-the-pumping-lemma",
+       "name": "Regular languages and the pumping lemma"
+      }
+     ]
+    },
+    {
+     "name": "Digital Electronics",
+     "topics": [
+      {
+       "id": "cam1.digital-electronics.boolean-algebra-and-logic-gates",
+       "name": "Boolean algebra and logic gates"
+      },
+      {
+       "id": "cam1.digital-electronics.karnaugh-maps-and-minimisation",
+       "name": "Karnaugh maps and minimisation"
+      },
+      {
+       "id": "cam1.digital-electronics.combinational-circuits-adders-multiplexers",
+       "name": "Combinational circuits: adders, multiplexers"
+      },
+      {
+       "id": "cam1.digital-electronics.sequential-logic-latches-and-flip-flops",
+       "name": "Sequential logic: latches and flip-flops"
+      },
+      {
+       "id": "cam1.digital-electronics.counters-and-state-machines",
+       "name": "Counters and state machines"
+      },
+      {
+       "id": "cam1.digital-electronics.transistors-and-cmos",
+       "name": "Transistors and CMOS"
+      }
+     ]
+    },
+    {
+     "name": "Databases",
+     "topics": [
+      {
+       "id": "cam1.databases.relational-model-and-algebra",
+       "name": "Relational model and algebra"
+      },
+      {
+       "id": "cam1.databases.sql-queries-and-joins",
+       "name": "SQL queries and joins"
+      },
+      {
+       "id": "cam1.databases.entity-relationship-modelling",
+       "name": "Entity-relationship modelling"
+      },
+      {
+       "id": "cam1.databases.normalisation",
+       "name": "Normalisation"
+      },
+      {
+       "id": "cam1.databases.graph-and-document-databases",
+       "name": "Graph and document databases"
+      },
+      {
+       "id": "cam1.databases.transactions-and-indexing",
+       "name": "Transactions and indexing"
+      }
+     ]
+    },
+    {
+     "name": "Introduction to Graphics",
+     "topics": [
+      {
+       "id": "cam1.introduction-to-graphics.rasterisation-and-ray-tracing",
+       "name": "Rasterisation and ray tracing"
+      },
+      {
+       "id": "cam1.introduction-to-graphics.transformations-and-homogeneous-coordinates",
+       "name": "Transformations and homogeneous coordinates"
+      },
+      {
+       "id": "cam1.introduction-to-graphics.projection-and-the-graphics-pipeline",
+       "name": "Projection and the graphics pipeline"
+      },
+      {
+       "id": "cam1.introduction-to-graphics.colour-and-perception",
+       "name": "Colour and perception"
+      }
+     ]
+    },
+    {
+     "name": "Algorithms 1 and 2",
+     "topics": [
+      {
+       "id": "cam1.algorithms-1-and-2.asymptotic-analysis-and-recurrences",
+       "name": "Asymptotic analysis and recurrences"
+      },
+      {
+       "id": "cam1.algorithms-1-and-2.sorting-insertion-merge-heap-quick",
+       "name": "Sorting: insertion, merge, heap, quick"
+      },
+      {
+       "id": "cam1.algorithms-1-and-2.lower-bounds-for-comparison-sorting",
+       "name": "Lower bounds for comparison sorting"
+      },
+      {
+       "id": "cam1.algorithms-1-and-2.dynamic-programming",
+       "name": "Dynamic programming"
+      },
+      {
+       "id": "cam1.algorithms-1-and-2.greedy-algorithms",
+       "name": "Greedy algorithms"
+      },
+      {
+       "id": "cam1.algorithms-1-and-2.binary-search-trees-and-balanced-trees",
+       "name": "Binary search trees and balanced trees"
+      },
+      {
+       "id": "cam1.algorithms-1-and-2.hash-tables",
+       "name": "Hash tables"
+      },
+      {
+       "id": "cam1.algorithms-1-and-2.priority-queues-and-heaps",
+       "name": "Priority queues and heaps"
+      },
+      {
+       "id": "cam1.algorithms-1-and-2.graph-search-bfs-and-dfs",
+       "name": "Graph search: BFS and DFS"
+      },
+      {
+       "id": "cam1.algorithms-1-and-2.shortest-paths-dijkstra-and-bellman-ford",
+       "name": "Shortest paths: Dijkstra and Bellman-Ford"
+      },
+      {
+       "id": "cam1.algorithms-1-and-2.minimum-spanning-trees",
+       "name": "Minimum spanning trees"
+      },
+      {
+       "id": "cam1.algorithms-1-and-2.network-flow",
+       "name": "Network flow"
+      },
+      {
+       "id": "cam1.algorithms-1-and-2.amortised-analysis-and-disjoint-sets",
+       "name": "Amortised analysis and disjoint sets"
+      }
+     ]
+    },
+    {
+     "name": "Machine Learning and Real-world Data",
+     "topics": [
+      {
+       "id": "cam1.machine-learning-and-real-world-.naive-bayes-classification",
+       "name": "Naive Bayes classification"
+      },
+      {
+       "id": "cam1.machine-learning-and-real-world-.evaluation-significance-testing-and-cross-validation",
+       "name": "Evaluation, significance testing and cross-validation"
+      },
+      {
+       "id": "cam1.machine-learning-and-real-world-.hidden-markov-models",
+       "name": "Hidden Markov models"
+      },
+      {
+       "id": "cam1.machine-learning-and-real-world-.network-analysis-and-clustering",
+       "name": "Network analysis and clustering"
+      }
+     ]
+    },
+    {
+     "name": "Operating Systems",
+     "topics": [
+      {
+       "id": "cam1.operating-systems.processes-threads-and-scheduling",
+       "name": "Processes, threads and scheduling"
+      },
+      {
+       "id": "cam1.operating-systems.memory-management-and-virtual-memory",
+       "name": "Memory management and virtual memory"
+      },
+      {
+       "id": "cam1.operating-systems.paging-and-tlbs",
+       "name": "Paging and TLBs"
+      },
+      {
+       "id": "cam1.operating-systems.file-systems",
+       "name": "File systems"
+      },
+      {
+       "id": "cam1.operating-systems.protection-and-i-o",
+       "name": "Protection and I/O"
+      }
+     ]
+    },
+    {
+     "name": "Introduction to Probability",
+     "topics": [
+      {
+       "id": "cam1.introduction-to-probability.probability-spaces-and-conditional-probability",
+       "name": "Probability spaces and conditional probability"
+      },
+      {
+       "id": "cam1.introduction-to-probability.discrete-random-variables-and-expectation",
+       "name": "Discrete random variables and expectation"
+      },
+      {
+       "id": "cam1.introduction-to-probability.continuous-distributions",
+       "name": "Continuous distributions"
+      },
+      {
+       "id": "cam1.introduction-to-probability.inequalities-markov-chebyshev",
+       "name": "Inequalities: Markov, Chebyshev"
+      },
+      {
+       "id": "cam1.introduction-to-probability.limit-theorems",
+       "name": "Limit theorems"
+      }
+     ]
+    },
+    {
+     "name": "Interaction Design",
+     "topics": [
+      {
+       "id": "cam1.interaction-design.human-centred-design-process",
+       "name": "Human-centred design process"
+      },
+      {
+       "id": "cam1.interaction-design.usability-evaluation",
+       "name": "Usability evaluation"
+      }
+     ]
+    },
+    {
+     "name": "Software and Security Engineering",
+     "topics": [
+      {
+       "id": "cam1.software-and-security-engineerin.software-engineering-processes",
+       "name": "Software engineering processes"
+      },
+      {
+       "id": "cam1.software-and-security-engineerin.security-engineering-basics",
+       "name": "Security engineering basics"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uni",
+   "name": "University CS+",
+   "short": "Uni+",
+   "blurb": "Beyond first year: Cambridge Part IB and II, MIT and Stanford core courses. Lessons are written at undergraduate depth with links to the open course materials.",
+   "style": "University problem-set style: proofs, derivations, algorithm design and analysis.",
+   "links": [
+    {
+     "label": "Cambridge Part IB course pages",
+     "url": "https://www.cl.cam.ac.uk/teaching/2627/part1b.html"
+    },
+    {
+     "label": "MIT OpenCourseWare",
+     "url": "https://ocw.mit.edu"
+    },
+    {
+     "label": "Stanford Engineering Everywhere",
+     "url": "https://see.stanford.edu"
+    }
+   ],
+   "units": [
+    {
+     "name": "Mathematics for CS (MIT 6.1200 / Stanford CS103)",
+     "topics": [
+      {
+       "id": "uni.mathematics-for-cs-mit-6-1200-st.proof-methods-and-well-ordering",
+       "name": "Proof methods and well ordering"
+      },
+      {
+       "id": "uni.mathematics-for-cs-mit-6-1200-st.graph-theory",
+       "name": "Graph theory"
+      },
+      {
+       "id": "uni.mathematics-for-cs-mit-6-1200-st.counting-and-generating-functions",
+       "name": "Counting and generating functions"
+      },
+      {
+       "id": "uni.mathematics-for-cs-mit-6-1200-st.recurrences",
+       "name": "Recurrences"
+      },
+      {
+       "id": "uni.mathematics-for-cs-mit-6-1200-st.probability-for-computer-science",
+       "name": "Probability for computer science"
+      }
+     ]
+    },
+    {
+     "name": "Linear algebra (MIT 18.06)",
+     "topics": [
+      {
+       "id": "uni.linear-algebra-mit-18-06.vectors-matrices-and-elimination",
+       "name": "Vectors, matrices and elimination"
+      },
+      {
+       "id": "uni.linear-algebra-mit-18-06.vector-spaces-and-the-four-subspaces",
+       "name": "Vector spaces and the four subspaces"
+      },
+      {
+       "id": "uni.linear-algebra-mit-18-06.orthogonality-and-least-squares",
+       "name": "Orthogonality and least squares"
+      },
+      {
+       "id": "uni.linear-algebra-mit-18-06.determinants",
+       "name": "Determinants"
+      },
+      {
+       "id": "uni.linear-algebra-mit-18-06.eigenvalues-and-eigenvectors",
+       "name": "Eigenvalues and eigenvectors"
+      },
+      {
+       "id": "uni.linear-algebra-mit-18-06.singular-value-decomposition",
+       "name": "Singular value decomposition"
+      }
+     ]
+    },
+    {
+     "name": "Algorithms (MIT 6.006 and 6.046, Stanford CS161)",
+     "topics": [
+      {
+       "id": "uni.algorithms-mit-6-006-and-6-046-s.divide-and-conquer-and-the-master-theorem",
+       "name": "Divide and conquer and the master theorem"
+      },
+      {
+       "id": "uni.algorithms-mit-6-006-and-6-046-s.randomised-algorithms",
+       "name": "Randomised algorithms"
+      },
+      {
+       "id": "uni.algorithms-mit-6-006-and-6-046-s.advanced-dynamic-programming",
+       "name": "Advanced dynamic programming"
+      },
+      {
+       "id": "uni.algorithms-mit-6-006-and-6-046-s.linear-programming",
+       "name": "Linear programming"
+      },
+      {
+       "id": "uni.algorithms-mit-6-006-and-6-046-s.np-completeness-and-reductions",
+       "name": "NP-completeness and reductions"
+      },
+      {
+       "id": "uni.algorithms-mit-6-006-and-6-046-s.approximation-algorithms",
+       "name": "Approximation algorithms"
+      }
+     ]
+    },
+    {
+     "name": "Theory of computation (Cambridge Computation Theory)",
+     "topics": [
+      {
+       "id": "uni.theory-of-computation-cambridge-.register-machines-and-turing-machines",
+       "name": "Register machines and Turing machines"
+      },
+      {
+       "id": "uni.theory-of-computation-cambridge-.computable-functions-and-lambda-calculus",
+       "name": "Computable functions and lambda calculus"
+      },
+      {
+       "id": "uni.theory-of-computation-cambridge-.undecidability-and-the-halting-problem",
+       "name": "Undecidability and the halting problem"
+      },
+      {
+       "id": "uni.theory-of-computation-cambridge-.complexity-classes-p-np-pspace",
+       "name": "Complexity classes P, NP, PSPACE"
+      }
+     ]
+    },
+    {
+     "name": "Programming languages",
+     "topics": [
+      {
+       "id": "uni.programming-languages.semantics-of-programming-languages",
+       "name": "Semantics of programming languages"
+      },
+      {
+       "id": "uni.programming-languages.type-systems",
+       "name": "Type systems"
+      },
+      {
+       "id": "uni.programming-languages.compiler-construction-lexing-and-parsing",
+       "name": "Compiler construction: lexing and parsing"
+      },
+      {
+       "id": "uni.programming-languages.compiler-construction-code-generation",
+       "name": "Compiler construction: code generation"
+      },
+      {
+       "id": "uni.programming-languages.logic-programming-prolog",
+       "name": "Logic programming (Prolog)"
+      },
+      {
+       "id": "uni.programming-languages.concepts-in-programming-languages",
+       "name": "Concepts in programming languages"
+      }
+     ]
+    },
+    {
+     "name": "Systems",
+     "topics": [
+      {
+       "id": "uni.systems.computer-design-and-architecture",
+       "name": "Computer design and architecture"
+      },
+      {
+       "id": "uni.systems.concurrent-and-distributed-systems",
+       "name": "Concurrent and distributed systems"
+      },
+      {
+       "id": "uni.systems.computer-networking",
+       "name": "Computer networking"
+      },
+      {
+       "id": "uni.systems.security",
+       "name": "Security"
+      },
+      {
+       "id": "uni.systems.computer-systems-engineering-mit-6-1800",
+       "name": "Computer systems engineering (MIT 6.1800)"
+      }
+     ]
+    },
+    {
+     "name": "Data science and machine learning",
+     "topics": [
+      {
+       "id": "uni.data-science-and-machine-learnin.data-science-likelihood-and-inference",
+       "name": "Data science: likelihood and inference"
+      },
+      {
+       "id": "uni.data-science-and-machine-learnin.machine-learning-foundations-stanford-cs229",
+       "name": "Machine learning foundations (Stanford CS229)"
+      },
+      {
+       "id": "uni.data-science-and-machine-learnin.neural-networks-and-deep-learning",
+       "name": "Neural networks and deep learning"
+      },
+      {
+       "id": "uni.data-science-and-machine-learnin.natural-language-processing-stanford-cs224n",
+       "name": "Natural language processing (Stanford CS224N)"
+      },
+      {
+       "id": "uni.data-science-and-machine-learnin.artificial-intelligence-stanford-cs221",
+       "name": "Artificial intelligence (Stanford CS221)"
+      },
+      {
+       "id": "uni.data-science-and-machine-learnin.bioinformatics-algorithms",
+       "name": "Bioinformatics algorithms"
+      }
+     ]
+    },
+    {
+     "name": "Logic and proof",
+     "topics": [
+      {
+       "id": "uni.logic-and-proof.logic-and-proof-resolution",
+       "name": "Logic and proof: resolution"
+      },
+      {
+       "id": "uni.logic-and-proof.formal-verification",
+       "name": "Formal verification"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

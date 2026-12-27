@@ -1,0 +1,47 @@
+// Builds www/content from content/lessons and checks every lesson.
+//   node tools/content.mjs            build + check (format errors fail)
+//   node tools/content.mjs --strict   also fail on depth below the lesson standard
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { parse } = require('../www/lesson.js');
+
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const src = path.join(root, 'content/lessons'), out = path.join(root, 'www/content');
+const strict = process.argv.includes('--strict');
+const cur = JSON.parse(fs.readFileSync(path.join(root, 'www/curriculum.json'), 'utf8'));
+const topicIds = new Set(cur.tracks.flatMap(t => t.units.flatMap(u => u.topics.map(x => x.id))));
+const STANDARD = { words: 5000, examples: 4, questions: 15, retrieval: 8, written: 3 };
+
+fs.rmSync(out, { recursive: true, force: true });
+fs.mkdirSync(out, { recursive: true });
+const index = {}; let failed = 0, warned = 0;
+for (const f of fs.readdirSync(src).filter(f => f.endsWith('.md')).sort()) {
+  const text = fs.readFileSync(path.join(src, f), 'utf8');
+  const { lesson: L, errors } = parse(text);
+  if (L.id && !topicIds.has(L.id)) errors.push('id is not in curriculum.json: ' + L.id);
+  if (L.id && f !== L.id + '.md') errors.push('file name must be <id>.md');
+  const depth = [];
+  if (L.words < STANDARD.words) depth.push(`${L.words} words (standard ${STANDARD.words}+)`);
+  if (L.workedExamples.length < STANDARD.examples) depth.push(`${L.workedExamples.length} worked examples (standard ${STANDARD.examples}+)`);
+  if (L.questions.length < STANDARD.questions) depth.push(`${L.questions.length} questions (standard ${STANDARD.questions}+)`);
+  if (L.retrieval.length < STANDARD.retrieval) depth.push(`${L.retrieval.length} retrieval cards (standard ${STANDARD.retrieval}+)`);
+  if (L.questions.filter(q => q.type === 'written').length < STANDARD.written) depth.push(`fewer than ${STANDARD.written} written questions`);
+  if (errors.length) { failed++; console.error(`✗ ${f}\n  - ${errors.join('\n  - ')}`); continue; }
+  if (depth.length) { (strict ? failed++ : warned++); console[strict ? 'error' : 'warn'](`${strict ? '✗' : '!'} ${f}: below standard: ${depth.join('; ')}`); if (strict) continue; }
+  fs.copyFileSync(path.join(src, f), path.join(out, f));
+  index[L.id] = { title: L.title, version: L.version, updated: L.updated, minutes: L.minutes, words: L.words, questions: L.questions.length };
+  console.log(`✓ ${f}: ${L.words} words, ${L.workedExamples.length} examples, ${L.questions.length} questions`);
+}
+fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify(index, null, 1));
+// writing queue: priority list first, then tracks interleaved one topic at a time
+const pri = JSON.parse(fs.readFileSync(path.join(root, 'content/priority.json'), 'utf8')).first || [];
+const tracks = cur.tracks.map(t => t.units.flatMap(u => u.topics.map(x => x.id)));
+const order = [...pri];
+for (let i = 0; i < Math.max(...tracks.map(t => t.length)); i++) for (const t of tracks) if (t[i]) order.push(t[i]);
+const queue = [...new Set(order)].filter(id => topicIds.has(id) && !index[id]);
+fs.writeFileSync(path.join(out, 'queue.json'), JSON.stringify(queue));
+if (process.argv.includes('--next')) console.log('NEXT: ' + queue.slice(0, +process.argv[process.argv.indexOf('--next') + 1] || 5).join(' '));
+console.log(`\n${Object.keys(index).length} lessons built, ${warned} below standard, ${failed} failed.`);
+if (failed) process.exit(1);
