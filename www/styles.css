@@ -173,6 +173,24 @@ nav.tabs a[aria-current=page] svg{background:var(--ink);color:var(--on-ink)}
   header.top .wrap,.wrap{max-width:960px}
   .toast{bottom:24px}
 }
+/* Listen mode */
+.lmeta{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;margin:4px 0 4px}
+.listen-btn{display:inline-flex;align-items:center;gap:10px}
+.speaking{background:color-mix(in srgb,var(--tc) 38%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--tc) 38%,transparent);border-radius:4px;transition:background .2s}
+.player{position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + 12px + env(safe-area-inset-bottom,0px));z-index:7;background:var(--ink);color:var(--on-ink);padding-block:14px 16px;border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.18)}
+.player .eyebrow{opacity:.75;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pl-x{border:0;min-height:44px;min-width:44px;padding:0;color:inherit;font-size:18px}
+.pl-cap{font:500 19px/1.45 var(--sans);margin:4px 0 12px;min-height:3.2em;max-height:6em;overflow-y:auto}
+.pl-bar{height:4px;background:color-mix(in srgb,var(--on-ink) 22%,transparent);border-radius:99px;overflow:hidden;margin-bottom:12px}
+.pl-bar i{display:block;height:100%;width:0;background:var(--on-ink);transition:width .3s}
+.pl-row{display:grid;grid-template-columns:1fr 1fr 1.3fr 1fr 1fr;gap:8px;align-items:center}
+.pl-row button{border:1.5px solid color-mix(in srgb,var(--on-ink) 35%,transparent);color:inherit;min-height:56px;padding:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.pl-row svg{width:26px;height:26px}
+.pl-row .pl-play{background:var(--on-ink);color:var(--ink);border-color:var(--on-ink);min-height:64px}
+.pl-row .pl-play svg{width:32px;height:32px}
+body.listening{padding-bottom:calc(var(--nav-h) + 250px + env(safe-area-inset-bottom,0px))}
+@media (min-width:900px){.player{left:96px;bottom:0;border-radius:22px 22px 0 0}.pl-row{max-width:560px}body.listening{padding-bottom:260px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 

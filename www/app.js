@@ -193,7 +193,7 @@ function learner(tid) {
 }
 
 // ---------------- router ----------------
-function show(view, param) { S.view = view; S.param = param ?? null; if (view !== 'run') { S.run = null; clearInterval(S.timer); } render(); scrollTo(0, 0); }
+function show(view, param) { if (window.Listen) Listen.close(); S.view = view; S.param = param ?? null; if (view !== 'run') { S.run = null; clearInterval(S.timer); } render(); scrollTo(0, 0); }
 const tabOf = v => ({ track: 'tracks', topic: 'tracks', projects: 'tracks', project: 'tracks', library: 'tracks', vnote: 'tracks', vnotes: 'tracks', run: S.run?.mode === 'mock' ? 'mock' : 'today' }[v] || v);
 function render() {
   document.querySelectorAll('nav.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.v === tabOf(S.view) ? 'page' : 'false'));
@@ -396,7 +396,8 @@ function drawLesson(id, L) {
   const parts = [...L.sections.map((s, i) => ['s' + i, s.heading]), L.workedExamples.length && ['we', 'Worked examples'], L.mistakes.length && ['mi', 'Mistakes'], L.examTechnique.length && ['ex', 'Exam technique'], L.retrieval.length && ['re', 'Recall'], ['pr', 'Practise']].filter(Boolean);
   if (!topicState(id).lessonDone) { const t = { ...topicState(id), lessonDone: true }; S.topics[id] = t; db.put('topics', t); }
   $('#lesson').innerHTML = `
-    <p class="small mute">${L.source === 'generated' ? 'Written for you by Claude through your API key.' : 'Library lesson'} · about ${L.minutes || Math.round(L.words / 150)} minutes · ${L.words.toLocaleString()} words${L.updated ? ' · updated ' + esc(L.updated) : ''}</p>
+    <div class="lmeta"><p class="small mute" style="margin:0">${L.source === 'generated' ? 'Written for you by Claude through your API key.' : 'Library lesson'} · about ${L.minutes || Math.round(L.words / 150)} minutes to read, ${Math.round(L.words / 150 * 1.1)} to listen · ${L.words.toLocaleString()} words${L.updated ? ' · updated ' + esc(L.updated) : ''}</p>
+    ${window.Listen && Listen.available() ? `<button class="primary listen-btn" id="listen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v6H5a1 1 0 0 1-1-1zm16 0h-3v6h2a1 1 0 0 0 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>${localStorage.getItem('sg-listen-' + id) > 0 ? 'Carry on listening' : 'Listen'}</button>` : ''}</div>
     <nav class="toc" aria-label="Lesson sections">${parts.map(([a, h]) => `<a href="javascript:void 0" data-go="${a}">${esc(h)}</a>`).join('')}</nav>
     <div class="lesson">
     ${list('By the end you will', L.objectives, 'ob')}${list('You should already know', L.prerequisites, 'pq')}
@@ -416,6 +417,7 @@ function drawLesson(id, L) {
   app.querySelectorAll('[data-go]').forEach(a => a.onclick = () => document.getElementById(a.dataset.go)?.scrollIntoView({ behavior: 'smooth' }));
   if (window.Viz) app.querySelectorAll('figure[data-viz]').forEach(f => { const v = L.visuals[+f.dataset.viz]; if (v) Viz.mount(f, v, md); });
   wireRes(id);
+  if ($('#listen')) $('#listen').onclick = () => Listen.open(id, app.querySelector('.lesson'));
   $('#prac').onclick = async () => { await loadCards(id); startRun(spread(L, n, S.cards[id]?.items || {}).map(q => ({ q, topicId: id })), 'practice', () => show('topic', id)); };
   $('#chk').onclick = async () => { await loadCards(id); startRun(lessonCheck(L, S.cards[id]?.items || {}).map(q => ({ q, topicId: id })), 'check', null, { lesson: L, topic: id }); };
   if ($('#more')) $('#more').onclick = () => moreQuestions(id);

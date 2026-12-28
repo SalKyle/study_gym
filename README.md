@@ -40,3 +40,7 @@ The Android build is signed with the debug key in `tools/debug.keystore` so that
 
 ## Tech
 Plain JavaScript with no build step (`www/`), Capacitor 7 for Android, Tauri 2 for desktop, KaTeX for maths, marked and DOMPurify for Markdown. GitHub Actions builds everything (`.github/workflows/build.yml`).
+
+## Listen mode
+
+Every lesson has a **Listen** button. The app reads the lesson aloud with the device's own voice, highlights the sentence being read and shows it as a large caption, so you can follow on a treadmill or a stair machine. Maths is spoken properly (Speech Rule Engine turns KaTeX's MathML into words: "x squared over 2"), code, tables and diagrams are announced rather than read, and recall cards pause so you can answer before the answer is read. Controls: speed 0.8× to 2×, previous and next sentence, next section; tap any paragraph to read from there. Your place is saved per lesson. Nothing is generated per lesson: the spoken script is built on the device when you press play, so new lessons are listenable as soon as they arrive. On Android the screen stays awake while listening.
