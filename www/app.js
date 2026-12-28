@@ -81,7 +81,20 @@ function md(s) {
   return h.replace(/@@M(\d+)@@/g, (m, i) => esc(math[+i]));
 }
 const mdInline = s => md(s).replace(/^<p>|<\/p>\s*$/g, '');
-function typeset(el = app) { if (window.renderMathInElement) try { renderMathInElement(el, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }, { left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false }); } catch {} }
+function typeset(el = app) { if (window.renderMathInElement) try { renderMathInElement(el, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }, { left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false }); } catch {}  fitMath(el); }
+// long inline formulas become their own sideways-scrolling box instead of pushing the page wider than the screen
+document.addEventListener('toggle', e => { if (e.target.open) fitMath(e.target); }, true);
+function fitMath(el = app, again = true) {
+  el.querySelectorAll('.katex:not(.katex-display .katex)').forEach(k => {
+    const box = k.closest('p,li,td,th,div,button,summary,blockquote,figcaption'); if (!box || !box.clientWidth) return;
+    const r = k.getBoundingClientRect(), br = box.getBoundingClientRect();
+    if (r.width > box.clientWidth - 2) k.classList.add('kwide');
+    else if (r.right > br.right + 1 && !k.dataset.brk) { k.dataset.brk = 1; const host = k.parentElement && !k.parentElement.className && k.parentElement.tagName === 'SPAN' ? k.parentElement : k; host.before('\u200b'); }
+  });
+  // KaTeX fonts can arrive after the first measurement and make formulas wider
+  if (again && document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => fitMath(el, false));
+}
+let fitTimer; addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => fitMath(app, false), 200); });
 const bar = x => `<div class="bar"><i style="width:${pct(x)}%"></i></div>`;
 function dot(m, started) { const c = !started ? 'transparent' : m >= 0.8 ? 'var(--ok)' : m >= 0.5 ? 'var(--warn)' : 'var(--bad)'; return `<span class="dot" style="background:${c};border-color:${started ? c : 'var(--mute)'}"></span>`; }
 

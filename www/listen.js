@@ -205,7 +205,7 @@
       let ok = await say(it.text, me.rate);
       if (!live()) return;
       if (ok && it.think) { await wait(it.think / Math.max(1, me.rate * 0.8)); if (!live()) return; }
-      if (!ok) { me.playing = false; awake(false); paint(); return; }
+      if (!ok) { me.playing = false; awake(false); paint(); alertish('The voice could not start. Check that a text-to-speech voice is installed in your phone settings (Settings, then search for text-to-speech), then press play again.'); return; }
       if (it.heading) { await wait(350); if (!live()) return; }
       me.i++;
     }
