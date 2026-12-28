@@ -3,12 +3,21 @@
 name: Build apps
 
 on:
+  # App changes build straight away. New lessons and projects are batched into one
+  # build a day (07:40 UK, after the writers' night shift), so the library still
+  # updates daily without a full build for every lesson.
   push:
     branches: [main]
-    # claim files and writer notes change nothing in the app
     paths-ignore:
       - 'content/claims/**'
+      - 'content/lessons/**'
+      - 'content/projects/**'
       - 'WRITERS.md'
+      - 'LESSON_GUIDE.md'
+      - 'PROJECT_GUIDE.md'
+      - 'README.md'
+  schedule:
+    - cron: '40 7 * * *'
   workflow_dispatch:
 
 permissions:
@@ -46,8 +55,12 @@ jobs:
           npx cap add android
           cp -r src-tauri/icons/android/* android/app/src/main/res/
           npx cap sync android
-      - name: Use the fixed signing key, so new builds install over old ones
-        run: mkdir -p ~/.android && cp tools/debug.keystore ~/.android/debug.keystore
+      - name: Use the fixed signing key (kept as a repository secret), so new builds install over old ones
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_DEBUG_KEYSTORE }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then echo "::error::Add the ANDROID_DEBUG_KEYSTORE secret (Settings > Secrets and variables > Actions) so builds install over the existing app."; exit 1; fi
+          mkdir -p ~/.android && printf '%s' "$KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
       - name: Build APK
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
@@ -60,7 +73,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        os: [macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -98,7 +111,7 @@ jobs:
           name: Study Gym build ${{ github.run_number }}
           body: |
             Android: download study-gym.apk on your phone and open it (allow installs from your browser if asked).
-            Windows: the .msi or -setup.exe file. macOS: the .dmg file.
+            macOS: the .dmg file.
             Your progress is kept when you install a newer build over an older one.
           files: out/*
           make_latest: true

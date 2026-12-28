@@ -71,5 +71,5 @@ Use the stability results to build a consensus clustering, and test whether it g
 
 # References
 - Heumos et al., Best practices for single-cell analysis across modalities (Nature Reviews Genetics), and the Single-cell best practices online book.
-- ClustAssess documentation and the associated publication by the Cambridge Stem Cell Institute core bioinformatics group.
+- ClustAssess documentation and the associated publication (Shahsavari et al., 2022).
 - Traag, Waltman and van Eck, From Louvain to Leiden: guaranteeing well-connected communities (Scientific Reports, 2019).
