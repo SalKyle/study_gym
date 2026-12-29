@@ -133,8 +133,20 @@
   }
 
   /* ---------- voices ---------- */
-  const cap = root.Capacitor;
-  const native = cap && cap.isNativePlatform && cap.isNativePlatform() && cap.registerPlugin ? { tts: cap.registerPlugin('TextToSpeech'), awake: cap.registerPlugin('KeepAwake') } : null;
+  // Native voice on Android (Capacitor plugin). Looked up when needed, not at load,
+  // so it works whatever order the scripts and the native bridge arrive in.
+  let nativeCache;
+  function getNative() {
+    if (nativeCache) return nativeCache;
+    const cap = root.Capacitor;
+    const isNative = !!(cap && (cap.isNativePlatform ? cap.isNativePlatform() : cap.getPlatform && cap.getPlatform() !== 'web'));
+    if (!isNative) return null;
+    const reg = cap.registerPlugin || (root.capacitorExports && root.capacitorExports.registerPlugin);
+    const tts = (cap.Plugins && cap.Plugins.TextToSpeech) || (reg && reg('TextToSpeech'));
+    const awake = (cap.Plugins && cap.Plugins.KeepAwake) || (reg && reg('KeepAwake'));
+    if (tts) nativeCache = { tts, awake };
+    return nativeCache || null;
+  }
   let webVoice = null;
   function pickVoice() {
     if (!root.speechSynthesis) return null;
@@ -142,10 +154,11 @@
     return vs.find(v => v.lang === 'en-GB' && /natural|neural|online/i.test(v.name)) || vs.find(v => v.lang === 'en-GB') || vs.find(v => /^en/.test(v.lang)) || vs[0];
   }
   if (root.speechSynthesis) { webVoice = pickVoice(); speechSynthesis.onvoiceschanged = () => { webVoice = pickVoice(); }; }
-  const available = () => !!(native || root.speechSynthesis);
+  const available = () => !!(getNative() || root.speechSynthesis);
   let token = 0;
   function say(text, rate) {
     const my = ++token;
+    const native = getNative();
     if (native) return native.tts.speak({ text, lang: 'en-GB', rate, pitch: 1, volume: 1, category: 'playback' }).then(() => my === token).catch(() => false);
     return new Promise(res => {
       const u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.rate = rate; if (webVoice) u.voice = webVoice;
@@ -153,11 +166,12 @@
       speechSynthesis.speak(u);
     });
   }
-  function hush() { token++; try { native ? native.tts.stop() : speechSynthesis.cancel(); } catch {} }
+  function hush() { token++; try { const native = getNative(); native ? native.tts.stop() : root.speechSynthesis && speechSynthesis.cancel(); } catch {} }
   let lock = null;
   async function awake(on) {
     try {
-      if (native) { on ? await native.awake.keepAwake() : await native.awake.allowSleep(); return; }
+      const native = getNative();
+      if (native && native.awake) { on ? await native.awake.keepAwake() : await native.awake.allowSleep(); return; }
       if (on && navigator.wakeLock && !lock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); }
       if (!on && lock) { await lock.release(); lock = null; }
     } catch {}
